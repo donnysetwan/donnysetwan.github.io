@@ -77,6 +77,12 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .beranda li{margin-bottom:.75rem}
 .beranda .teks{margin:1.5rem auto}
 :root:has(#gelap:checked) .beranda img{background:#fff}
+.sub .kolom{width:13rem;max-width:13rem}
+.sub details>div{padding-left:.8rem}
+.sub details summary{font-size:.85rem;font-weight:500;padding:.1rem 0}
+.sub details summary::before{content:"+ "}
+.sub details[open]>summary::before{content:"– "}
+@media(min-width:40.01rem){.sub{left:-9rem;max-height:75vh;overflow:auto;flex-wrap:nowrap}}
 </style>
 </head>
 <body>
@@ -108,6 +114,79 @@ if(typeof TENTANG==="undefined") window.TENTANG="";
 <script>
 const isi = document.getElementById("isi");
 const B = typeof BERANDA!=="undefined" ? BERANDA : {judul:"Mimpi Toko Buku, Setipis Kertas?",sinopsis:"",foto:"",bab:[{id:"bab-1",judul:"Mimpi Toko Buku, Setipis Kertas?",link:"",isi:"Tulis isi bab di sini."}]};
+const POHON_AWAL = `Tulisan
+ Novel
+  Novel
+   Paparansundanakerata
+   Pangledjar
+   Ketika Legenda Kembali
+  Novela
+   Kehormatan
+  Novelet
+   Marisa
+   Orang-Orang Kotabuku
+   Kotabuku dan Orang-Orangnya
+ Cerpen
+  Cerpen
+   Rendra dan Tulisannya
+   Misteri Hilangnya Penjaga Perpustakaan
+   Korban Sang Arquebus Jawa
+   Misteri Hantu Rumah Kosong
+  Fiksi Kilat
+   Adera dan Lina
+   Gasan dan Rahmi
+   Bintang
+   Balasan Pesan
+  Fiksi Mini
+   UGD
+   Rambut
+   Penyihir
+   Celana Pendek
+ Drama
+  Drama
+   Perjalanan Menuju Antwerpen
+ Puisi
+  Puisi
+   Manusia Normal Baru
+   Mengenai Merah
+   Mengenai Senja
+ Blog
+  Blog Pribadi
+   Judul 1
+  Travel Blog
+   Judul 1
+  Ulasan
+   Judul 1
+Seni
+ Lukisan
+  Lukisan 1
+  Lukisan 2
+  Lukisan 3
+ Fotografi
+  Foto 1
+  Foto 2
+  Foto 3
+ Kartografi
+  Peta 1
+  Peta 2
+  Peta 3`;
+// Susunan menu: satu spasi di depan = satu tingkat lebih dalam
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const JUDUL = {};
+{
+  const akar={anak:[]}, tumpuk=[akar];
+  ((typeof SITUS!=="undefined" && SITUS.pohon) || POHON_AWAL).split("\n").filter(x=>x.trim()).forEach(x=>{
+    const d=Math.min(x.search(/\S/), tumpuk.length-1), n={nama:x.trim(),anak:[]};
+    tumpuk[d].anak.push(n); tumpuk.length=d+1; tumpuk.push(n);
+  });
+  const buat=(n,jalur)=>{
+    const p=[...jalur,n.nama];
+    if(n.anak.length) return `<details><summary>${n.nama}</summary><div>${n.anak.map(a=>buat(a,p)).join("")}</div></details>`;
+    const id=p.map(slug).join("_"); JUDUL[id]=n.nama;
+    return `<a href="#/j/${id}">${n.nama}</a>`;
+  };
+  document.querySelector(".grup .sub").innerHTML = akar.anak.map(k=>`<div class="kolom"><span class="judul">${k.nama}</span>${k.anak.map(a=>buat(a,[k.nama])).join("")}</div>`).join("");
+}
 if(typeof SITUS!=="undefined"){
   document.title = document.querySelector(".nama").textContent = SITUS.nama;
   document.querySelector("footer").textContent = SITUS.kaki;
@@ -130,6 +209,10 @@ function tampil(){
   const k = KARYA.find(x=>x.id===id);
   if(hal==="karya" && k)
     isi.innerHTML = `<h1>${k.judul}</h1><p><small>${NAMA[k.kategori]}, ${tgl(k.tanggal)}</small></p><br>${k.gambar?`<img src="${k.gambar}" alt="${k.judul}"><br>`:""}<div class="teks">${k.isi||""}</div>`;
+  else if(hal==="j" && JUDUL[id]){
+    const w=urut.find(x=>slug(String(x.judul))===slug(JUDUL[id]));
+    isi.innerHTML = `<h1>${JUDUL[id]}</h1>${w&&w.gambar?`<img src="${w.gambar}" alt="${w.judul}"><br>`:""}<div class="teks">${w?w.isi||"":"Belum ada isi."}</div>`;
+  }
   else if(NAMA[hal]){
     const list = urut.filter(x=>x.kategori===hal);
     const seni = ["lukisan","fotografi","kartografi"].includes(hal);
