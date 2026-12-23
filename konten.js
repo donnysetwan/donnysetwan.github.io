@@ -37,7 +37,14 @@ const KARYA = [
     "gambar": "gambar/1798003424985-1702025903571.jpg",
     "tahun": "2021",
     "teknik": "Cat akrilik",
-    "ukuran": "30x20 cm"
+    "ukuran": "20x30 cm"
+  },
+  {
+    "id": "karya-1798003458171",
+    "kategori": "lukisan",
+    "judul": "Lukisan baru",
+    "tanggal": "2026-12-23",
+    "isi": ""
   }
 ];
 const BERANDA = {
