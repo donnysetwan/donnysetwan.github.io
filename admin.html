@@ -5,7 +5,6 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Admin</title>
-<link rel="icon" id="ikon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23456d82'/%3E%3Cpath d='M8 17q13-6 24 3 11-9 24-3v32q-13-5-24 3-11-8-24-3z' fill='%23fdf9f6'/%3E%3Cpath d='M32 20v32' stroke='%23456d82' stroke-width='2'/%3E%3Cpath d='M39 15h9v24l-4.5-5-4.5 5z' fill='%23f4583a'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box}
 body{margin:0 auto;max-width:860px;padding:20px;font:16px/1.5 Helvetica,Arial,sans-serif;color:#222}
@@ -159,28 +158,10 @@ function centangSamping(k) {
   return el("label", {}, c, "Tampilkan Postingan Lainnya di kanan");
 }
 
-function ikonTab() {
-  const lihat = el("img", {src:D.ikon || $("ikon").getAttribute("href"), alt:"Ikon tab saat ini", width:48, height:48});
-  const file = el("input", {type:"file", accept:"image/jpeg,image/png,image/webp,image/gif"});
-  file.onchange = async () => {
-    const f = file.files[0];
-    if (!f) return;
-    try {
-      // potong tengah jadi persegi, lalu kecilkan
-      const b = await createImageBitmap(f), s = Math.min(b.width, b.height);
-      const c = el("canvas", {width:128, height:128});
-      c.getContext("2d").drawImage(b, (b.width - s) / 2, (b.height - s) / 2, s, s, 0, 0, 128, 128);
-      D.ikon = c.toDataURL("image/png"); tandai(); gambarUlang();
-    } catch (x) { $("status").textContent = "Gambar tidak bisa dibaca. Coba file JPG atau PNG."; }
-  };
-  return el("div", {}, el("label", {}, "Ikon tab (gambar kecil di sebelah judul)", file), lihat,
-    tombol("Pakai ikon bawaan", () => { delete D.ikon; tandai(); gambarUlang(); }));
-}
-
 function gambarUlang(buka) {
   $("umum").replaceChildren(
     kolom("Judul website", D, "judul"), kolom("Slogan", D, "slogan"), kolom("Nama penulis", D, "penulis"),
-    kolom("Teks footer", D, "footer"), kolom("Halaman Tentang", D, "tentang", "textarea"), ikonTab());
+    kolom("Teks footer", D, "footer"), kolom("Halaman Tentang", D, "tentang", "textarea"));
 
   $("kategori").replaceChildren(...D.kategori.map((k, i) => {
     const nama = el("input", {value:k.nama});
