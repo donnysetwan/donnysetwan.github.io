@@ -161,12 +161,16 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 main>img{max-width:20rem;margin-bottom:1.5rem}
 @media(max-width:45rem){.katalog{grid-template-columns:1fr;gap:1.5rem}.rak{grid-template-columns:repeat(2,1fr);gap:1.5rem 1rem}}
 .karya-buku>section{margin-bottom:4rem}
-.sinopsis{text-align:center;max-width:56rem;margin-inline:auto}
-.sinopsis img{width:auto;max-width:min(14rem,100%);margin:0 auto 1.5rem}
-.sinopsis h1{text-align:center;font-weight:600;font-size:2.5rem;margin-bottom:1rem}
+.sinopsis{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,42rem);justify-content:center;gap:clamp(2rem,5vw,5rem);align-items:start}
+.info img,.info .kosong{width:100%;margin-bottom:1.25rem}
+.info h1{text-align:left;font-weight:600;font-size:2.5rem;margin-bottom:1rem}
+.info dl>div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:.5rem 0;border-top:1px solid var(--garis)}
+.info dt{color:#777}
+.info dd{margin:0}
 .pembuka{font-size:1.3rem;font-weight:600;line-height:1.45;margin-bottom:1rem}
-.petikan{font-weight:600;margin-bottom:.75rem}
-.sinopsis .teks{max-width:42rem;margin:auto}
+.petikan{font-weight:600;margin-bottom:1rem}
+.sinopsis .teks{max-width:42rem}
+@media(max-width:48rem){.sinopsis{grid-template-columns:minmax(0,1fr)}.info{width:100%;max-width:22rem;margin:auto}}
 .geser{display:grid;grid-template-columns:3rem minmax(0,1fr) 3rem;align-items:center;gap:1rem;text-align:center;padding:3rem 0;border-block:1px solid var(--garis)}
 .geser button{font:300 2.5rem/1 sans-serif;background:none;border:0;color:inherit;cursor:pointer}
 .geser blockquote{font-size:1.6rem;font-weight:600;line-height:1.35}
@@ -329,7 +333,7 @@ if(typeof SITUS!=="undefined"){
   if(SITUS.ikon) document.querySelector('link[rel="icon"]').href = SITUS.ikon;
   document.querySelectorAll('nav a[href^="#/"]').forEach(a=>{ const t=SITUS.menu[a.hash.slice(2)]; if(t!==undefined){ a.textContent=t; a.hidden=!t; } });
 }
-const NAMA = {"blog-pribadi":"Blog Pribadi","travel-blog":"Travel Blog",ulasan:"Ulasan",novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
+const NAMA = {novela:"Novela",novelet:"Novelet","blog-pribadi":"Blog Pribadi","travel-blog":"Travel Blog",ulasan:"Ulasan",novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
 const tgl = t => new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
 const urut = [...KARYA].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
 
@@ -385,7 +389,10 @@ function saringKatalog(){
 }
 function halamanBuku(w){
   const q=(w.kutipanList||[]).filter(x=>x.teks), e=(w.edisi||[]).filter(x=>x.gambar), t=(w.tokoh||[]).filter(x=>x.nama);
-  return `<article class="karya-buku"><section class="sinopsis">${w.gambar?`<img src="${w.gambar}" alt="Sampul ${w.judul}">`:""}<h1>${w.judul}</h1>${w.pembuka?`<p class="pembuka">${w.pembuka}</p>`:""}${w.petikan?`<p class="petikan">“${w.petikan}”</p>`:""}${w.sinopsis?`<p class="teks">${w.sinopsis}</p>`:""}</section>
+  const data=[["Jenis",NAMA[w.kategori]],["Genre",String(w.genre||"").split(",").map(x=>x.trim()).filter(Boolean).join(", ")],["Tahun terbit",(w.tanggal||"").slice(0,4)]].filter(x=>x[1]);
+  // buang tanda kutip yang sudah diketik agar tidak dobel
+  const petikan=String(w.petikan||"").trim().replace(/^["“”]+|["“”]+$/g,"");
+  return `<article class="karya-buku"><section class="sinopsis"><div class="info">${w.gambar?`<img src="${w.gambar}" alt="Sampul ${w.judul}">`:""}<h1>${w.judul}</h1><dl>${data.map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join("")}</dl></div><div>${w.pembuka?`<p class="pembuka">${w.pembuka}</p>`:""}${petikan?`<p class="petikan">“${petikan}”</p>`:""}${w.sinopsis?`<p class="teks">${w.sinopsis}</p>`:""}</div></section>
 ${q.length?`<section class="geser" aria-label="Kutipan"><button type="button" data-geser="-1" aria-label="Kutipan sebelumnya">‹</button><div aria-live="polite">${q.map((x,i)=>`<figure${i?" hidden":""}><blockquote>“${x.teks}”</blockquote><figcaption>${x.sumber||w.judul}</figcaption></figure>`).join("")}</div><button type="button" data-geser="1" aria-label="Kutipan berikutnya">›</button></section>`:""}
 ${e.length?`<section><h2>Edisi</h2><div class="edisi">${e.map(x=>`<figure><img src="${x.gambar}" alt="Sampul edisi"><figcaption>${x.tanggal?tgl(x.tanggal):""}</figcaption></figure>`).join("")}</div></section>`:""}
 ${t.length?`<section><h2>Tokoh cerita</h2><div class="tokoh">${t.map(x=>`<div>${x.gambar?`<img src="${x.gambar}" alt="${x.nama}">`:""}<h3>${x.nama}</h3><p class="teks">${x.ket||""}</p></div>`).join("")}</div></section>`:""}
