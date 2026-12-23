@@ -1,9 +1,9 @@
 :root{--latar:#fff;--teks:#000;--garis:#ddd;color-scheme:light}
 :root[data-tema="gelap"]{--latar:#000;--teks:#fff;--garis:#333;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{background:var(--latar);color:var(--teks);font:1.125rem/1.7 Newsreader,Georgia,serif;max-width:46rem;margin:auto;padding:0 1.25rem}
+body{background:var(--latar);color:var(--teks);font:1.0625rem/1.7 "Source Sans 3","Helvetica Neue",Arial,sans-serif;max-width:76rem;margin:auto;padding:0 1.25rem}
 a{color:inherit;text-underline-offset:4px}
-header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--teks)}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0;position:relative}
 .nama{font-size:1.5rem;font-weight:600;text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:1.1rem;align-items:center}
 nav a,nav button{font:inherit;font-size:1rem;background:none;border:0;color:inherit;text-decoration:none;cursor:pointer}
@@ -22,3 +22,20 @@ h1{font-size:2.5rem;line-height:1.15;font-weight:400;margin-bottom:1.5rem}
 .galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1.5rem}
 img{width:100%;display:block}
 footer{border-top:1px solid var(--garis);padding:1.5rem 0;font-size:.9rem}
+
+header{align-items:flex-start;padding-bottom:9rem}
+.nama{font-weight:500}
+nav{gap:1.75rem;justify-content:flex-end}
+nav>a,.grup>button,#tema{font-size:.9rem;font-weight:500;text-transform:uppercase}
+nav a:hover,nav button:hover{text-decoration:none;opacity:.55}
+.aktif::before{content:"• "}
+.grup{position:static}
+.sub{top:4.25rem;left:0;right:0;border:0;padding:0;justify-content:flex-end;gap:2.5rem;font-size:.85rem;line-height:1.5}
+.grup.buka .sub{display:flex;flex-wrap:wrap;background:var(--latar);padding-bottom:1rem}
+.kolom{min-width:8rem;max-width:14rem}
+.sub .kolom a{text-transform:none;font-size:.85rem;font-weight:400}
+.sub .kolom .judul{color:#888;text-transform:uppercase;margin-bottom:.3rem}
+h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:500;line-height:1.1;text-align:right;margin-bottom:3rem}
+main>:not(h1):not(.galeri){max-width:48rem}
+footer{border:0}
+@media(max-width:40rem){header{padding-bottom:1rem}nav{justify-content:flex-start;gap:1rem}.sub{position:static;width:100%;justify-content:flex-start;gap:1.25rem}.grup.buka{width:100%}}
