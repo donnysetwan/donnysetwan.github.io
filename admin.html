@@ -47,6 +47,7 @@ function gambar(){
   $("form").replaceChildren(
     el("h2",{textContent:"Situs"}),isian(S,"nama","Nama website"),isian(S,"kaki","Teks bawah"),
     el("details",{},el("summary",{textContent:"Nama menu (kosongkan untuk menyembunyikan)"}),...Object.keys(S.menu).map(k=>isian(S.menu,k,k))),
+    isian(S,"pohon","Susunan menu Proyek (satu spasi di depan = satu tingkat lebih dalam)","panjang"),
     el("h2",{textContent:"Beranda"}),isian(B,"judul","Judul cerita"),isian(B,"sinopsis","Sinopsis","panjang"),isian(B,"foto","Foto","foto"),
     daftar("Bab",B.bab,()=>({id:"bab-"+Date.now(),judul:"Bab baru",link:"",isi:""}),[["judul","Judul"],["link","Link luar (kosongkan bila isi ditulis di sini)"],["isi","Isi bab","panjang"]]),
     daftar("Karya",D.KARYA,()=>({id:"karya-"+Date.now(),kategori:"novel",judul:"Karya baru",tanggal:new Date().toISOString().slice(0,10),isi:"",baru:1}),[["judul","Judul"],["kategori","Kategori","kat"],["tanggal","Tanggal","tanggal"],["gambar","Gambar","foto"],["isi","Isi","panjang"]]),
@@ -61,6 +62,7 @@ $("buka").onclick=async()=>{
     sha=f.sha;
     D.BERANDA??={judul:"Mimpi Toko Buku, Setipis Kertas?",sinopsis:"",foto:"",bab:[{id:"bab-1",judul:"Mimpi Toko Buku, Setipis Kertas?",link:"",isi:"Tulis isi bab di sini."}]};
     D.SITUS??={nama:"Donny Setiawan",kaki:"© Donny Setiawan",menu:{novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi",arsip:"Arsip",tentang:"Tentang Saya"}};
+    if(!D.SITUS.pohon){ const h=await (await fetch("index.html?"+Date.now())).text(); D.SITUS.pohon=h.match(/POHON_AWAL = `([^`]*)`/)?.[1]||""; }
     gambar();$("masuk").hidden=true;$("bar").hidden=false;pesan("");
   }catch(e){pesan(e.message)}
 };
