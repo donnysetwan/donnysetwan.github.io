@@ -135,12 +135,13 @@ function pilihTanggal(kat,label){
 function buku(kat,label){
   const kunci=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
   const jalur=[], baris=(D.SITUS.pohon||"").split("\n").filter(b=>b.trim());
+  const punya=D.KARYA.some(x=>x.kategori===kat); // judul dari menu hanya dipakai bila belum ada sampul
   baris.forEach((b,i)=>{
     const d=b.search(/\S/), n=b.trim();
     jalur.length=d; jalur[d]=kunci(n);
     const daun=!baris[i+1]||baris[i+1].search(/\S/)<=d;
     const jenis=jalur.slice(0,d).reverse().find(x=>["novel","novela","novelet"].includes(x));
-    if(daun && jenis===kat && !D.KARYA.some(x=>x.kategori===kat&&kunci(x.judul)===kunci(n))) D.KARYA.push({id:"buku-"+kat+"-"+kunci(n),kategori:kat,judul:n,tanggal:"",isi:""});
+    if(!punya && daun && jenis===kat && !D.KARYA.some(x=>x.kategori===kat&&kunci(x.judul)===kunci(n))) D.KARYA.push({id:"buku-"+kat+"-"+kunci(n),kategori:kat,judul:n,tanggal:"",isi:""});
   });
   const kotak=el("section",{},el("h2",{textContent:"Sampul "+label}));
   D.KARYA.filter(x=>x.kategori===kat).forEach(x=>{
