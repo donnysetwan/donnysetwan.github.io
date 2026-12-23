@@ -138,7 +138,7 @@ const KARYA = [
       {
         "nama": "Siti",
         "gambar": "gambar/1798042178449-Gemini_Generated_Image_1f2635777171d857.png",
-        "ket": "Siti adalah anak pertama dari keluarga pekerja perkebunan teh. Ia harus dijodohkan oleh seorang singkeh. Ia menolaknya dan memilih menikah siri dengan seorang mandor perkebunan. Selama hidup Siti hanya ingin mencari jati dirinya."
+        "ket": "Siti adalah anak pertama dari keluarga pekerja perkebunan teh. Ia harus dijodohkan oleh seorang singkeh. Ia menolaknya dan memilih menikah siri dengan seorang mandor perkebunan. Selama hidup, Siti hanya ingin mengenal jati dirinya."
       },
       {
         "nama": "Fiso",
