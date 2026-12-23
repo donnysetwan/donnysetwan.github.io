@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Donny Setiawan</title>
-<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Gentium+Book+Plus&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--latar:#fff;--teks:#000;--garis:#ddd;color-scheme:light}
 :root:has(#gelap:checked){--latar:#000;--teks:#fff;--garis:#333;color-scheme:dark}
@@ -70,6 +70,13 @@ nav label:has(:focus-visible){outline:2px solid}
 .kosong{aspect-ratio:4/3;border:1px solid var(--garis);display:grid;place-items:center;color:#888}
 h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .sub a[hidden]{display:none}
+.beranda{display:block;max-width:40rem;margin:auto;text-align:center;font-family:"Gentium Book Plus",Georgia,serif}
+.beranda img,.beranda .kosong{width:100%;height:auto;margin:auto}
+.beranda h2{font:700 3.5rem/1.2 Caveat,cursive;margin:2.5rem 0 1.5rem}
+.beranda ul{list-style:none;padding:0;font-size:1.3rem}
+.beranda li{margin-bottom:.75rem}
+.beranda .teks{margin:1.5rem auto}
+:root:has(#gelap:checked) .beranda img{background:#fff}
 </style>
 </head>
 <body>
@@ -100,7 +107,7 @@ if(typeof TENTANG==="undefined") window.TENTANG="";
 </script>
 <script>
 const isi = document.getElementById("isi");
-const B = typeof BERANDA!=="undefined" ? BERANDA : {judul:"Mimpi Toko Buku, Setipis Kertas?",sinopsis:"",foto:"",bab:[{id:"bab-1",judul:"Bab 1",link:"",isi:"Tulis isi bab di sini."},{id:"bab-2",judul:"Bab 2",link:"",isi:""}]};
+const B = typeof BERANDA!=="undefined" ? BERANDA : {judul:"Mimpi Toko Buku, Setipis Kertas?",sinopsis:"",foto:"",bab:[{id:"bab-1",judul:"Mimpi Toko Buku, Setipis Kertas?",link:"",isi:"Tulis isi bab di sini."}]};
 if(typeof SITUS!=="undefined"){
   document.title = document.querySelector(".nama").textContent = SITUS.nama;
   document.querySelector("footer").textContent = SITUS.kaki;
@@ -134,7 +141,7 @@ function tampil(){
     const x=B.bab.find(x=>x.id===id);
     isi.innerHTML = `<h1>${x.judul}</h1><div class="teks">${x.isi||""}</div><p><a href="#/">Kembali ke daftar bab</a></p>`;
   }
-  else isi.innerHTML = `<div class="beranda">${B.foto?`<img src="${B.foto}" alt="${B.judul}">`:'<div class="kosong">Foto belum diunggah</div>'}<div><h2>${B.judul}</h2><p class="teks">${B.sinopsis}</p><ul class="daftar">${B.bab.map(x=>`<li><a href="${x.link||"#/bab/"+x.id}">${x.judul}</a></li>`).join("")}</ul></div></div>`;
+  else isi.innerHTML = `<div class="beranda">${B.foto?`<img src="${B.foto}" alt="${B.judul}">`:'<div class="kosong">Gambar belum diunggah</div>'}<h2>Chapter:</h2><ul>${B.bab.map(x=>`<li><a href="${x.link||"#/bab/"+x.id}">${x.judul}</a></li>`).join("")}</ul><p class="teks">${B.sinopsis}</p></div>`;
   const aktif = hal==="karya" && k ? k.kategori : hal;
   grup.forEach(g=>g.firstElementChild.classList.toggle("aktif", !!g.querySelector(`[href="#/${aktif}"]`)));
   document.querySelectorAll("nav>a").forEach(a=>a.classList.toggle("aktif", a.hash==="#/"+aktif));
