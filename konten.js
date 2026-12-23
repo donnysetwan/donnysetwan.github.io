@@ -33,7 +33,7 @@ const KARYA = [
     "kategori": "lukisan",
     "judul": "Pemikir",
     "tanggal": "2026-12-23",
-    "isi": "",
+    "isi": "Lukisan ini terinspirasi dari sebuah adegan di film The Crown. Saya membuatnya menjadi lebih dramatis dengan seorang pria berkepala pelontos dengan melihat jendela sambil memegang dagu. Di bawahnya meja dan beberapa hiasan seperti bingkai foto.",
     "gambar": "gambar/1798003424985-1702025903571.jpg",
     "tahun": "2021",
     "teknik": "Cat akrilik",
