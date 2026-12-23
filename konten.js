@@ -154,17 +154,20 @@ const KARYA = [
     "petikan": "Di tanah Priangan 1925, ketika dunia berupaya meniadakan diri, hanya kehendak pribadi yang mampu membuatmu tetap ada.",
     "edisi": [
       {
-        "gambar": "gambar/1798039156919-pangledjar.jpg"
+        "gambar": "gambar/1798039156919-pangledjar.jpg",
+        "tanggal": "2026-04-20"
       },
       {
         "gambar": "gambar/1798039321749-25-Mei-2025-11.27.12.jpg",
         "tanggal": "2025-05-25"
       },
       {
-        "gambar": "gambar/1798039349097-Pangledjar-2024-Sampul.jpg"
+        "gambar": "gambar/1798039349097-Pangledjar-2024-Sampul.jpg",
+        "tanggal": "2024-03-12"
       },
       {
-        "gambar": "gambar/1798039358362-Pangledjar-cover-hd.jpg"
+        "gambar": "gambar/1798039358362-Pangledjar-cover-hd.jpg",
+        "tanggal": "2021-05-25"
       }
     ]
   },
