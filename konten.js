@@ -39,6 +39,18 @@ const KARYA = [
     "teknik": "Cat akrilik",
     "ukuran": "20x30 cm",
     "terjemahan": "The Thinker"
+  },
+  {
+    "id": "karya-1798004498032",
+    "kategori": "lukisan",
+    "judul": "Dua",
+    "tanggal": "2026-12-23",
+    "isi": "",
+    "gambar": "gambar/1798004515639-412081553_265345886214626_4009419629592330363_n.webp",
+    "terjemahan": "The Two's",
+    "tahun": "2021",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "20x30 cm"
   }
 ];
 const BERANDA = {
