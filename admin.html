@@ -1,7 +1,13 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Admin</title>
 <style>body{font:1rem/1.5 system-ui,sans-serif;max-width:48rem;margin:auto;padding:1rem;background:#fff;color:#000}
 input,textarea,select,button{font:inherit;padding:.4rem}label{display:block;margin:.5rem 0}label>input:not([type=file]),textarea,select{width:100%;box-sizing:border-box}
-textarea{min-height:8rem}details{border-bottom:1px solid #ddd;padding:.5rem 0}summary{cursor:pointer}#bar{position:sticky;bottom:0;background:#fff;padding:.75rem 0;border-top:1px solid #000}</style></head><body>
+textarea{min-height:8rem}details{border-bottom:1px solid #ddd;padding:.5rem 0}summary{cursor:pointer}#bar{position:sticky;bottom:0;background:#fff;padding:.75rem 0;border-top:1px solid #000}.baris{display:flex;gap:.25rem;margin:.35rem 0}.baris input{flex:1;min-width:6rem}
+.cabang details{margin-left:1rem;border:0;padding:0}
+.alat{display:flex;flex-wrap:wrap;gap:.25rem}
+.editor{border:1px solid #888;min-height:16rem;padding:.75rem;margin:.35rem 0 1rem;font-family:Georgia,serif}
+.editor img{max-width:100%}.editor blockquote{border-left:3px solid #ccc;margin-left:0;padding-left:1rem;font-style:italic}
+.editor figcaption{color:#777;font-size:.85rem}
+</style></head><body>
 <h1>Admin</h1>
 <div id="masuk"><label>Nama pengguna GitHub<input id="u"></label><label>Nama repository<input id="r"></label><label>Token GitHub<input id="t" type="password"></label><button id="buka">Masuk</button></div>
 <div id="form"></div><div id="bar" hidden><button id="simpan">Simpan ke website</button> <a href="./" target="_blank">Lihat website</a></div><p id="pesan" role="status"></p>
@@ -52,15 +58,79 @@ function seni(kat,label){
   kotak.append(el("button",{textContent:"+ Tambah "+label.toLowerCase(),onclick:()=>{D.KARYA.push({id:"karya-"+Date.now(),kategori:kat,judul:label+" baru",tanggal:new Date().toISOString().slice(0,10),isi:"",baru:1});ubah=true;gambar()}}));
   return kotak;
 }
+const buka=new Set(), pratinjau={};
+let pohon, teksPohon;
+function editorMenu(){
+  const S=D.SITUS;
+  if(teksPohon!==S.pohon){
+    const akar={anak:[]}, tumpuk=[akar];
+    S.pohon.split("\n").filter(x=>x.trim()).forEach(x=>{const d=Math.min(x.search(/\S/),tumpuk.length-1),n={nama:x.trim(),anak:[]};tumpuk[d].anak.push(n);tumpuk.length=d+1;tumpuk.push(n)});
+    pohon=akar; teksPohon=S.pohon;
+  }
+  const tulis=()=>{const h=[];(function j(n,d){n.anak.forEach(a=>{h.push(" ".repeat(d)+a.nama);j(a,d+1)})})(pohon,0);teksPohon=S.pohon=h.join("\n");ubah=true};
+  const ubahLalu=fn=>()=>{fn();tulis();gambar()};
+  const baris=(n,induk)=>{
+    const i=el("input",{value:n.nama,oninput:()=>{n.nama=i.value.trim()||"Tanpa nama";tulis()}});
+    const geser=a=>ubahLalu(()=>{const s=induk.anak,p=s.indexOf(n),q=p+a;if(q>=0&&q<s.length)[s[p],s[q]]=[s[q],s[p]]});
+    const tombol=(teks,judul,fn)=>el("button",{textContent:teks,title:judul,onclick:fn});
+    const alat=el("div",{className:"baris"},i,tombol("↑","Naikkan",geser(-1)),tombol("↓","Turunkan",geser(1)),
+      tombol("+ Sub","Tambah sub menu",ubahLalu(()=>{n.anak.push({nama:"Menu baru",anak:[]});buka.add(n)})),
+      tombol("Hapus","Hapus menu",()=>{if(confirm("Hapus "+n.nama+" beserta sub menunya?"))ubahLalu(()=>induk.anak.splice(induk.anak.indexOf(n),1))()}));
+    if(!n.anak.length) return el("div",{className:"cabang"},alat);
+    const d=el("details",{open:buka.has(n)},el("summary",{textContent:"Sub menu "+n.nama+" ("+n.anak.length+")"}),...n.anak.map(a=>baris(a,n)));
+    d.ontoggle=()=>d.open?buka.add(n):buka.delete(n);
+    return el("div",{className:"cabang"},alat,d);
+  };
+  return el("section",{},el("h2",{textContent:"Menu Proyek"}),...pohon.anak.map(a=>baris(a,pohon)),el("button",{textContent:"+ Menu utama",onclick:ubahLalu(()=>pohon.anak.push({nama:"Menu baru",anak:[]}))}));
+}
+function editorTeks(x){
+  const e=el("div",{className:"editor",contentEditable:"true"});
+  if(!x.html){const d=el("div",{textContent:x.isi||""});e.innerHTML=d.innerHTML.replace(/\n/g,"<br>")} else e.innerHTML=x.isi||"";
+  e.querySelectorAll("img").forEach(g=>{const p=g.getAttribute("src");if(pratinjau[p]){g.dataset.asli=p;g.src=pratinjau[p]}});
+  const catat=()=>{const c=e.cloneNode(true);c.querySelectorAll("img[data-asli]").forEach(g=>{g.setAttribute("src",g.dataset.asli);g.removeAttribute("data-asli")});x.isi=c.innerHTML;x.html=true;ubah=true};
+  e.oninput=catat;
+  e.onpaste=v=>{v.preventDefault();document.execCommand("insertText",false,v.clipboardData.getData("text/plain"))};
+  let posisi;
+  const tombol=(teks,fn)=>el("button",{textContent:teks,onmousedown:v=>v.preventDefault(),onclick:()=>{e.focus();fn();catat()}});
+  const perintah=(c,v)=>document.execCommand(c,false,v);
+  const file=el("input",{type:"file",accept:"image/*",hidden:true});
+  file.onchange=async()=>{const g=file.files[0];if(!g)return;pesan("Mengunggah foto...");
+    try{const p=`gambar/${Date.now()}-${g.name.replace(/[^\w.]+/g,"-")}`;
+      await api(p,{message:"Unggah foto",content:b64(await g.arrayBuffer())});
+      pratinjau[p]=URL.createObjectURL(g);
+      const img=el("img",{src:pratinjau[p],alt:""});img.dataset.asli=p;
+      const f=el("figure",{},img,el("figcaption",{textContent:"Tulis keterangan foto"}));
+      let n=posisi;while(n&&n.parentNode!==e)n=n.parentNode;
+      e.insertBefore(f,n?n.nextSibling:null);f.after(el("p",{},el("br")));
+      file.value="";catat();pesan("Foto disisipkan. Klik Simpan.");
+    }catch(err){pesan(err.message)}};
+  const bar=el("div",{className:"alat"},
+    tombol("Tebal",()=>perintah("bold")),tombol("Miring",()=>perintah("italic")),
+    tombol("Kutipan",()=>perintah("formatBlock","blockquote")),tombol("Paragraf",()=>perintah("formatBlock","p")),
+    tombol("Tautan",()=>{const s=getSelection(),r=s.rangeCount&&s.getRangeAt(0).cloneRange();const u=prompt("Alamat tautan (https://...)");if(u&&r){s.removeAllRanges();s.addRange(r);perintah("createLink",u)}}),
+    el("button",{textContent:"Sisipkan foto",onmousedown:v=>v.preventDefault(),onclick:()=>{const s=getSelection();posisi=s.rangeCount&&e.contains(s.anchorNode)?s.anchorNode:null;file.click()}}));
+  return el("div",{},el("p",{textContent:"Isi tulisan"}),bar,e,file);
+}
+function tulisan(kat,label){
+  const kotak=el("section",{},el("h2",{textContent:label}));
+  D.KARYA.filter(x=>x.kategori===kat).forEach(x=>{
+    const hapus=el("button",{textContent:"Hapus tulisan",onclick:()=>{if(confirm("Hapus "+x.judul+"?")){D.KARYA.splice(D.KARYA.indexOf(x),1);ubah=true;gambar()}}});
+    const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul||"(tanpa judul)"}),isian(x,"judul","Judul"),isian(x,"kutipan","Kutipan pembuka (boleh kosong)"),isian(x,"penulis","Penulis"),isian(x,"tanggal","Tanggal","tanggal"),editorTeks(x),hapus);
+    d.ontoggle=()=>d.open?buka.add(x.id):buka.delete(x.id);
+    kotak.append(d);
+  });
+  kotak.append(el("button",{textContent:"+ Tulisan baru",onclick:()=>{const id="karya-"+Date.now();D.KARYA.push({id,kategori:kat,judul:"Judul baru",penulis:"Donny Setiawan",tanggal:new Date().toISOString().slice(0,10),isi:"",html:true});buka.add(id);ubah=true;gambar()}}));
+  return kotak;
+}
 function gambar(){
   const S=D.SITUS,B=D.BERANDA;
   $("form").replaceChildren(
     el("h2",{textContent:"Situs"}),isian(S,"nama","Nama website"),isian(S,"kaki","Teks bawah"),isian(S,"ikon","Ikon tab (gambar persegi; kosongkan untuk ikon DS)","foto"),
-    el("details",{},el("summary",{textContent:"Nama menu (kosongkan untuk menyembunyikan)"}),...Object.keys(S.menu).map(k=>isian(S.menu,k,k))),
-    isian(S,"pohon","Susunan menu Proyek (satu spasi di depan = satu tingkat lebih dalam)","panjang"),
+    editorMenu(),
     el("h2",{textContent:"Beranda"}),isian(B,"judul","Judul cerita"),isian(B,"sinopsis","Sinopsis","panjang"),isian(B,"foto","Foto","foto"),
     daftar("Bab",B.bab,()=>({id:"bab-"+Date.now(),judul:"Bab baru",link:"",isi:""}),[["judul","Judul"],["link","Link luar (kosongkan bila isi ditulis di sini)"],["isi","Isi bab","panjang"]]),
     seni("lukisan","Lukisan"),seni("fotografi","Fotografi"),seni("kartografi","Kartografi"),
+    tulisan("ulasan","Ulasan"),tulisan("blog-pribadi","Blog Pribadi"),tulisan("travel-blog","Travel Blog"),
     el("h2",{textContent:"Tentang Saya"}),isian(D,"TENTANG","Perkenalan","panjang"));
 }
 $("buka").onclick=async()=>{
