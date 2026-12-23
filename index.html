@@ -113,8 +113,8 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .badan blockquote{margin:1.5rem 0;padding-left:1.25rem;border-left:3px solid var(--garis);font-style:italic;color:#777}
 .badan figure{margin:2rem 0;padding:.75rem;border:1px solid var(--garis)}
 .badan figcaption{font:.85rem "Source Sans 3",sans-serif;color:#888;margin-top:.5rem}
-.halaman{display:grid;grid-template-columns:minmax(0,40rem) 17rem;gap:4rem;justify-content:center;align-items:start}
-.halaman .artikel{margin:0 0 4rem;width:100%}
+.halaman{display:grid;grid-template-columns:minmax(0,54rem) 19rem;gap:4rem;justify-content:center;align-items:start}
+.halaman .artikel{margin:0 0 4rem;width:100%;max-width:none}
 .halaman .oleh{display:flex;justify-content:space-between;gap:1rem;border-block:1px solid var(--garis);padding:.4rem 0}
 .oleh a{text-decoration:none;font-weight:600}
 .halaman aside{border-top:1px solid var(--teks);font-family:"Gentium Book Plus",Georgia,serif}
@@ -122,7 +122,10 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .kartu{display:grid;grid-template-columns:4rem 1fr;gap:.75rem;padding:.8rem 0;border-bottom:1px solid var(--garis);text-decoration:none;font-size:.85rem;line-height:1.35}
 .kartu img{width:4rem;height:4rem;object-fit:cover}
 .kartu b{display:block;font-weight:400;font-size:1rem;margin-bottom:.2rem}
-@media(max-width:60rem){.halaman{grid-template-columns:minmax(0,40rem)}}
+@media(max-width:60rem){.halaman{grid-template-columns:minmax(0,54rem)}}
+.sub .kolom a.judul:first-child{margin-top:0}
+.sub .kolom a.lagi{color:#888;text-decoration:underline}
+.semua a{display:block;padding:.8rem 0;border-bottom:1px solid var(--garis)}
 </style>
 </head>
 <body>
@@ -213,7 +216,8 @@ Seni
   Peta 3`;
 // Susunan menu: satu spasi di depan = satu tingkat lebih dalam
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-const JUDUL = {};
+const JUDUL = {}, SEMUA = {};
+const BATAS = 4; // jumlah judul per daftar di sub menu
 {
   const akar={anak:[]}, tumpuk=[akar];
   ((typeof SITUS!=="undefined" && SITUS.pohon) || POHON_AWAL).split("\n").filter(x=>x.trim()).forEach(x=>{
@@ -223,6 +227,7 @@ const JUDUL = {};
   // daftar di menu mengikuti isi Admin
   const ikut=n=>{
     const w=KARYA.filter(x=>x.kategori===slug(n.nama) && ["lukisan","fotografi","kartografi",...BLOG].includes(x.kategori));
+    if(BLOG.includes(slug(n.nama))) w.sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
     if(w.length) n.anak=w.map(x=>({nama:x.judul,anak:[]})); else n.anak.forEach(ikut);
   };
   akar.anak.forEach(k=>k.anak.forEach(ikut));
@@ -230,7 +235,12 @@ const JUDUL = {};
     const p=[...jalur,n.nama];
     if(n.anak.length){
       // lewati subjudul bila namanya sama dengan satu-satunya induknya, mis. Puisi > Puisi
-      const isiAnak=n.anak.map(a=>buat(a,p)).join("");
+      const daftarAnak=n.anak.map(a=>buat(a,p));
+      let isiAnak=daftarAnak.join("");
+      if(daftarAnak.length>BATAS && n.anak.every(a=>!a.anak.length)){
+        const id=p.map(slug).join("_"); SEMUA[id]={nama:n.nama,isi:isiAnak};
+        isiAnak=daftarAnak.slice(0,BATAS).join("")+`<a class="lagi" href="#/semua/${id}">Lebih banyak</a>`;
+      }
       return n.nama===jalur.at(-1) && jalur.length>1 && JUDUL_SAMA(n) ? isiAnak : (BLOG.includes(slug(n.nama))?`<a class="judul" href="#/${slug(n.nama)}">${n.nama}</a>`:`<span class="judul">${n.nama}</span>`)+isiAnak;
     }
     const id=p.map(slug).join("_"); JUDUL[id]=n.nama;
@@ -303,6 +313,7 @@ function tampil(){
     const t=decodeURIComponent(id||"");
     isi.innerHTML = `<h1>#${t.replace(/</g,"&lt;")}</h1>`+daftar(urut.filter(x=>daftarTag(x).includes(t)));
   }
+  else if(hal==="semua" && SEMUA[id]) isi.innerHTML = `<h1>${SEMUA[id].nama}</h1><div class="semua">${SEMUA[id].isi}</div>`;
   else if(hal==="arsip") isi.innerHTML = "<h1>Arsip</h1>"+daftar(urut);
   else if(hal==="tentang") isi.innerHTML = `<h1>Tentang Saya</h1><p class="teks">${TENTANG}</p>`;
   else if(hal==="bab" && B.bab.some(x=>x.id===id)){
