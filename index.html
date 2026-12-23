@@ -98,6 +98,10 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .seni dl>div{padding:.8rem 0;border-bottom:1px solid var(--garis)}
 .seni dt{color:#777;font-size:.9rem}
 .seni .label{display:inline-block;margin-top:2rem;padding:.4rem 1rem;background:var(--teks);color:var(--latar);text-decoration:none;font-size:.9rem}
+.seni section h2{font-size:1.3rem;margin:1rem 0 .5rem}
+.tag{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.tag a{border:1px solid var(--garis);border-radius:2rem;padding:.1rem .8rem;font-size:.9rem;text-decoration:none}
+.tag a:hover{border-color:var(--teks)}
 </style>
 </head>
 <body>
@@ -232,10 +236,11 @@ function galeri(list){
   return '<div class="galeri">'+list.map(k=>`<a href="#/karya/${k.id}">${k.gambar?`<img src="${k.gambar}" alt="${k.judul}">`:""}${k.judul}</a>`).join("")+"</div>";
 }
 const SENI = ["lukisan","fotografi","kartografi"];
+const daftarTag = w => String(w.tag||"").split(",").map(t=>t.trim().replace(/^#/,"")).filter(Boolean);
 function halamanSeni(w,judul,kat){
   const tahun = w.tahun || (w.tanggal||"").slice(0,4) || "N/A";
   const data = [["No.",w.nomor],["Judul asli",judul],["Judul terjemahan",w.terjemahan],["Tahun",tahun],["Teknik dan bahan",w.teknik],["Ukuran (t × l, cm)",w.ukuran]];
-  return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl>${w.isi?`<p class="teks">${w.isi}</p>`:""}${NAMA[kat]?`<a class="label" href="#/${kat}">${NAMA[kat]}</a>`:""}</div></div></article>`;
+  return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}${w.isi?`<section><h2>Cerita di baliknya</h2><p class="teks">${w.isi}</p></section>`:""}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl><p class="tag">${NAMA[kat]?`<a href="#/${kat}">#${NAMA[kat]}</a>`:""}${daftarTag(w).map(t=>`<a href="#/tag/${encodeURIComponent(t)}">#${t}</a>`).join("")}</p></div></div></article>`;
 }
 function tampil(){
   const [hal="", id] = location.hash.slice(2).split("/");
@@ -254,6 +259,10 @@ function tampil(){
     const list = urut.filter(x=>x.kategori===hal);
     const seni = ["lukisan","fotografi","kartografi"].includes(hal);
     isi.innerHTML = `<h1>${NAMA[hal]}</h1>`+(seni?galeri(list):daftar(list));
+  }
+  else if(hal==="tag"){
+    const t=decodeURIComponent(id||"");
+    isi.innerHTML = `<h1>#${t.replace(/</g,"&lt;")}</h1>`+daftar(urut.filter(x=>daftarTag(x).includes(t)));
   }
   else if(hal==="arsip") isi.innerHTML = "<h1>Arsip</h1>"+daftar(urut);
   else if(hal==="tentang") isi.innerHTML = `<h1>Tentang Saya</h1><p class="teks">${TENTANG}</p>`;
