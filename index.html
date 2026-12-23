@@ -108,11 +108,21 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .epigraf{font-style:italic;color:#777;padding:0 2rem;margin-bottom:1.5rem}
 .artikel hr{border:0;border-top:1px solid var(--garis);margin-bottom:1.5rem}
 .oleh{font:.8rem "Source Sans 3",sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.5rem}
-.badan p,.badan>div{margin-bottom:1.2rem}
+.badan p,.badan div{margin:0;min-height:1.7em}
 .badan a{color:#c0503a}
 .badan blockquote{margin:1.5rem 0;padding-left:1.25rem;border-left:3px solid var(--garis);font-style:italic;color:#777}
 .badan figure{margin:2rem 0;padding:.75rem;border:1px solid var(--garis)}
 .badan figcaption{font:.85rem "Source Sans 3",sans-serif;color:#888;margin-top:.5rem}
+.halaman{display:grid;grid-template-columns:minmax(0,40rem) 17rem;gap:4rem;justify-content:center;align-items:start}
+.halaman .artikel{margin:0 0 4rem;width:100%}
+.halaman .oleh{display:flex;justify-content:space-between;gap:1rem;border-block:1px solid var(--garis);padding:.4rem 0}
+.oleh a{text-decoration:none;font-weight:600}
+.halaman aside{border-top:1px solid var(--teks);font-family:"Gentium Book Plus",Georgia,serif}
+.halaman aside h2{font:600 .75rem "Source Sans 3",sans-serif;text-transform:uppercase;letter-spacing:.08em;padding:.75rem 0;margin:0;border-bottom:1px solid var(--garis)}
+.kartu{display:grid;grid-template-columns:4rem 1fr;gap:.75rem;padding:.8rem 0;border-bottom:1px solid var(--garis);text-decoration:none;font-size:.85rem;line-height:1.35}
+.kartu img{width:4rem;height:4rem;object-fit:cover}
+.kartu b{display:block;font-weight:400;font-size:1rem;margin-bottom:.2rem}
+@media(max-width:60rem){.halaman{grid-template-columns:minmax(0,40rem)}}
 </style>
 </head>
 <body>
@@ -257,7 +267,12 @@ function halamanSeni(w,judul,kat){
   return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}${w.isi?`<section><h2>Cerita di baliknya</h2><p class="teks">${w.isi}</p></section>`:""}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl></div></div></article>`;
 }
 function artikel(w){
-  return `<article class="artikel"><h1><a href="#/karya/${w.id}">${w.judul}</a></h1>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<hr><p class="oleh">Oleh ${w.penulis||"Donny Setiawan"}${w.tanggal?" · "+tgl(w.tanggal):""}</p><div class="${w.html?"badan":"badan teks"}">${w.isi||""}</div></article>`;
+  const lain = urut.filter(x=>x.kategori===w.kategori && x.id!==w.id).slice(0,8);
+  const kartu = x=>{
+    const foto = (String(x.isi).match(/<img[^>]+src="([^"]+)"/)||[])[1];
+    return `<a class="kartu" href="#/karya/${x.id}">${foto?`<img src="${foto}" alt="">`:"<span></span>"}<span><b>${x.judul}</b>Oleh ${x.penulis||"Donny Setiawan"}<br>${x.tanggal?tgl(x.tanggal):""}</span></a>`;
+  };
+  return `<div class="halaman"><article class="artikel"><h1>${w.judul}</h1><p class="oleh"><span>Oleh ${w.penulis||"Donny Setiawan"}${w.tanggal?" · "+tgl(w.tanggal):""}</span><a href="#/${w.kategori}">${NAMA[w.kategori]}</a></p>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<div class="${w.html?"badan":"badan teks"}">${w.isi||""}</div></article><aside><h2>${NAMA[w.kategori]} lainnya</h2>${lain.map(kartu).join("")||"<p>Belum ada tulisan lain.</p>"}</aside></div>`;
 }
 function tampil(){
   const [hal="", id] = location.hash.slice(2).split("/");
@@ -277,7 +292,7 @@ function tampil(){
   }
   else if(BLOG.includes(hal)){
     const l=urut.filter(x=>x.kategori===hal);
-    isi.innerHTML = l.length ? l.map(artikel).join("") : `<h1>${NAMA[hal]}</h1><p>Belum ada tulisan.</p>`;
+    isi.innerHTML = l.length ? artikel(l[0]) : `<h1>${NAMA[hal]}</h1><p>Belum ada tulisan.</p>`;
   }
   else if(NAMA[hal]){
     const list = urut.filter(x=>x.kategori===hal);
