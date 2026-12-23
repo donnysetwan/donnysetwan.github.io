@@ -262,6 +262,14 @@ const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":
   });
   // daftar di menu mengikuti isi Admin
   const ikut=n=>{
+    // Novel, Novela, Novelet: judul di menu mengikuti judul sampul
+    const j=slug(n.nama);
+    if(BUKU.includes(j) && !n.anak.some(a=>slug(a.nama)===j)){
+      const b=KARYA.filter(x=>x.kategori===j).sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
+      if(b.length) n.anak=[...b.map(x=>({nama:x.judul,anak:[]})), ...n.anak.filter(a=>a.anak.length)];
+      n.anak.forEach(a=>a.anak.length && ikut(a));
+      return;
+    }
     const w=KARYA.filter(x=>x.kategori===slug(n.nama) && ["lukisan","fotografi","kartografi",...BLOG].includes(x.kategori));
     if(BLOG.includes(slug(n.nama))) w.sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
     if(w.length) n.anak=w.map(x=>({nama:x.judul,anak:[]})); else n.anak.forEach(ikut);
@@ -342,7 +350,7 @@ function katalog(pilih){
   const pecah = b=>String(b.genre||"").split(",").map(t=>t.trim()).filter(Boolean);
   const kutip = t=>String(t).replace(/"/g,"&quot;").replace(/</g,"&lt;");
   const genre = [...new Set(buku.flatMap(pecah))].sort();
-  isi.innerHTML = `<div class="katalog"><aside><label>Cari judul<input type="search" id="cari" placeholder="Judul ${nama[pilih].toLowerCase()}"></label><fieldset><legend>Genre</legend>${genre.map(g=>`<label><input type="checkbox" value="${kutip(g)}"> ${kutip(g)} <small>${buku.filter(b=>pecah(b).includes(g)).length}</small></label>`).join("")||"<small>Belum ada genre.</small>"}</fieldset></aside><section><h2>${nama[pilih]}</h2><header><b id="jumlah"></b><select id="urutan" aria-label="Urutkan"><option value="baru">Terbaru ke terlama</option><option value="lama">Terlama ke terbaru</option><option value="az">Judul A–Z</option></select></header><div class="rak">${buku.map(b=>`<a class="buku" href="${b.href}" data-judul="${String(b.judul).toLowerCase().replace(/"/g,"&quot;")}" data-genre="${kutip(pecah(b).join("|"))}" data-tahun="${b.tahun||""}">${b.gambar?`<img src="${b.gambar}" alt="" loading="lazy">`:`<span class="polos">${b.judul}</span>`}<i>${b.judul}</i><small>${nama[b.jenis]}${b.tahun?" · "+b.tahun:""}</small></a>`).join("")}</div><p id="nihil" hidden>Judul tidak ditemukan.</p></section></div>`;
+  isi.innerHTML = `<div class="katalog"><aside><label>Cari judul<input type="search" id="cari" placeholder="Judul ${nama[pilih].toLowerCase()}"></label><fieldset><legend>Genre</legend>${genre.map(g=>`<label><input type="checkbox" value="${kutip(g)}"> ${kutip(g)} <small>(${buku.filter(b=>pecah(b).includes(g)).length})</small></label>`).join("")||"<small>Belum ada genre.</small>"}</fieldset></aside><section><h2>${nama[pilih]}</h2><header><b id="jumlah"></b><select id="urutan" aria-label="Urutkan"><option value="baru">Terbaru ke terlama</option><option value="lama">Terlama ke terbaru</option><option value="az">Judul A–Z</option></select></header><div class="rak">${buku.map(b=>`<a class="buku" href="${b.href}" data-judul="${String(b.judul).toLowerCase().replace(/"/g,"&quot;")}" data-genre="${kutip(pecah(b).join("|"))}" data-tahun="${b.tahun||""}">${b.gambar?`<img src="${b.gambar}" alt="" loading="lazy">`:`<span class="polos">${b.judul}</span>`}<i>${b.judul}</i><small>${[kutip(pecah(b).join(", ")),b.tahun].filter(Boolean).join(" · ")}</small></a>`).join("")}</div><p id="nihil" hidden>Judul tidak ditemukan.</p></section></div>`;
   saringKatalog();
 }
 function saringKatalog(){
