@@ -90,6 +90,14 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .sub .kolom .judul:first-child+.judul{margin-top:0}
 @media(min-width:40.01rem){.grup:not(.pilih){position:static}.grup:not(.pilih) .sub{top:4.25rem;left:0;right:0;width:auto;flex-wrap:wrap;justify-content:flex-end;column-gap:2rem;row-gap:1.25rem;max-height:80vh;overflow:auto;padding:.5rem clamp(1.25rem,4vw,4rem) 1.5rem}}
 @media(max-width:40rem){.sub .kolom{width:45%}}
+.seni{max-width:54rem;margin:auto}
+.seni header{display:block;padding:0 0 1rem;border-bottom:1px solid #888}
+.seni h1{text-align:left;font-size:2rem;margin-bottom:.75rem}
+.seni .dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:3rem;padding-top:2rem;align-items:start}
+.seni img,.seni .kosong{padding:0;width:100%;max-width:20rem;margin:2rem auto}
+.seni dl>div{padding:.8rem 0;border-bottom:1px solid var(--garis)}
+.seni dt{color:#777;font-size:.9rem}
+.seni .label{display:inline-block;margin-top:2rem;padding:.4rem 1rem;background:var(--teks);color:var(--latar);text-decoration:none;font-size:.9rem}
 </style>
 </head>
 <body>
@@ -218,13 +226,23 @@ function galeri(list){
   if(!list.length) return "<p>Belum ada karya di sini.</p>";
   return '<div class="galeri">'+list.map(k=>`<a href="#/karya/${k.id}">${k.gambar?`<img src="${k.gambar}" alt="${k.judul}">`:""}${k.judul}</a>`).join("")+"</div>";
 }
+const SENI = ["lukisan","fotografi","kartografi"];
+function halamanSeni(w,judul,kat){
+  const tahun = w.tahun || (w.tanggal||"").slice(0,4) || "N/A";
+  const data = [["No.",w.nomor],["Judul asli",judul],["Judul terjemahan",w.terjemahan],["Tahun",tahun],["Teknik dan bahan",w.teknik],["Ukuran (t × l, cm)",w.ukuran]];
+  return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl>${w.isi?`<p class="teks">${w.isi}</p>`:""}${NAMA[kat]?`<a class="label" href="#/${kat}">${NAMA[kat]}</a>`:""}</div></div></article>`;
+}
 function tampil(){
   const [hal="", id] = location.hash.slice(2).split("/");
   const k = KARYA.find(x=>x.id===id);
-  if(hal==="karya" && k)
+  if(hal==="karya" && k && SENI.includes(k.kategori))
+    isi.innerHTML = halamanSeni(k,k.judul,k.kategori);
+  else if(hal==="karya" && k)
     isi.innerHTML = `<h1>${k.judul}</h1><p><small>${NAMA[k.kategori]}, ${tgl(k.tanggal)}</small></p><br>${k.gambar?`<img src="${k.gambar}" alt="${k.judul}"><br>`:""}<div class="teks">${k.isi||""}</div>`;
   else if(hal==="j" && JUDUL[id]){
     const w=urut.find(x=>slug(String(x.judul))===slug(JUDUL[id]));
+    if(id.startsWith("seni_")) isi.innerHTML = halamanSeni(w||{},JUDUL[id],w&&SENI.includes(w.kategori)?w.kategori:id.split("_")[1]);
+    else
     isi.innerHTML = `<h1>${JUDUL[id]}</h1>${w&&w.gambar?`<img src="${w.gambar}" alt="${w.judul}"><br>`:""}<div class="teks">${w?w.isi||"":"Belum ada isi."}</div>`;
   }
   else if(NAMA[hal]){
