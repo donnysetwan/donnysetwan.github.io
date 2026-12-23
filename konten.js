@@ -1,4 +1,4 @@
-const TENTANG = "Halo, saya Donny Setiawan. Tulis perkenalan singkat Anda di sini.";
+const TENTANG = "Halo, saya Donny Setiawan.";
 const KARYA = [
   {
     "id": "mimpi-toko-buku",
