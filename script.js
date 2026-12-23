@@ -43,13 +43,13 @@ document.querySelector("header").onpointerleave=e=>{ if(e.pointerType==="mouse")
 document.addEventListener("click",e=>{ if(!e.target.closest(".grup")) tutup(); });
 document.addEventListener("keydown",e=>{ if(e.key==="Escape") tutup(); });
 
-const tombol = document.getElementById("tema");
+const tombol = document.querySelectorAll(".tema");
 function pakai(t){
   document.documentElement.dataset.tema = t;
-  tombol.textContent = t==="gelap" ? "Cerah" : "Gelap";
+  tombol.forEach(b=>b.setAttribute("aria-pressed", b.dataset.pilih===t));
   try{ localStorage.setItem("tema",t); }catch(e){}
 }
-tombol.onclick=()=>pakai(document.documentElement.dataset.tema==="gelap"?"cerah":"gelap");
+tombol.forEach(b=>b.onclick=()=>pakai(b.dataset.pilih));
 let awal="cerah"; try{ awal=localStorage.getItem("tema")||"cerah"; }catch(e){}
 pakai(awal);
 addEventListener("hashchange",tampil); tampil();
