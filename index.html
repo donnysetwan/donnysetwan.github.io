@@ -131,6 +131,9 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .badan figure{margin:2rem 0 1.5rem .75rem;max-width:min(calc(100% - .75rem),26rem);border:0;padding:0}
 .badan figure img{margin:0;max-height:26rem}
 .badan figcaption{contain:inline-size;color:var(--teks);margin-left:-.4rem}
+.badan figure{background:#f4f4f4;padding:.75rem .75rem .6rem}
+.badan figcaption{font:.8rem/1.4 "Source Sans 3",sans-serif;color:#777;margin:.5rem 0 0}
+:root:has(#gelap:checked) .badan figure{background:#1a1a1a}
 </style>
 </head>
 <body>
@@ -287,9 +290,9 @@ function artikel(w){
   const lain = urut.filter(x=>x.kategori===w.kategori && x.id!==w.id).slice(0,8);
   const kartu = x=>{
     const foto = (String(x.isi).match(/<img[^>]+src="([^"]+)"/)||[])[1];
-    return `<a class="kartu" href="#/karya/${x.id}">${foto?`<img src="${foto}" alt="">`:"<span></span>"}<span><b>${x.judul}</b>Oleh ${x.penulis||"Donny Setiawan"}<br>${x.tanggal?tgl(x.tanggal):""}</span></a>`;
+    return `<a class="kartu" href="#/karya/${x.id}">${foto?`<img src="${foto}" alt="">`:"<span></span>"}<span><b>${x.judul}</b>${x.tanggal?tgl(x.tanggal):""}</span></a>`;
   };
-  return `<div class="halaman"><article class="artikel"><h1>${w.judul}</h1><p class="oleh"><span>Oleh ${w.penulis||"Donny Setiawan"}${w.tanggal?" · "+tgl(w.tanggal):""}</span><a href="#/${w.kategori}">${NAMA[w.kategori]}</a></p>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<div class="${w.html?"badan":"badan teks"}">${w.isi||""}</div></article><aside><h2>${NAMA[w.kategori]} lainnya</h2>${lain.map(kartu).join("")||"<p>Belum ada tulisan lain.</p>"}</aside></div>`;
+  return `<div class="halaman"><article class="artikel"><h1>${w.judul}</h1><p class="oleh"><span>${w.tanggal?tgl(w.tanggal):""}</span><a href="#/${w.kategori}">${NAMA[w.kategori]}</a></p>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<div class="${w.html?"badan":"badan teks"}">${w.isi||""}</div></article><aside><h2>${NAMA[w.kategori]} lainnya</h2>${lain.map(kartu).join("")||"<p>Belum ada tulisan lain.</p>"}</aside></div>`;
 }
 function tampil(){
   const [hal="", id] = location.hash.slice(2).split("/");
