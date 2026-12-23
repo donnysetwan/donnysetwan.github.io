@@ -50,13 +50,13 @@ function daftar(judul,arr,baru,kolom){
   return kotak;
 }
 function seni(kat,label){
-  const kotak=el("section",{},el("h2",{textContent:label}));
-  D.KARYA.filter(x=>x.kategori===kat&&(!saring||x.tanggal===saring)).forEach(x=>{
+  const kotak=el("section",{},el("h2",{textContent:label}),pilihTanggal(kat,label));
+  D.KARYA.filter(x=>x.kategori===kat&&(!saring[kat]||x.tanggal===saring[kat])).forEach(x=>{
     const hapus=el("button",{textContent:"Hapus",onclick:()=>{if(confirm("Hapus "+x.judul+"?")){D.KARYA.splice(D.KARYA.indexOf(x),1);ubah=true;gambar()}}});
     const kolom=[["judul","Judul"],["tanggal","Tanggal","tanggal"],["gambar","Gambar","foto"],["nomor","No. karya"],["terjemahan","Judul terjemahan"],["tahun","Tahun"],["teknik","Teknik dan bahan"],["ukuran","Ukuran (cm)"],["isi","Cerita di baliknya","panjang"]];
     kotak.append(el("details",{open:x.baru===1},el("summary",{textContent:x.judul||"(tanpa judul)"}),...kolom.map(c=>isian(x,...c)),hapus));
   });
-  kotak.append(el("button",{textContent:"+ Tambah "+label.toLowerCase(),onclick:()=>{saring="";D.KARYA.push({id:"karya-"+Date.now(),kategori:kat,judul:label+" baru",tanggal:new Date().toISOString().slice(0,10),isi:"",baru:1});ubah=true;gambar()}}));
+  kotak.append(el("button",{textContent:"+ Tambah "+label.toLowerCase(),onclick:()=>{saring[kat]="";D.KARYA.push({id:"karya-"+Date.now(),kategori:kat,judul:label+" baru",tanggal:new Date().toISOString().slice(0,10),isi:"",baru:1});ubah=true;gambar()}}));
   return kotak;
 }
 const buka=new Set(), pratinjau={};
@@ -113,24 +113,23 @@ function editorTeks(x){
   return el("div",{},el("p",{textContent:"Isi tulisan"}),bar,e,file);
 }
 function tulisan(kat,label){
-  const kotak=el("section",{},el("h2",{textContent:label}));
-  D.KARYA.filter(x=>x.kategori===kat&&(!saring||x.tanggal===saring)).forEach(x=>{
+  const kotak=el("section",{},el("h2",{textContent:label}),pilihTanggal(kat,label));
+  D.KARYA.filter(x=>x.kategori===kat&&(!saring[kat]||x.tanggal===saring[kat])).forEach(x=>{
     const hapus=el("button",{textContent:"Hapus tulisan",onclick:()=>{if(confirm("Hapus "+x.judul+"?")){D.KARYA.splice(D.KARYA.indexOf(x),1);ubah=true;gambar()}}});
     const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul||"(tanpa judul)"}),isian(x,"judul","Judul"),isian(x,"kutipan","Kutipan pembuka (boleh kosong)"),isian(x,"tanggal","Tanggal","tanggal"),editorTeks(x),hapus);
     d.ontoggle=()=>d.open?buka.add(x.id):buka.delete(x.id);
     kotak.append(d);
   });
-  kotak.append(el("button",{textContent:"+ Tulisan baru",onclick:()=>{const id="karya-"+Date.now();saring="";D.KARYA.push({id,kategori:kat,judul:"Judul baru",tanggal:new Date().toISOString().slice(0,10),isi:"",html:true});buka.add(id);ubah=true;gambar()}}));
+  kotak.append(el("button",{textContent:"+ Tulisan baru",onclick:()=>{const id="karya-"+Date.now();saring[kat]="";D.KARYA.push({id,kategori:kat,judul:"Judul baru",tanggal:new Date().toISOString().slice(0,10),isi:"",html:true});buka.add(id);ubah=true;gambar()}}));
   return kotak;
 }
-let saring="";
-function pilihTanggal(){
-  const kat=["lukisan","fotografi","kartografi","ulasan","blog-pribadi","travel-blog"];
-  const ada=[...new Set(D.KARYA.filter(x=>kat.includes(x.kategori)&&x.tanggal).map(x=>x.tanggal))].sort().reverse();
-  if(!ada.includes(saring)) saring="";
+const saring={};
+function pilihTanggal(kat,label){
+  const ada=[...new Set(D.KARYA.filter(x=>x.kategori===kat&&x.tanggal).map(x=>x.tanggal))].sort().reverse();
+  if(!ada.includes(saring[kat])) saring[kat]="";
   const p=el("select",{},el("option",{value:"",textContent:"Semua tanggal"}),...ada.map(t=>el("option",{value:t,textContent:new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"})})));
-  p.value=saring; p.onchange=()=>{saring=p.value;gambar()};
-  return el("label",{},"Pilih tanggal",p);
+  p.value=saring[kat]; p.onchange=()=>{saring[kat]=p.value;gambar()};
+  return el("label",{},"Pilih tanggal "+label.toLowerCase(),p);
 }
 function gambar(){
   const S=D.SITUS,B=D.BERANDA;
@@ -139,7 +138,6 @@ function gambar(){
     editorMenu(),
     el("h2",{textContent:"Beranda"}),isian(B,"judul","Judul cerita"),isian(B,"sinopsis","Sinopsis","panjang"),isian(B,"foto","Foto","foto"),
     daftar("Bab",B.bab,()=>({id:"bab-"+Date.now(),judul:"Bab baru",link:"",isi:""}),[["judul","Judul"],["link","Link luar (kosongkan bila isi ditulis di sini)"],["isi","Isi bab","panjang"]]),
-    pilihTanggal(),
     seni("lukisan","Lukisan"),seni("fotografi","Fotografi"),seni("kartografi","Kartografi"),
     tulisan("ulasan","Ulasan"),tulisan("blog-pribadi","Blog Pribadi"),tulisan("travel-blog","Travel Blog"),
     el("h2",{textContent:"Tentang Saya"}),isian(D,"TENTANG","Perkenalan","panjang"));
