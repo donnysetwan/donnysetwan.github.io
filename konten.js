@@ -117,8 +117,9 @@ const KARYA = [
     "id": "karya-1798026151348",
     "kategori": "novel",
     "judul": "Pangledjar",
-    "tanggal": "",
-    "isi": ""
+    "tanggal": "2021-02-20",
+    "isi": "",
+    "genre": "Sejarah Fiksi, Drama"
   },
   {
     "id": "karya-1798026161036",
