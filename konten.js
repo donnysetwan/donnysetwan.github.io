@@ -132,15 +132,18 @@ const KARYA = [
     "tokoh": [
       {
         "nama": "Tuan Mr. F",
-        "gambar": "gambar/1798042170345-Gemini_Generated_Image-12-.png"
+        "gambar": "gambar/1798042170345-Gemini_Generated_Image-12-.png",
+        "ket": "Frisch sangat berambisi menjadi seorang pekerja di Hindia-Belanda. Padahal ia lulusan sekolah tinggi di Amsterdam dan bisa menjabat pada jabatan tinggi. Rupanya ia memiliki niat terselubung untuk datang ke Hindia-Belanda."
       },
       {
         "nama": "Siti",
-        "gambar": "gambar/1798042178449-Gemini_Generated_Image_1f2635777171d857.png"
+        "gambar": "gambar/1798042178449-Gemini_Generated_Image_1f2635777171d857.png",
+        "ket": "Siti adalah anak pertama dari keluarga pekerja perkebunan teh. Ia harus dijodohkan oleh seorang singkeh. Ia menolaknya dan memilih menikah siri dengan seorang mandor perkebunan. Selama hidup Siti hanya ingin mencari jati dirinya."
       },
       {
         "nama": "Fiso",
-        "gambar": "gambar/1798042183313-Gemini_Generated_Image-11-.png"
+        "gambar": "gambar/1798042183313-Gemini_Generated_Image-11-.png",
+        "ket": "Fiso mungkin satu-satunya pribumi yang berhasil menuntut ilmu di antara kalangan para pekerja di perkebunan. Hingga suatu ketika ia melibatkan diri terhadap pemberontakan pekerja yang terjadi di Pangledjar."
       }
     ],
     "sinopsis": "Menceritakan tentang seorang Belanda tulen lulusan Sekolah Tinggi yang bertekad untuk tinggal hingga menjaga jabatannya di Hindia Belanda sebagai seorang Employee di perkebunan teh, Onderneming Pangledjar.\n\nMenceritakan perjuangan seorang perempuan priangan yang hidup sebagai pekerja perkebunan; dan harus dihadapkan perjodohan yang bertentangan dengan nilai hidupnya.\n\nMenceritakan tentang semangat perjuangan melawan penindasan yang terjadi di kalangan pekerja buruh pabrik semasa zaman hindia belanda. 'Benarkah dongeng yang diciptakan Multatuli itu? Bahwa sesama pribumi masih suka menindas?'",
