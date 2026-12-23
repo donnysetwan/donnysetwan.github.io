@@ -27,6 +27,17 @@ const KARYA = [
     "judul": "Judul Blog",
     "tanggal": "2026-12-15",
     "isi": "Tulis catatan di sini."
+  },
+  {
+    "id": "karya-1798003416172",
+    "kategori": "lukisan",
+    "judul": "Pemikir",
+    "tanggal": "2026-12-23",
+    "isi": "",
+    "gambar": "gambar/1798003424985-1702025903571.jpg",
+    "tahun": "2021",
+    "teknik": "Cat akrilik",
+    "ukuran": "30x20 cm"
   }
 ];
 const BERANDA = {
