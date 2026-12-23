@@ -46,7 +46,7 @@ function seni(kat,label){
   const kotak=el("section",{},el("h2",{textContent:label}));
   D.KARYA.filter(x=>x.kategori===kat).forEach(x=>{
     const hapus=el("button",{textContent:"Hapus",onclick:()=>{if(confirm("Hapus "+x.judul+"?")){D.KARYA.splice(D.KARYA.indexOf(x),1);ubah=true;gambar()}}});
-    const kolom=[["judul","Judul"],["gambar","Gambar","foto"],["nomor","No. karya"],["terjemahan","Judul terjemahan"],["tahun","Tahun"],["teknik","Teknik dan bahan"],["ukuran","Ukuran (cm)"],["isi","Cerita di baliknya","panjang"],["tag","Tag (pisahkan dengan koma)"]];
+    const kolom=[["judul","Judul"],["gambar","Gambar","foto"],["nomor","No. karya"],["terjemahan","Judul terjemahan"],["tahun","Tahun"],["teknik","Teknik dan bahan"],["ukuran","Ukuran (cm)"],["isi","Cerita di baliknya","panjang"]];
     kotak.append(el("details",{open:x.baru===1},el("summary",{textContent:x.judul||"(tanpa judul)"}),...kolom.map(c=>isian(x,...c)),hapus));
   });
   kotak.append(el("button",{textContent:"+ Tambah "+label.toLowerCase(),onclick:()=>{D.KARYA.push({id:"karya-"+Date.now(),kategori:kat,judul:label+" baru",tanggal:new Date().toISOString().slice(0,10),isi:"",baru:1});ubah=true;gambar()}}));
