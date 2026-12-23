@@ -4,8 +4,9 @@ const KARYA = [
     "id": "mimpi-toko-buku",
     "kategori": "novel",
     "judul": "Paparansundanakerata",
-    "tanggal": "2026-12-23",
-    "isi": "Bab 1\nTulis isi bab di sini.\n\nBab 2\nLanjutkan di sini."
+    "tanggal": "2017-12-20",
+    "isi": "Bab 1\nTulis isi bab di sini.\n\nBab 2\nLanjutkan di sini.",
+    "genre": "Fantasi Tinggi, Fantasi, Fiksi Sains"
   },
   {
     "id": "contoh-cerpen",
@@ -123,6 +124,13 @@ const KARYA = [
     "id": "karya-1798026161036",
     "kategori": "novel",
     "judul": "Ketika Legenda Kembali Lagi",
+    "tanggal": "",
+    "isi": ""
+  },
+  {
+    "id": "buku-novel-ketika-legenda-kembali",
+    "kategori": "novel",
+    "judul": "Ketika Legenda Kembali",
     "tanggal": "",
     "isi": ""
   }
