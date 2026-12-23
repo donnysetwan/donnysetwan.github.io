@@ -125,8 +125,10 @@ const KARYA = [
     "id": "karya-1798026161036",
     "kategori": "novel",
     "judul": "Ketika Legenda Kembali Lagi",
-    "tanggal": "",
-    "isi": ""
+    "tanggal": "2017-11-25",
+    "isi": "",
+    "genre": "Fantasi, Fantasi Epik, Petualangan",
+    "gambar": "gambar/1798026692744-klkl.jpg"
   },
   {
     "id": "buku-novel-ketika-legenda-kembali",
