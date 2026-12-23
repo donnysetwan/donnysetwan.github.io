@@ -31,17 +31,6 @@ function tampil(){
 }
 
 const grup = document.querySelectorAll(".grup");
-// Sub menu berbentuk kolom: nama kategori, lalu 4 karya terbaru
-document.querySelectorAll(".sub").forEach(s=>{
-  s.innerHTML = [...s.children].map(a=>{
-    const kat = a.hash.slice(2);
-    const baru = urut.filter(k=>k.kategori===kat).slice(0,4).map(k=>`<a href="#/karya/${k.id}">${k.judul}</a>`).join("");
-    return `<div class="kolom"><a class="judul" href="#/${kat}">${NAMA[kat]}</a>${baru}</div>`;
-  }).join("");
-});
-function tutup(kecuali){
-  grup.forEach(g=>{ if(g!==kecuali){ g.classList.remove("buka"); g.firstElementChild.setAttribute("aria-expanded","false"); }});
-}
 function buka(g){ tutup(g); g.classList.add("buka"); g.firstElementChild.setAttribute("aria-expanded","true"); }
 grup.forEach(g=>{
   g.firstElementChild.onclick=()=>buka(g);
