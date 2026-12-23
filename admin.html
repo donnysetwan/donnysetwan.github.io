@@ -134,17 +134,18 @@ function pilihTanggal(kat,label){
 // judul yang sudah ada di menu otomatis disiapkan agar tinggal diberi sampul
 function buku(kat,label){
   const kunci=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-  let dalam=-1;
-  (D.SITUS.pohon||"").split("\n").forEach(b=>{
-    const d=b.search(/\S/), n=b.trim(); if(!n) return;
-    if(d===2) dalam=kunci(n)===kat?d:-1;
-    else if(d<2) dalam=-1;
-    else if(dalam===2 && d===3 && !D.KARYA.some(x=>x.kategori===kat&&kunci(x.judul)===kunci(n))) D.KARYA.push({id:"buku-"+kat+"-"+kunci(n),kategori:kat,judul:n,tanggal:"",isi:""});
+  const jalur=[], baris=(D.SITUS.pohon||"").split("\n").filter(b=>b.trim());
+  baris.forEach((b,i)=>{
+    const d=b.search(/\S/), n=b.trim();
+    jalur.length=d; jalur[d]=kunci(n);
+    const daun=!baris[i+1]||baris[i+1].search(/\S/)<=d;
+    const jenis=jalur.slice(0,d).reverse().find(x=>["novel","novela","novelet"].includes(x));
+    if(daun && jenis===kat && !D.KARYA.some(x=>x.kategori===kat&&kunci(x.judul)===kunci(n))) D.KARYA.push({id:"buku-"+kat+"-"+kunci(n),kategori:kat,judul:n,tanggal:"",isi:""});
   });
   const kotak=el("section",{},el("h2",{textContent:"Sampul "+label}));
   D.KARYA.filter(x=>x.kategori===kat).forEach(x=>{
-    const hapus=el("button",{textContent:"Hapus",onclick:()=>{if(confirm("Hapus "+x.judul+" dari katalog dan menu?")){D.KARYA.splice(D.KARYA.indexOf(x),1);D.SITUS.pohon=D.SITUS.pohon.split("\n").filter(b=>!(b.search(/\S/)===3&&b.trim()===x.judul)).join("\n");ubah=true;gambar()}}});
-    const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul}),isian(x,"judul","Judul"),isian(x,"gambar","Sampul","foto"),isian(x,"tanggal","Tanggal terbit","tanggal"),isian(x,"isi","Isi atau keterangan","panjang"),hapus);
+    const hapus=el("button",{textContent:"Hapus",onclick:()=>{if(confirm("Hapus "+x.judul+" dari katalog dan menu?")){D.KARYA.splice(D.KARYA.indexOf(x),1);D.SITUS.pohon=D.SITUS.pohon.split("\n").filter(b=>b.trim()!==x.judul||["Novel","Novela","Novelet"].includes(x.judul)).join("\n");ubah=true;gambar()}}});
+    const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul}),isian(x,"judul","Judul"),isian(x,"gambar","Sampul","foto"),isian(x,"genre","Genre (pisahkan dengan koma)"),isian(x,"tanggal","Tanggal terbit","tanggal"),isian(x,"isi","Isi atau keterangan","panjang"),hapus);
     d.ontoggle=()=>d.open?buka.add(x.id):buka.delete(x.id);
     kotak.append(d);
   });
