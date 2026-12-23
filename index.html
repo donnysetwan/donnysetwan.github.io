@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Website</title>
-<link rel="icon" id="ikon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23456d82'/%3E%3Cpath d='M8 17q13-6 24 3 11-9 24-3v32q-13-5-24 3-11-8-24-3z' fill='%23fdf9f6'/%3E%3Cpath d='M32 20v32' stroke='%23456d82' stroke-width='2'/%3E%3Cpath d='M39 15h9v24l-4.5-5-4.5 5z' fill='%23f4583a'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;1,300;1,400&display=swap">
 <style>
 *{box-sizing:border-box}
@@ -222,7 +221,6 @@ function tampil(){
 fetch("data.json", {cache:"no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
   D = d;
   document.title = D.judul;
-  if (D.ikon) $("ikon").href = D.ikon;
   $("judul").textContent = D.judul;
   $("slogan").textContent = D.slogan;
   $("footer").textContent = D.footer;
