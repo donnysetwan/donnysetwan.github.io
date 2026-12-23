@@ -131,6 +131,26 @@ function pilihTanggal(kat,label){
   p.value=saring[kat]; p.onchange=()=>{saring[kat]=p.value;gambar()};
   return el("label",{},"Pilih tanggal "+label.toLowerCase(),p);
 }
+// judul yang sudah ada di menu otomatis disiapkan agar tinggal diberi sampul
+function buku(kat,label){
+  const kunci=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+  let dalam=-1;
+  (D.SITUS.pohon||"").split("\n").forEach(b=>{
+    const d=b.search(/\S/), n=b.trim(); if(!n) return;
+    if(d===2) dalam=kunci(n)===kat?d:-1;
+    else if(d<2) dalam=-1;
+    else if(dalam===2 && d===3 && !D.KARYA.some(x=>x.kategori===kat&&kunci(x.judul)===kunci(n))) D.KARYA.push({id:"buku-"+kat+"-"+kunci(n),kategori:kat,judul:n,tanggal:"",isi:""});
+  });
+  const kotak=el("section",{},el("h2",{textContent:"Sampul "+label}));
+  D.KARYA.filter(x=>x.kategori===kat).forEach(x=>{
+    const hapus=el("button",{textContent:"Hapus",onclick:()=>{if(confirm("Hapus "+x.judul+" dari katalog dan menu?")){D.KARYA.splice(D.KARYA.indexOf(x),1);D.SITUS.pohon=D.SITUS.pohon.split("\n").filter(b=>!(b.search(/\S/)===3&&b.trim()===x.judul)).join("\n");ubah=true;gambar()}}});
+    const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul}),isian(x,"judul","Judul"),isian(x,"gambar","Sampul","foto"),isian(x,"tanggal","Tanggal terbit","tanggal"),isian(x,"isi","Isi atau keterangan","panjang"),hapus);
+    d.ontoggle=()=>d.open?buka.add(x.id):buka.delete(x.id);
+    kotak.append(d);
+  });
+  kotak.append(el("button",{textContent:"+ Tambah "+label.toLowerCase(),onclick:()=>{const id="karya-"+Date.now();D.KARYA.push({id,kategori:kat,judul:label+" baru",tanggal:"",isi:""});buka.add(id);ubah=true;gambar()}}));
+  return kotak;
+}
 function gambar(){
   const S=D.SITUS,B=D.BERANDA;
   $("form").replaceChildren(
@@ -138,6 +158,7 @@ function gambar(){
     editorMenu(),
     el("h2",{textContent:"Beranda"}),isian(B,"judul","Judul cerita"),isian(B,"foto","Foto","foto"),
     daftar("Bab",B.bab,()=>({id:"bab-"+Date.now(),judul:"Bab baru",link:"",isi:""}),[["judul","Judul"],["link","Link luar (kosongkan bila isi ditulis di sini)"],["isi","Isi bab","panjang"]]),
+    buku("novel","Novel"),buku("novela","Novela"),buku("novelet","Novelet"),
     seni("lukisan","Lukisan"),seni("fotografi","Fotografi"),seni("kartografi","Kartografi"),
     tulisan("ulasan","Ulasan"),tulisan("blog-pribadi","Blog Pribadi"),tulisan("travel-blog","Travel Blog"),
     el("h2",{textContent:"Tentang Saya"}),isian(D,"TENTANG","Perkenalan","panjang"));
