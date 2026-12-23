@@ -147,6 +147,15 @@ const KARYA = [
     "isi": "",
     "genre": "Horor, Psikologi",
     "gambar": "gambar/1798027733507-wisik.jpg"
+  },
+  {
+    "id": "karya-1798027784818",
+    "kategori": "novela",
+    "judul": "Ik Hou van Jou",
+    "tanggal": "2026-09-29",
+    "isi": "",
+    "gambar": "gambar/1798027794239-ikhouvanjou.jpg",
+    "genre": "Fiksi Remaja, Romansa, Drama"
   }
 ];
 const BERANDA = {
