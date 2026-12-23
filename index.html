@@ -7,7 +7,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--latar:#fff;--teks:#000;--garis:#ddd;color-scheme:light}
-:root[data-tema="gelap"]{--latar:#000;--teks:#fff;--garis:#333;color-scheme:dark}
+:root:has(#gelap:checked){--latar:#000;--teks:#fff;--garis:#333;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
 body{background:var(--latar);color:var(--teks);font:1.0625rem/1.7 "Source Sans 3","Helvetica Neue",Arial,sans-serif;width:100%;padding:0 clamp(1.25rem,4vw,4rem)}
 a{color:inherit;text-underline-offset:4px}
@@ -19,7 +19,7 @@ nav a:hover,nav button:hover{text-decoration:underline}
 .grup{position:relative}
 .sub{display:none;position:absolute;top:100%;left:0;background:var(--latar);border:1px solid var(--teks);padding:.5rem 1rem;min-width:10rem;z-index:2}
 .sub a{display:block;padding:.2rem 0}
-.grup.buka .sub{display:block}
+.grup[open] .sub{display:block}
 main{min-height:65vh;padding:3rem 0}
 h1{font-size:2.5rem;line-height:1.15;font-weight:400;margin-bottom:1.5rem}
 .daftar{list-style:none;padding:0}
@@ -33,40 +33,47 @@ footer{border-top:1px solid var(--garis);padding:1.5rem 0;font-size:.9rem}
 header{align-items:flex-start;padding-bottom:9rem}
 .nama{font-weight:500}
 nav{gap:1.75rem;justify-content:flex-end}
-nav>a,.grup>button,nav a:hover,nav button:hover{text-decoration:none;opacity:.55}
+nav>a,summary{font-size:.9rem;font-weight:500;text-transform:uppercase}
+nav a:hover,nav button:hover{text-decoration:none;opacity:.55}
 .aktif::before{content:"• "}
 .grup{position:static}
 .sub{top:4.25rem;left:0;right:0;border:0;padding:0;justify-content:flex-end;gap:2.5rem;font-size:.85rem;line-height:1.5}
-.grup.buka .sub{display:flex;flex-wrap:wrap;background:var(--latar);padding-bottom:1rem}
+.grup[open] .sub{display:flex;flex-wrap:wrap;background:var(--latar);padding-bottom:1rem}
 .kolom{min-width:8rem;max-width:14rem}
 .sub .kolom a{text-transform:none;font-size:.85rem;font-weight:400}
 .sub .kolom .judul{color:#888;text-transform:uppercase;margin-bottom:.3rem}
 h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:500;line-height:1.1;text-align:right;margin-bottom:3rem}
 .teks{max-width:48rem}
 footer{border:0}
-@media(max-width:40rem){header{padding-bottom:1rem}nav{justify-content:flex-start;gap:1rem}.sub{position:static;width:100%;justify-content:flex-start;gap:1.25rem}.grup.buka{width:100%}}
+@media(max-width:40rem){header{padding-bottom:1rem}nav{justify-content:flex-start;gap:1rem}.sub{position:static;width:100%;justify-content:flex-start;gap:1.25rem}.grup[open]{width:100%}}
 .sub .kolom .judul{display:block}
-nav>button{padding:0}
+nav>label{padding:0}
 .tema[aria-pressed="true"]{text-decoration:underline}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+nav>label{cursor:pointer;font-size:.9rem;font-weight:500;text-transform:uppercase}
+nav input{position:absolute;opacity:0}
+nav label:has(:checked){text-decoration:underline}
+nav label:has(:focus-visible){outline:2px solid}
 </style>
 </head>
 <body>
 <header>
   <a class="nama" href="#/">Donny Setiawan</a>
   <nav aria-label="Menu utama">
-    <div class="grup"><button aria-expanded="false">Proyek ▾</button>
+    <details class="grup"><summary>Proyek ▾</summary>
       <div class="sub">
         <div class="kolom"><span class="judul">Tulisan</span><a href="#/novel">Novel</a><a href="#/cerpen">Cerpen</a><a href="#/puisi">Puisi</a><a href="#/blog">Blog</a></div>
         <div class="kolom"><span class="judul">Seni</span><a href="#/lukisan">Lukisan</a><a href="#/fotografi">Fotografi</a><a href="#/kartografi">Kartografi</a></div>
-      </div></div>
+      </div></div></details>
     <a href="#/arsip">Arsip</a>
     <a href="#/tentang">Tentang Saya</a>
-    <button class="tema" data-pilih="cerah">Cerah</button>
-    <button class="tema" data-pilih="gelap">Gelap</button>
+    <label><input type="radio" name="tema" id="cerah" checked>Cerah</label>
+    <label><input type="radio" name="tema" id="gelap">Gelap</label>
   </nav>
 </header>
 <main id="isi"></main>
-<footer>© Donny Setiawan (versi 5)</footer>
+<footer>© Donny Setiawan (versi 6)</footer>
 <script src="konten.js"></script>
 <script>
 // cadangan bila konten.js tidak ditemukan
@@ -77,7 +84,7 @@ if(typeof TENTANG==="undefined") window.TENTANG="";
 const isi = document.getElementById("isi");
 const NAMA = {novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
 const tgl = t => new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
-const urut = [...KARYA].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+const urut = [...KARYA].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
 
 function daftar(list){
   if(!list.length) return "<p>Belum ada karya di sini.</p>";
@@ -107,27 +114,11 @@ function tampil(){
 }
 
 const grup = document.querySelectorAll(".grup");
-function tutup(kecuali){
-  grup.forEach(g=>{ if(g!==kecuali){ g.classList.remove("buka"); g.firstElementChild.setAttribute("aria-expanded","false"); }});
-}
-function buka(g){ tutup(g); g.classList.add("buka"); g.firstElementChild.setAttribute("aria-expanded","true"); }
-grup.forEach(g=>{
-  g.firstElementChild.onclick=()=>buka(g);
-  g.firstElementChild.onpointerenter=e=>{ if(e.pointerType==="mouse") buka(g); };
-});
-document.querySelector("header").onpointerleave=e=>{ if(e.pointerType==="mouse") tutup(); };
+function tutup(){ grup.forEach(g=>g.open=false); }
 document.addEventListener("click",e=>{ if(!e.target.closest(".grup")) tutup(); });
-document.addEventListener("keydown",e=>{ if(e.key==="Escape") tutup(); });
-
-const tombol = document.querySelectorAll(".tema");
-function pakai(t){
-  document.documentElement.dataset.tema = t;
-  tombol.forEach(b=>b.setAttribute("aria-pressed", b.dataset.pilih===t));
-  try{ localStorage.setItem("tema",t); }catch(e){}
-}
-tombol.forEach(b=>b.onclick=()=>pakai(b.dataset.pilih));
-let awal="cerah"; try{ awal=localStorage.getItem("tema")||"cerah"; }catch(e){}
-pakai(awal);
+const gelap = document.getElementById("gelap");
+try{ if(localStorage.getItem("tema")==="gelap") gelap.checked=true; }catch(e){}
+document.querySelectorAll('[name="tema"]').forEach(r=>r.onchange=()=>{ try{ localStorage.setItem("tema",r.id); }catch(e){} });
 addEventListener("hashchange",tampil); tampil();
 </script>
 </body>
