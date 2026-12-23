@@ -59,7 +59,7 @@ $("buka").onclick=async()=>{
     const teks=new TextDecoder().decode(Uint8Array.from(atob(f.content.replace(/\n/g,"")),c=>c.charCodeAt(0)));
     D=new Function(teks+';return {TENTANG:typeof TENTANG!="undefined"?TENTANG:"",KARYA:typeof KARYA!="undefined"?KARYA:[],BERANDA:typeof BERANDA!="undefined"?BERANDA:null,SITUS:typeof SITUS!="undefined"?SITUS:null}')();
     sha=f.sha;
-    D.BERANDA??={judul:"Mimpi Toko Buku, Setipis Kertas?",sinopsis:"",foto:"",bab:[{id:"bab-1",judul:"Bab 1",link:"",isi:""},{id:"bab-2",judul:"Bab 2",link:"",isi:""}]};
+    D.BERANDA??={judul:"Mimpi Toko Buku, Setipis Kertas?",sinopsis:"",foto:"",bab:[{id:"bab-1",judul:"Mimpi Toko Buku, Setipis Kertas?",link:"",isi:"Tulis isi bab di sini."}]};
     D.SITUS??={nama:"Donny Setiawan",kaki:"© Donny Setiawan",menu:{novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi",arsip:"Arsip",tentang:"Tentang Saya"}};
     gambar();$("masuk").hidden=true;$("bar").hidden=false;pesan("");
   }catch(e){pesan(e.message)}
