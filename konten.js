@@ -151,7 +151,22 @@ const KARYA = [
       }
     ],
     "pembuka": "Kisah klasik ini berlatar belakang Indonesia sekitar tahun 1930-an. Menggunakan tiga sudut pandang berbeda, yaitu Tuan Mr. F (Frisch), Siti, dan Fiso.",
-    "petikan": "Di tanah Priangan 1925, ketika dunia berupaya meniadakan diri, hanya kehendak pribadi yang mampu membuatmu tetap ada."
+    "petikan": "Di tanah Priangan 1925, ketika dunia berupaya meniadakan diri, hanya kehendak pribadi yang mampu membuatmu tetap ada.",
+    "edisi": [
+      {
+        "gambar": "gambar/1798039156919-pangledjar.jpg"
+      },
+      {
+        "gambar": "gambar/1798039321749-25-Mei-2025-11.27.12.jpg",
+        "tanggal": "2025-05-25"
+      },
+      {
+        "gambar": "gambar/1798039349097-Pangledjar-2024-Sampul.jpg"
+      },
+      {
+        "gambar": "gambar/1798039358362-Pangledjar-cover-hd.jpg"
+      }
+    ]
   },
   {
     "id": "karya-1798026161036",
