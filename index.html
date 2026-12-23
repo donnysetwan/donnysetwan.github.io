@@ -60,6 +60,12 @@ nav label:has(:focus-visible){outline:2px solid}
 .sub{top:100%;left:0;right:auto;width:max-content;padding-top:.75rem;justify-content:flex-start}
 .kolom{min-width:7rem}
 }
+.pilih{position:relative}
+.pilih summary::after{content:"";display:inline-block;margin-left:.5rem;border:.32rem solid transparent;border-top:.42rem solid currentColor;border-bottom:0;vertical-align:middle}
+.t-gelap,:root:has(#gelap:checked) .t-cerah{display:none}
+:root:has(#gelap:checked) .t-gelap{display:inline}
+.opsi{position:absolute;right:0;top:100%;background:var(--latar);border:1px solid var(--garis);padding:.4rem 1rem;z-index:3}
+.opsi label{display:block;cursor:pointer;font-size:.9rem;text-transform:uppercase}
 </style>
 </head>
 <body>
@@ -73,12 +79,15 @@ nav label:has(:focus-visible){outline:2px solid}
       </div></div></details>
     <a href="#/arsip">Arsip</a>
     <a href="#/tentang">Tentang Saya</a>
-    <label><input type="radio" name="tema" id="cerah" checked>Cerah</label>
-    <label><input type="radio" name="tema" id="gelap">Gelap</label>
+    <details class="grup pilih"><summary><span class="t-cerah">Cerah</span><span class="t-gelap">Gelap</span></summary>
+      <div class="opsi">
+        <label><input type="radio" name="tema" id="cerah" checked>Cerah</label>
+        <label><input type="radio" name="tema" id="gelap">Gelap</label>
+      </div></details>
   </nav>
 </header>
 <main id="isi"></main>
-<footer>© Donny Setiawan (versi 7)</footer>
+<footer>© Donny Setiawan (versi 8)</footer>
 <script src="konten.js"></script>
 <script>
 // cadangan bila konten.js tidak ditemukan
@@ -123,7 +132,7 @@ function tutup(){ grup.forEach(g=>g.open=false); }
 document.addEventListener("click",e=>{ if(!e.target.closest(".grup")) tutup(); });
 const gelap = document.getElementById("gelap");
 try{ if(localStorage.getItem("tema")==="gelap") gelap.checked=true; }catch(e){}
-document.querySelectorAll('[name="tema"]').forEach(r=>r.onchange=()=>{ try{ localStorage.setItem("tema",r.id); }catch(e){} });
+document.querySelectorAll('[name="tema"]').forEach(r=>r.onchange=()=>{ try{ localStorage.setItem("tema",r.id); }catch(e){} tutup(); });
 addEventListener("hashchange",tampil); tampil();
 </script>
 </body>
