@@ -42,6 +42,16 @@ function daftar(judul,arr,baru,kolom){
   kotak.append(el("button",{textContent:"+ Tambah",onclick:()=>{arr.push(baru());ubah=true;gambar()}}));
   return kotak;
 }
+function seni(kat,label){
+  const kotak=el("section",{},el("h2",{textContent:label}));
+  D.KARYA.filter(x=>x.kategori===kat).forEach(x=>{
+    const hapus=el("button",{textContent:"Hapus",onclick:()=>{if(confirm("Hapus "+x.judul+"?")){D.KARYA.splice(D.KARYA.indexOf(x),1);ubah=true;gambar()}}});
+    const kolom=[["judul","Judul"],["gambar","Gambar","foto"],["nomor","No. karya"],["terjemahan","Judul terjemahan"],["tahun","Tahun"],["teknik","Teknik dan bahan"],["ukuran","Ukuran (cm)"],["isi","Cerita karya","panjang"]];
+    kotak.append(el("details",{open:x.baru===1},el("summary",{textContent:x.judul||"(tanpa judul)"}),...kolom.map(c=>isian(x,...c)),hapus));
+  });
+  kotak.append(el("button",{textContent:"+ Tambah "+label.toLowerCase(),onclick:()=>{D.KARYA.push({id:"karya-"+Date.now(),kategori:kat,judul:label+" baru",tanggal:new Date().toISOString().slice(0,10),isi:"",baru:1});ubah=true;gambar()}}));
+  return kotak;
+}
 function gambar(){
   const S=D.SITUS,B=D.BERANDA;
   $("form").replaceChildren(
@@ -50,7 +60,7 @@ function gambar(){
     isian(S,"pohon","Susunan menu Proyek (satu spasi di depan = satu tingkat lebih dalam)","panjang"),
     el("h2",{textContent:"Beranda"}),isian(B,"judul","Judul cerita"),isian(B,"sinopsis","Sinopsis","panjang"),isian(B,"foto","Foto","foto"),
     daftar("Bab",B.bab,()=>({id:"bab-"+Date.now(),judul:"Bab baru",link:"",isi:""}),[["judul","Judul"],["link","Link luar (kosongkan bila isi ditulis di sini)"],["isi","Isi bab","panjang"]]),
-    daftar("Karya",D.KARYA,()=>({id:"karya-"+Date.now(),kategori:"novel",judul:"Karya baru",tanggal:new Date().toISOString().slice(0,10),isi:"",baru:1}),[["judul","Judul"],["kategori","Kategori","kat"],["tanggal","Tanggal","tanggal"],["gambar","Gambar","foto"],["nomor","No. karya"],["terjemahan","Judul terjemahan"],["tahun","Tahun"],["teknik","Teknik dan bahan"],["ukuran","Ukuran (cm)"],["isi","Isi","panjang"]]),
+    seni("lukisan","Lukisan"),seni("fotografi","Fotografi"),seni("kartografi","Kartografi"),
     el("h2",{textContent:"Tentang Saya"}),isian(D,"TENTANG","Perkenalan","panjang"));
 }
 $("buka").onclick=async()=>{
