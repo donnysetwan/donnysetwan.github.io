@@ -194,6 +194,11 @@ const JUDUL = {};
     const d=Math.min(x.search(/\S/), tumpuk.length-1), n={nama:x.trim(),anak:[]};
     tumpuk[d].anak.push(n); tumpuk.length=d+1; tumpuk.push(n);
   });
+  // daftar seni di menu mengikuti karya yang dibuat di Admin
+  akar.anak.forEach(k=>k.anak.forEach(a=>{
+    const w=KARYA.filter(x=>["lukisan","fotografi","kartografi"].includes(x.kategori) && x.kategori===slug(a.nama));
+    if(w.length) a.anak=w.map(x=>({nama:x.judul,anak:[]}));
+  }));
   const buat=(n,jalur)=>{
     const p=[...jalur,n.nama];
     if(n.anak.length){
