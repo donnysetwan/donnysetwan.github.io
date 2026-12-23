@@ -8,6 +8,7 @@ textarea{min-height:8rem}details{border-bottom:1px solid #ddd;padding:.5rem 0}su
 .editor img{max-width:100%}.editor blockquote{border-left:3px solid #ccc;margin-left:0;padding-left:1rem;font-style:italic}
 .editor figcaption{color:#777;font-size:.85rem}
 .editor p,.editor div{margin:0;min-height:1.5em}
+fieldset{margin:1rem 0;border:1px solid #ccc;min-width:0}.butir{border-bottom:1px solid #ddd;padding:.5rem 0}
 </style></head><body>
 <h1>Admin</h1>
 <div id="masuk"><label>Nama pengguna GitHub<input id="u"></label><label>Nama repository<input id="r"></label><label>Token GitHub<input id="t" type="password"></label><button id="buka">Masuk</button></div>
@@ -146,11 +147,23 @@ function buku(kat,label){
   const kotak=el("section",{},el("h2",{textContent:"Sampul "+label}));
   D.KARYA.filter(x=>x.kategori===kat).forEach(x=>{
     const hapus=el("button",{textContent:"Hapus",onclick:()=>{if(confirm("Hapus "+x.judul+" dari katalog dan menu?")){D.KARYA.splice(D.KARYA.indexOf(x),1);D.SITUS.pohon=D.SITUS.pohon.split("\n").filter(b=>b.trim()!==x.judul||["Novel","Novela","Novelet"].includes(x.judul)).join("\n");ubah=true;gambar()}}});
-    const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul}),isian(x,"judul","Judul"),isian(x,"gambar","Sampul","foto"),isian(x,"genre","Genre (pisahkan dengan koma)"),isian(x,"tanggal","Tanggal terbit","tanggal"),isian(x,"isi","Isi atau keterangan","panjang"),hapus);
+    const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul}),isian(x,"judul","Judul"),isian(x,"gambar","Sampul","foto"),isian(x,"genre","Genre (pisahkan dengan koma)"),isian(x,"tanggal","Tanggal terbit","tanggal"),isian(x,"pembuka","Sinopsis: kalimat pembuka","panjang"),isian(x,"petikan","Sinopsis: petikan dialog"),isian(x,"sinopsis","Sinopsis lengkap","panjang"),
+      rincian(x,"kutipanList","Kutipan (slider)",[["teks","Kutipan","panjang"],["sumber","Sumber atau tokoh"]]),
+      rincian(x,"edisi","Sampul edisi",[["gambar","Sampul","foto"],["tanggal","Tanggal terbit","tanggal"]]),
+      rincian(x,"tokoh","Tokoh cerita",[["nama","Nama"],["gambar","Gambar","foto"],["ket","Keterangan","panjang"]]),
+      isian(x,"isi","Isi cerita (boleh kosong)","panjang"),hapus);
     d.ontoggle=()=>d.open?buka.add(x.id):buka.delete(x.id);
     kotak.append(d);
   });
   kotak.append(el("button",{textContent:"+ Tambah "+label.toLowerCase(),onclick:()=>{const id="karya-"+Date.now();D.KARYA.push({id,kategori:kat,judul:label+" baru",tanggal:"",isi:""});buka.add(id);ubah=true;gambar()}}));
+  return kotak;
+}
+// daftar tambahan di dalam satu buku (kutipan, edisi, tokoh)
+function rincian(x,kunci,label,kolom){
+  const arr=x[kunci]||[];
+  const kotak=el("fieldset",{},el("legend",{textContent:label}));
+  arr.forEach((o,n)=>kotak.append(el("div",{className:"butir"},el("b",{textContent:"#"+(n+1)}),...kolom.map(c=>isian(o,...c)),el("button",{textContent:"Hapus #"+(n+1),onclick:()=>{if(confirm("Hapus butir ini?")){arr.splice(n,1);ubah=true;gambar()}}}))));
+  kotak.append(el("button",{textContent:"+ Tambah",onclick:()=>{(x[kunci]??=[]).push({});ubah=true;gambar()}}));
   return kotak;
 }
 function gambar(){
