@@ -136,7 +136,7 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 :root:has(#gelap:checked) .badan figure{background:#1a1a1a}
 .kanvas{position:relative;width:100%;max-width:20rem;margin:2rem auto .75rem}
 .seni .kanvas img{display:block;margin:0;max-width:none}
-.kanvas canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kanvas canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24'%3E%3Cpath d='M2 22l2-7L16 3l5 5L9 20z' fill='%23fff' stroke='%23000' stroke-width='1.5'/%3E%3C/svg%3E") 2 22,crosshair}
 .kanvas.coret canvas{pointer-events:auto;touch-action:none;cursor:crosshair}
 .pensil{display:flex;gap:.5rem;justify-content:center;align-items:center;margin-bottom:1.5rem}
 .pensil button{font:inherit;font-size:.9rem;background:none;color:inherit;border:1px solid var(--garis);padding:.2rem .8rem;cursor:pointer}
@@ -292,7 +292,7 @@ const daftarTag = w => String(w.tag||"").split(",").map(t=>t.trim().replace(/^#/
 function halamanSeni(w,judul,kat){
   const tahun = w.tahun || (w.tanggal||"").slice(0,4) || "N/A";
   const data = [["No.",w.nomor],["Judul asli",judul],["Judul terjemahan",w.terjemahan],["Tahun",tahun],["Teknik dan bahan",w.teknik],["Ukuran (t × l, cm)",w.ukuran]];
-  return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar&&kat==="lukisan"?`<div class="kanvas"><a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a><canvas></canvas></div><div class="pensil"><button type="button" data-p="pensil" aria-pressed="false">✏️ Mode pensil</button><input type="color" value="#ffffff" aria-label="Warna pensil"><button type="button" data-p="reset">Reset</button></div>`:w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}${w.isi?`<section><h2>Cerita di baliknya</h2><p class="teks">${w.isi}</p></section>`:""}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl></div></div></article>`;
+  return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar&&kat==="lukisan"?`<div class="kanvas"><a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a><canvas></canvas></div><div class="pensil"><input type="color" value="#ffffff" aria-label="Warna pensil"><button type="button" data-p="reset">Reset</button><a href="${w.gambar}" target="_blank">Perbesar</a></div>`:w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}${w.isi?`<section><h2>Cerita di baliknya</h2><p class="teks">${w.isi}</p></section>`:""}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl></div></div></article>`;
 }
 function artikel(w){
   const lain = urut.filter(x=>x.kategori===w.kategori && x.id!==w.id).slice(0,8);
@@ -357,8 +357,7 @@ const titik = (c,e) => { const r=c.getBoundingClientRect(); return [(e.clientX-r
 isi.addEventListener("click",e=>{
   const t=e.target.closest("[data-p]"); if(!t) return;
   const k=isi.querySelector(".kanvas"), c=k.querySelector("canvas");
-  if(t.dataset.p==="reset") c.getContext("2d").clearRect(0,0,c.width,c.height);
-  else t.setAttribute("aria-pressed", k.classList.toggle("coret"));
+  c.getContext("2d").clearRect(0,0,c.width,c.height);
 });
 isi.addEventListener("pointerdown",e=>{
   const c=e.target; if(c.tagName!=="CANVAS") return;
