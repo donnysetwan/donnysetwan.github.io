@@ -134,6 +134,14 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .badan figure{background:#f4f4f4;padding:.75rem .75rem .6rem}
 .badan figcaption{font:.8rem/1.4 "Source Sans 3",sans-serif;color:#777;margin:.5rem 0 0}
 :root:has(#gelap:checked) .badan figure{background:#1a1a1a}
+.kanvas{position:relative;width:100%;max-width:20rem;margin:2rem auto .75rem}
+.seni .kanvas img{display:block;margin:0;max-width:none}
+.kanvas canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.kanvas.coret canvas{pointer-events:auto;touch-action:none;cursor:crosshair}
+.pensil{display:flex;gap:.5rem;justify-content:center;align-items:center;margin-bottom:1.5rem}
+.pensil button{font:inherit;font-size:.9rem;background:none;color:inherit;border:1px solid var(--garis);padding:.2rem .8rem;cursor:pointer}
+.pensil button[aria-pressed="true"]{background:var(--teks);color:var(--latar)}
+.pensil input{width:2.2rem;height:2rem;border:0;background:none;padding:0;cursor:pointer}
 </style>
 </head>
 <body>
@@ -284,7 +292,7 @@ const daftarTag = w => String(w.tag||"").split(",").map(t=>t.trim().replace(/^#/
 function halamanSeni(w,judul,kat){
   const tahun = w.tahun || (w.tanggal||"").slice(0,4) || "N/A";
   const data = [["No.",w.nomor],["Judul asli",judul],["Judul terjemahan",w.terjemahan],["Tahun",tahun],["Teknik dan bahan",w.teknik],["Ukuran (t × l, cm)",w.ukuran]];
-  return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}${w.isi?`<section><h2>Cerita di baliknya</h2><p class="teks">${w.isi}</p></section>`:""}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl></div></div></article>`;
+  return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar&&kat==="lukisan"?`<div class="kanvas"><a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a><canvas></canvas></div><div class="pensil"><button type="button" data-p="pensil" aria-pressed="false">✏️ Mode pensil</button><input type="color" value="#ffffff" aria-label="Warna pensil"><button type="button" data-p="reset">Reset</button></div>`:w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}${w.isi?`<section><h2>Cerita di baliknya</h2><p class="teks">${w.isi}</p></section>`:""}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl></div></div></article>`;
 }
 function artikel(w){
   const lain = urut.filter(x=>x.kategori===w.kategori && x.id!==w.id).slice(0,8);
@@ -343,6 +351,27 @@ document.addEventListener("click",e=>{ if(!e.target.closest(".grup")) tutup(); }
 const gelap = document.getElementById("gelap");
 try{ if(localStorage.getItem("tema")==="gelap") gelap.checked=true; }catch(e){}
 document.querySelectorAll('[name="tema"]').forEach(r=>r.onchange=()=>{ try{ localStorage.setItem("tema",r.id); }catch(e){} tutup(); });
+// Mode pensil: coretan hanya sementara dan tidak mengubah lukisan asli
+let goresan = null;
+const titik = (c,e) => { const r=c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width, (e.clientY-r.top)*c.height/r.height]; };
+isi.addEventListener("click",e=>{
+  const t=e.target.closest("[data-p]"); if(!t) return;
+  const k=isi.querySelector(".kanvas"), c=k.querySelector("canvas");
+  if(t.dataset.p==="reset") c.getContext("2d").clearRect(0,0,c.width,c.height);
+  else t.setAttribute("aria-pressed", k.classList.toggle("coret"));
+});
+isi.addEventListener("pointerdown",e=>{
+  const c=e.target; if(c.tagName!=="CANVAS") return;
+  const r=c.getBoundingClientRect();
+  if(!c.dataset.siap){ c.width=r.width*2; c.height=r.height*2; c.dataset.siap=1; }
+  const g=c.getContext("2d");
+  g.strokeStyle=isi.querySelector('.pensil input').value; g.lineWidth=3*c.width/r.width; g.lineCap=g.lineJoin="round";
+  c.setPointerCapture(e.pointerId);
+  const [x,y]=titik(c,e); g.beginPath(); g.moveTo(x,y); g.lineTo(x+.1,y); g.stroke();
+  goresan={c,g};
+});
+isi.addEventListener("pointermove",e=>{ if(!goresan) return; goresan.g.lineTo(...titik(goresan.c,e)); goresan.g.stroke(); });
+["pointerup","pointercancel"].forEach(n=>isi.addEventListener(n,()=>goresan=null));
 addEventListener("hashchange",tampil); tampil();
 </script>
 </body>
