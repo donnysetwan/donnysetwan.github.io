@@ -50,7 +50,7 @@ function gambar(){
     isian(S,"pohon","Susunan menu Proyek (satu spasi di depan = satu tingkat lebih dalam)","panjang"),
     el("h2",{textContent:"Beranda"}),isian(B,"judul","Judul cerita"),isian(B,"sinopsis","Sinopsis","panjang"),isian(B,"foto","Foto","foto"),
     daftar("Bab",B.bab,()=>({id:"bab-"+Date.now(),judul:"Bab baru",link:"",isi:""}),[["judul","Judul"],["link","Link luar (kosongkan bila isi ditulis di sini)"],["isi","Isi bab","panjang"]]),
-    daftar("Karya",D.KARYA,()=>({id:"karya-"+Date.now(),kategori:"novel",judul:"Karya baru",tanggal:new Date().toISOString().slice(0,10),isi:"",baru:1}),[["judul","Judul"],["kategori","Kategori","kat"],["tanggal","Tanggal","tanggal"],["gambar","Gambar","foto"],["isi","Isi","panjang"]]),
+    daftar("Karya",D.KARYA,()=>({id:"karya-"+Date.now(),kategori:"novel",judul:"Karya baru",tanggal:new Date().toISOString().slice(0,10),isi:"",baru:1}),[["judul","Judul"],["kategori","Kategori","kat"],["tanggal","Tanggal","tanggal"],["gambar","Gambar","foto"],["nomor","No. karya"],["terjemahan","Judul terjemahan"],["tahun","Tahun"],["teknik","Teknik dan bahan"],["ukuran","Ukuran (cm)"],["isi","Isi","panjang"]]),
     el("h2",{textContent:"Tentang Saya"}),isian(D,"TENTANG","Perkenalan","panjang"));
 }
 $("buka").onclick=async()=>{
