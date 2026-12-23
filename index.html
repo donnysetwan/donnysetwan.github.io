@@ -66,6 +66,10 @@ nav label:has(:focus-visible){outline:2px solid}
 :root:has(#gelap:checked) .t-gelap{display:inline}
 .opsi{position:absolute;right:0;top:100%;background:var(--latar);border:1px solid var(--garis);padding:.4rem 1rem;z-index:3}
 .opsi label{display:block;cursor:pointer;font-size:.9rem;text-transform:uppercase}
+.beranda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:3rem;align-items:start}
+.kosong{aspect-ratio:4/3;border:1px solid var(--garis);display:grid;place-items:center;color:#888}
+h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
+.sub a[hidden]{display:none}
 </style>
 </head>
 <body>
@@ -87,8 +91,8 @@ nav label:has(:focus-visible){outline:2px solid}
   </nav>
 </header>
 <main id="isi"></main>
-<footer>© Donny Setiawan (versi 8)</footer>
-<script src="konten.js"></script>
+<footer>© Donny Setiawan</footer>
+<script>document.write('<script src="konten.js?'+Date.now()+'"><\/script>')</script>
 <script>
 // cadangan bila konten.js tidak ditemukan
 if(typeof KARYA==="undefined") window.KARYA=[];
@@ -96,6 +100,12 @@ if(typeof TENTANG==="undefined") window.TENTANG="";
 </script>
 <script>
 const isi = document.getElementById("isi");
+const B = typeof BERANDA!=="undefined" ? BERANDA : {judul:"Mimpi Toko Buku, Setipis Kertas?",sinopsis:"",foto:"",bab:[{id:"bab-1",judul:"Bab 1",link:"",isi:"Tulis isi bab di sini."},{id:"bab-2",judul:"Bab 2",link:"",isi:""}]};
+if(typeof SITUS!=="undefined"){
+  document.title = document.querySelector(".nama").textContent = SITUS.nama;
+  document.querySelector("footer").textContent = SITUS.kaki;
+  document.querySelectorAll('nav a[href^="#/"]').forEach(a=>{ const t=SITUS.menu[a.hash.slice(2)]; if(t!==undefined){ a.textContent=t; a.hidden=!t; } });
+}
 const NAMA = {novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
 const tgl = t => new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
 const urut = [...KARYA].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
@@ -120,7 +130,11 @@ function tampil(){
   }
   else if(hal==="arsip") isi.innerHTML = "<h1>Arsip</h1>"+daftar(urut);
   else if(hal==="tentang") isi.innerHTML = `<h1>Tentang Saya</h1><p class="teks">${TENTANG}</p>`;
-  else isi.innerHTML = "<h1>Karya terbaru</h1>"+daftar(urut.slice(0,5));
+  else if(hal==="bab" && B.bab.some(x=>x.id===id)){
+    const x=B.bab.find(x=>x.id===id);
+    isi.innerHTML = `<h1>${x.judul}</h1><div class="teks">${x.isi||""}</div><p><a href="#/">Kembali ke daftar bab</a></p>`;
+  }
+  else isi.innerHTML = `<div class="beranda">${B.foto?`<img src="${B.foto}" alt="${B.judul}">`:'<div class="kosong">Foto belum diunggah</div>'}<div><h2>${B.judul}</h2><p class="teks">${B.sinopsis}</p><ul class="daftar">${B.bab.map(x=>`<li><a href="${x.link||"#/bab/"+x.id}">${x.judul}</a></li>`).join("")}</ul></div></div>`;
   const aktif = hal==="karya" && k ? k.kategori : hal;
   grup.forEach(g=>g.firstElementChild.classList.toggle("aktif", !!g.querySelector(`[href="#/${aktif}"]`)));
   document.querySelectorAll("nav>a").forEach(a=>a.classList.toggle("aktif", a.hash==="#/"+aktif));
