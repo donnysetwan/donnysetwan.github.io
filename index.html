@@ -1,241 +1,290 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Website</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300;0,400;1,300;1,400&display=swap">
+<title>Donny Setiawan</title>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Gentium+Book+Plus&family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font:18px/1.6 Garamond,Georgia,serif;color:#222;background:#fff}
-a{color:inherit;text-decoration:none}
-img{max-width:100%}
-.wrap{max-width:1400px;margin:auto;padding:0 24px}
-.brand{font:700 clamp(28px,5vw,48px)/1.2 Helvetica,Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase;margin:32px 0 4px}
-.slogan{margin:0 0 20px;color:#666}
-nav,.sub{display:flex;flex-wrap:wrap;gap:8px 32px;padding:10px 0;border-bottom:1px solid #222;font:13px Helvetica,Arial,sans-serif;text-transform:uppercase}
-.sub{border-color:#ddd;position:sticky;top:0;background:#fff;z-index:1}
-.sub button{border:0;background:none;font:inherit;text-transform:inherit;cursor:pointer;padding:0}
-.hero{display:grid;grid-template-columns:3fr 2fr;margin-bottom:36px}
-.lead{display:flex;align-items:flex-end;min-height:420px;background-size:cover;background-position:center}
-.lead span{width:100%;padding:18px 22px;background:rgba(255,255,255,.92);font-size:32px;line-height:1.2}
-.list{background:#000;color:#fff}
-.list a{display:block;padding:18px 20px;border-bottom:1px solid #555}
-.list small{display:block;font-style:italic}
-.list em{display:block;margin-top:8px;font:12px Helvetica,Arial,sans-serif}
-.list{display:flex;flex-direction:column}
-.list .lagi{margin-top:auto;border:0;font:700 13px Helvetica,Arial,sans-serif;text-transform:uppercase}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:40px 28px}
-.pic{aspect-ratio:3/2;background-size:cover;background-position:center}
-.card h3{font-weight:400;font-size:23px;line-height:1.3;margin:10px 0 0}
-.card p{margin:6px 0;color:#666}
-.card .tag,.tag{color:#456d82;font:700 11px Helvetica,Arial,sans-serif;text-transform:uppercase}
-section.blok{padding:32px 0;border-bottom:1px solid #ddd;scroll-margin-top:40px}
-.post{max-width:720px;margin:48px auto;font-size:19px;line-height:1.75}
-.post+.post{border-top:4px double #ccc;padding-top:48px}
-.post h1{font:400 clamp(28px,5vw,40px)/1.25 Helvetica,Arial,sans-serif;margin:0 0 20px}
-.post>img{display:block;width:100%}
-.isi{font-size:20px;line-height:1.55;text-align:justify;hyphens:auto}
-.isi p{margin:0}
-.isi p+p{text-indent:2em}
-.isi figure+p,.isi blockquote+p{margin-top:0}
-.isi p.awal{text-indent:0;display:flow-root}
-.isi p.awal::first-letter{float:left;font-size:3.5em;line-height:.85;padding:4px 10px 0 0}
-.isi blockquote{white-space:pre-line;text-align:left}
-.oleh{font:12px Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em;border-top:1px solid #ddd;padding-top:28px;margin:28px 0}
-.taut{color:#c4553d}
-.isi h3{margin:1.8em 0 .7em;font-size:1.2em;line-height:1.35;text-align:left;clear:both}
-.isi h3:first-child{margin-top:0}
-.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:32px;font:12px Helvetica,Arial,sans-serif}
-.tags a{border:1px solid #456d82;color:#456d82;border-radius:20px;padding:4px 12px}
-.baris{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0 24px;border-bottom:1px solid #222}
-.baris nav{border:0}
-#formCari{display:flex;gap:6px;margin:6px 0 6px auto}
-#formCari input,#formCari button{font:13px Helvetica,Arial,sans-serif;padding:5px 10px;border:1px solid #bbb;border-radius:4px;background:#fff}
-#formCari button{border-color:#456d82;color:#456d82;cursor:pointer}
-.duakolom{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:72px;align-items:start;margin-top:40px}
-.duakolom .post{margin:0 auto}
-.lainnya{border-top:1px solid #555}
-.lainnya h4{margin:0;padding:12px 0;border-bottom:1px solid #ddd;font:700 11px Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}
-.lainnya a{display:grid;grid-template-columns:72px 1fr;gap:12px;padding:12px 0;border-bottom:1px solid #ddd;line-height:1.3}
-.kecil{width:72px;height:72px;background-size:cover;background-position:center}
-.lainnya b{display:block;font-weight:400;color:#456d82;font-size:17px}
-.lainnya span{font-size:13px;color:#888}
-.post h1{color:#3a3c58;font-family:"Open Sans",Helvetica,Arial,sans-serif}
-.post .deskripsi{margin:32px 0 32px;padding:0 36px 0 68px;font:italic 17px/1.6 "Open Sans",Helvetica,Arial,sans-serif}
-.post .oleh{border-top:5px solid #f4f4f4;padding-top:40px}
-figure{display:table;margin:32px auto}
-figure img{display:block;max-width:100%;max-height:720px;margin:auto}
-figcaption{display:table-caption;caption-side:bottom;text-align:left;font:700 11px/1.7 Helvetica,Arial,sans-serif;text-transform:uppercase;color:#8a8a8a;padding-top:10px}
-.kisi{display:grid;grid-template-columns:29% 1fr;gap:48px;align-items:start;margin-top:32px}
-.kotak{background:#fdf9f6;padding:26px}
-.kotak b{font:700 24px/1.2 Helvetica,Arial,sans-serif;text-transform:uppercase}
-.kotak a{display:block;font:700 15px/2 Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.05em}
-.tombol{display:block;margin-top:40px;padding:12px;background:#456d82;color:#fff;text-align:center;font:700 12px Helvetica,Arial,sans-serif;text-transform:uppercase}
-.dua{display:grid;grid-template-columns:1fr 1fr;gap:48px 56px}
-.dua .card{display:flex;flex-direction:column}
-.dua .card .tag{margin-top:auto;border-top:1px solid #ddd;padding-top:8px}
-.dua .nama{color:#222;margin:0;font-size:16px}
-.dua .nama span{color:#888;margin-left:8px}
-.dua .card:nth-child(5){grid-column:1/-1;background:#f6f6f6;padding:12px;display:grid;grid-template-columns:1fr 1fr;column-gap:56px;grid-template-rows:auto 1fr}
-.dua .card:nth-child(5)>a{display:contents}
-.dua .card:nth-child(5) .pic{grid-column:1;grid-row:1/3}
-.dua .card:nth-child(5) .teks{grid-column:2;grid-row:1}
-.dua .card:nth-child(5) .tag{grid-column:2;grid-row:2;align-self:start;margin-top:12px}
-.pre{white-space:pre-line}
-header{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px}
-.mode{display:flex;gap:8px;margin-bottom:16px;font:12px Helvetica,Arial,sans-serif;text-transform:uppercase}
-.mode a{border:1px solid #456d82;color:#456d82;padding:6px 12px;border-radius:4px}
-.lead span small{display:block;margin-top:6px;font-size:18px;line-height:1.5;color:#555}
-.deskripsi{font-style:italic;color:#555;font-size:1.15em;line-height:1.5}
-.pre>div{margin:1em 0}
-blockquote{margin:1.6em 0;padding:4px 0 4px 40px;border-left:4px solid #f4583a;font-family:"Open Sans",Helvetica,Arial,sans-serif;font-weight:300;color:#444}
-footer{margin-top:60px;padding:24px 0;border-top:1px solid #ddd;font:12px Helvetica,Arial,sans-serif;display:flex;justify-content:space-between}
-@media(max-width:900px){.duakolom{grid-template-columns:minmax(0,1fr);gap:40px}}
-@media(max-width:800px){.kisi,.dua{grid-template-columns:1fr}.dua .card:nth-child(5){display:flex}.dua .card:nth-child(5)>a{display:block}.hero{grid-template-columns:1fr}.lead{min-height:260px}}
+:root{--latar:#fff;--teks:#000;--garis:#ddd;color-scheme:light}
+:root:has(#gelap:checked){--latar:#000;--teks:#fff;--garis:#333;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--latar);color:var(--teks);font:1.0625rem/1.7 "Source Sans 3","Helvetica Neue",Arial,sans-serif;width:100%;padding:0 clamp(1.25rem,4vw,4rem)}
+a{color:inherit;text-underline-offset:4px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0;position:relative}
+.nama{font-size:1.5rem;font-weight:600;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:1.1rem;align-items:center}
+nav a,nav button{font:inherit;font-size:1rem;background:none;border:0;color:inherit;text-decoration:none;cursor:pointer}
+nav a:hover,nav button:hover{text-decoration:underline}
+.grup{position:relative}
+.sub{display:none;position:absolute;top:100%;left:0;background:var(--latar);border:1px solid var(--teks);padding:.5rem 1rem;min-width:10rem;z-index:2}
+.sub a{display:block;padding:.2rem 0}
+.grup[open] .sub{display:block}
+main{min-height:65vh;padding:3rem 0}
+h1{font-size:2.5rem;line-height:1.15;font-weight:400;margin-bottom:1.5rem}
+.daftar{list-style:none;padding:0}
+.daftar li{border-bottom:1px solid var(--garis);padding:1rem 0}
+.daftar small{display:block;font-size:.9rem}
+.teks{white-space:pre-line}
+.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1.5rem}
+img{width:100%;display:block}
+footer{border-top:1px solid var(--garis);padding:1.5rem 0;font-size:.9rem}
+
+header{align-items:flex-start;padding-bottom:9rem}
+.nama{font-weight:500}
+nav{gap:1.75rem;justify-content:flex-end}
+nav>a,summary{font-size:.9rem;font-weight:500;text-transform:uppercase}
+nav a:hover,nav button:hover{text-decoration:none;opacity:.55}
+.aktif::before{content:"• "}
+.grup{position:static}
+.sub{top:4.25rem;left:0;right:0;border:0;padding:0;justify-content:flex-end;gap:2.5rem;font-size:.85rem;line-height:1.5}
+.grup[open] .sub{display:flex;flex-wrap:wrap;background:var(--latar);padding-bottom:1rem}
+.kolom{min-width:8rem;max-width:14rem}
+.sub .kolom a{text-transform:none;font-size:.85rem;font-weight:400}
+.sub .kolom .judul{color:#888;text-transform:uppercase;margin-bottom:.3rem}
+h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:500;line-height:1.1;text-align:right;margin-bottom:3rem}
+.teks{max-width:48rem}
+footer{border:0}
+@media(max-width:40rem){header{padding-bottom:1rem}nav{justify-content:flex-start;gap:1rem}.sub{position:static;width:100%;justify-content:flex-start;gap:1.25rem}.grup[open]{width:100%}}
+.sub .kolom .judul{display:block}
+nav>label{padding:0}
+.tema[aria-pressed="true"]{text-decoration:underline}
+summary{cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+nav>label{cursor:pointer;font-size:.9rem;font-weight:500;text-transform:uppercase}
+nav input{position:absolute;opacity:0}
+nav label:has(:checked){text-decoration:underline}
+nav label:has(:focus-visible){outline:2px solid}
+@media(min-width:40.01rem){
+.grup{position:relative}
+.sub{top:100%;left:0;right:auto;width:max-content;padding-top:.75rem;justify-content:flex-start}
+.kolom{min-width:7rem}
+}
+.pilih{position:relative}
+.pilih summary::after{content:"";display:inline-block;margin-left:.5rem;border:.32rem solid transparent;border-top:.42rem solid currentColor;border-bottom:0;vertical-align:middle}
+.t-gelap,:root:has(#gelap:checked) .t-cerah{display:none}
+:root:has(#gelap:checked) .t-gelap{display:inline}
+.opsi{position:absolute;right:0;top:100%;background:var(--latar);border:1px solid var(--garis);padding:.4rem 1rem;z-index:3}
+.opsi label{display:block;cursor:pointer;font-size:.9rem;text-transform:uppercase}
+.beranda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:3rem;align-items:start}
+.kosong{aspect-ratio:4/3;border:1px solid var(--garis);display:grid;place-items:center;color:#888}
+h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
+.sub a[hidden]{display:none}
+.beranda{display:block;max-width:40rem;margin:auto;text-align:center;font-family:"Gentium Book Plus",Georgia,serif}
+.beranda img,.beranda .kosong{width:100%;height:auto;margin:auto}
+.beranda h2{font:700 3.5rem/1.2 Caveat,cursive;margin:2.5rem 0 1.5rem}
+.beranda ul{list-style:none;padding:0;font-size:1.3rem}
+.beranda li{margin-bottom:.75rem}
+.beranda .teks{margin:1.5rem auto}
+:root:has(#gelap:checked) .beranda img{background:#fff}
+.sub .kolom{width:13rem;max-width:13rem}
+.sub details>div{padding-left:.8rem}
+.sub details summary{font-size:.85rem;font-weight:500;padding:.1rem 0}
+.sub details summary::before{content:"+ "}
+.sub details[open]>summary::before{content:"– "}
+@media(min-width:40.01rem){.sub{left:-9rem;max-height:75vh;overflow:auto;flex-wrap:nowrap}}
+.sub .kolom{width:auto;min-width:6rem;max-width:11rem}
+.sub .kolom a,.sub .kolom .judul{font-size:.8rem;line-height:1.35;padding:.12rem 0}
+.sub .kolom .judul{margin:0}
+.sub .kolom .judul~.judul{margin-top:.7rem}
+.sub .kolom .judul:first-child+.judul{margin-top:0}
+@media(min-width:40.01rem){.grup:not(.pilih){position:static}.grup:not(.pilih) .sub{top:4.25rem;left:0;right:0;width:auto;flex-wrap:wrap;justify-content:flex-end;column-gap:2rem;row-gap:1.25rem;max-height:80vh;overflow:auto;padding:.5rem clamp(1.25rem,4vw,4rem) 1.5rem}}
+@media(max-width:40rem){.sub .kolom{width:45%}}
+.seni{max-width:54rem;margin:auto}
+.seni header{display:block;padding:0 0 1rem;border-bottom:1px solid #888}
+.seni h1{text-align:left;font-size:2rem;margin-bottom:.75rem}
+.seni .dua{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(19rem,100%),1fr));gap:3rem;padding-top:2rem;align-items:start}
+.seni img,.seni .kosong{padding:0;width:100%;max-width:20rem;margin:2rem auto}
+.seni dl>div{padding:.8rem 0;border-bottom:1px solid var(--garis)}
+.seni dt{color:#777;font-size:.9rem}
+.seni .label{display:inline-block;margin-top:2rem;padding:.4rem 1rem;background:var(--teks);color:var(--latar);text-decoration:none;font-size:.9rem}
+.seni section h2{font-size:.9rem;font-weight:400;line-height:1.7;color:#777;margin:1rem 0 0}
+.seni section .teks{font-size:1.0625rem;color:var(--teks)}
+.tag{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
+.tag a{border:1px solid var(--garis);border-radius:2rem;padding:.1rem .8rem;font-size:.9rem;text-decoration:none}
+.tag a:hover{border-color:var(--teks)}
 </style>
 </head>
 <body>
-<div class="wrap">
-  <header><div><h1 class="brand"><a href="#" id="judul"></a></h1><p class="slogan" id="slogan"></p></div>
-    <div class="mode"><a href="#grid">▦ Grid</a><a href="#onepage">☰ One Page</a></div></header>
-  <div class="baris"><nav id="menu"></nav>
-    <form id="formCari" role="search"><input id="kata" type="search" placeholder="Cari judul atau #tag" aria-label="Cari tulisan"><button>Cari</button></form></div>
-  <main id="isi">Memuat…</main>
-  <footer><span id="footer"></span><a href="admin.html">Admin</a></footer>
-</div>
+<header>
+  <a class="nama" href="#/">Donny Setiawan</a>
+  <nav aria-label="Menu utama">
+    <details class="grup"><summary>Proyek ▾</summary>
+      <div class="sub">
+        <div class="kolom"><span class="judul">Tulisan</span><a href="#/novel">Novel</a><a href="#/cerpen">Cerpen</a><a href="#/puisi">Puisi</a><a href="#/blog">Blog</a></div>
+        <div class="kolom"><span class="judul">Seni</span><a href="#/lukisan">Lukisan</a><a href="#/fotografi">Fotografi</a><a href="#/kartografi">Kartografi</a></div>
+      </div></div></details>
+    <a href="#/arsip">Arsip</a>
+    <a href="#/tentang">Tentang Saya</a>
+    <details class="grup pilih"><summary><span class="t-cerah">Cerah</span><span class="t-gelap">Gelap</span></summary>
+      <div class="opsi">
+        <label><input type="radio" name="tema" id="cerah" checked>Cerah</label>
+        <label><input type="radio" name="tema" id="gelap">Gelap</label>
+      </div></details>
+  </nav>
+</header>
+<main id="isi"></main>
+<footer>© Donny Setiawan</footer>
+<script>document.write('<script src="konten.js?'+Date.now()+'"><\/script>')</script>
 <script>
-let D;
-const $ = id => document.getElementById(id);
-const e = s => String(s ?? "").replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-// **tebal**, *miring*, dan baris berawalan > menjadi quote
-const gaya = s => e(s)
-  .replace(/\*\*\*(?!\s)(.+?)(?<!\s)\*\*\*/g, "<strong><em>$1</em></strong>")
-  .replace(/\*\*(?!\s)(.+?)(?<!\s)\*\*/g, "<strong>$1</strong>")
-  .replace(/\*(?!\s)([^*]+?)(?<!\s)\*/g, "<em>$1</em>")
-  .replace(/!\[([^\]]*)\]\(((?:https?:\/\/|img\/)[^\s)]+)\)/g, (_, ket, url) => `<figure><img src="${url}" alt="${ket.replace(/<[^>]*>/g,"")}"><figcaption>${ket}</figcaption></figure>`)
-  .replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, '<a class="taut" href="$2" target="_blank" rel="noopener">$1</a>');
-const paragraf = x => {
-  const judul = x.trim().match(/^#{1,3}\s+(.+)$/) || x.trim().match(/^\*\*([^*]+)\*\*$/);
-  return judul ? `<h3>${gaya(judul[1])}</h3>` : isiParagraf(x);
-};
-const isiParagraf = x => `<p>${gaya(x.trim())}</p>`
-  .replace(/(<figure>.*?<\/figure>)/g, "</p>$1<p>").replace(/<p>\s*<\/p>/g, "");
-const format = isi => String(isi ?? "").replace(/\r/g,"")
-  .split(/((?:^>.*(?:\n|$))+)/m)
-  .map(b => b.startsWith(">")
-    ? `<blockquote>${b.trimEnd().split("\n").map(x => gaya(x.replace(/^> ?/,""))).join("\n")}</blockquote>`
-    : b.split("\n").filter(x => x.trim()).map(paragraf).join("")).join("")
-  .replace("<p>", '<p class="awal">');
-const polos = s => s.replace(/^#{1,3}\s+/,"").replace(/!\[[^\]]*\]\([^)]*\)/g,"").replace(/\[([^\]]+)\]\([^)]*\)/g,"$1").replace(/^> ?/,"").replace(/\*+/g,"");
-const ringkas = t => t.ringkasan || (t.isi.split("\n").map(polos).find(x => x.trim()) || "").slice(0,140);
-const link = t => "#baca/" + encodeURIComponent(t.id);
-const latar = t => {
-  const k = D.kategori.find(k => k.nama === t.kategori);
-  return `background-color:${e(k ? k.warna : "#ddd")};` + (t.gambar ? `background-image:url('${e(encodeURI(t.gambar).replace(/'/g,"%27"))}')` : "");
-};
-const kartu = t => `<article class="card"><a href="${link(t)}" data-id="${e(t.id)}"><div class="pic" style="${latar(t)}"></div>
-  <h3>${e(t.judul)}</h3><p>${e(ringkas(t))}</p></a><p class="tag">${e(t.kategori)} · ${e(tgl(t.tanggal))}</p></article>`;
-const sorot = t => `<span>${e(t.judul)}${t.ringkasan ? `<small>${e(t.ringkasan)}</small>` : ""}</span>`;
-const tgl = s => s ? new Date(s + "T00:00").toLocaleDateString("id-ID", {day:"2-digit", month:"long", year:"numeric"}) : "";
-const pakaiSampul = t => {
-  const k = D.kategori.find(k => k.nama === t.kategori);
-  return k ? (k.sampul ?? k.nama === "Ulasan") : false;
-};
-const pakaiSamping = nama => {
-  const k = D.kategori.find(k => k.nama === nama);
-  return !!k && (k.samping ?? /personal|pribadi|travel|novel/i.test(k.nama));
-};
-const denganSamping = (isiUtama, list) => `<div class="duakolom"><div>${isiUtama}</div><aside class="lainnya"><h4>Postingan Lainnya</h4>
-  ${list.slice(0,4).map(t => `<a href="${link(t)}"><div class="kecil" style="${latar(t)}"></div><div><b>${e(t.judul)}</b><span>${e(tgl(t.tanggal))}</span></div></a>`).join("")}</aside></div>`;
-const daftarTag = t => String(t.tag || "").split(",").map(x => x.trim().replace(/^#+/,"")).filter(Boolean);
-const tagTautan = t => daftarTag(t).length ? `<p class="tags">${daftarTag(t).map(x => `<a href="#tag/${encodeURIComponent(x)}">#${e(x)}</a>`).join("")}</p>` : "";
-const artikel = t => `<article class="post" id="p-${e(t.id)}"><h1>${e(t.judul)}</h1>
-  ${t.ringkasan ? `<p class="deskripsi">${e(t.ringkasan)}</p>` : ""}
-  <p class="oleh">${D.penulis && D.penulis !== "Nama Anda" ? `Oleh ${e(D.penulis)} · ` : ""}${e(tgl(t.tanggal))} · ${e(t.kategori)}</p>
-  ${t.gambar && pakaiSampul(t) ? `<img src="${e(t.gambar)}" alt="">` : ""}<div class="isi">${format(t.isi)}</div>${tagTautan(t)}</article>`;
-const hero = (semua, lagi) => {
-  const [u, ...lain] = semua;
-  return `<section class="hero"><a class="lead" href="${link(u)}" style="${latar(u)}">${sorot(u)}</a>
-    <div class="list">${lain.slice(0,4).map(t => `<a href="${link(t)}" data-id="${e(t.id)}"><small>${e(t.kategori)}</small>${e(t.judul)}<em>${e(tgl(t.tanggal))}</em></a>`).join("")}
-    ${lagi ? `<a class="lagi" href="#onepage">Lihat semua tulisan</a>` : ""}</div></section>`;
-};
-const kisi = semua => {
-  const item = t => `<article class="card"><a href="${link(t)}" data-id="${e(t.id)}"><div class="pic" style="${latar(t)}"></div><div class="teks">
-    <h3>${e(t.judul)}</h3><p class="nama">${e(tgl(t.tanggal))}</p>
-    <p>${e(ringkas(t))}</p></div></a><p class="tag">${e(t.kategori)}</p></article>`;
-  return `<div class="kisi"><aside><div class="kotak"><b>${e(D.judul)}</b><p>${e(D.slogan)}</p>
-      ${D.kategori.map(k => `<a href="#kategori/${encodeURIComponent(k.nama)}">${e(k.nama)}</a>`).join("")}</div>
-      <a class="tombol" href="#tentang">Tentang Penulis</a></aside>
-    <div class="dua">${semua.map(item).join("") || "<p>Belum ada tulisan.</p>"}</div></div>`;
-};
-const grid = list => list.length ? `<div class="grid">${list.map(kartu).join("")}</div>` : "<p>Belum ada tulisan.</p>";
-
-function tampil(){
-  const [hal, ...sisa] = location.hash.slice(1).split("/");
-  const nilai = decodeURIComponent(sisa.join("/"));
-  const semua = [...D.tulisan].sort((a,b) => b.tanggal.localeCompare(a.tanggal));
-  const t = semua.find(t => t.id === nilai);
-  let h;
-  if (hal === "baca" && t) {
-    h = artikel(t);
-    // kategori yang sama didahulukan, lalu tulisan terbaru lainnya
-    const lain = semua.filter(x => x !== t).sort((a,b) => (b.kategori === t.kategori) - (a.kategori === t.kategori));
-    if (pakaiSamping(t.kategori) && lain.length) h = denganSamping(h, lain);
-  } else if (hal === "kategori") {
-    h = `<h2>${e(nilai)}</h2>` + grid(semua.filter(t => t.kategori === nilai));
-    const lain = semua.filter(t => t.kategori !== nilai);
-    if (pakaiSamping(nilai) && lain.length) h = denganSamping(h, lain);
-  } else if (hal === "cari" || hal === "tag") {
-    const q = nilai.trim().replace(/^#+/,"").toLowerCase();
-    const cocok = semua.filter(t => {
-      const tag = daftarTag(t).map(x => x.toLowerCase());
-      return hal === "tag" ? tag.includes(q) : [t.judul, t.ringkasan, t.isi, t.kategori, ...tag].join(" ").toLowerCase().includes(q);
-    });
-    h = `<h2>${hal === "tag" ? "Tag: #" : "Hasil pencarian: "}${e(nilai)} (${cocok.length})</h2>` + grid(cocok);
-  } else if (hal === "grid") {
-    h = semua.length ? hero(semua, true) + kisi(semua.length > 5 ? semua.slice(5) : semua) : "<p>Belum ada tulisan.</p>";
-  } else if (hal === "tentang") {
-    h = `<article class="post"><h1>Tentang</h1><div class="pre">${e(D.tentang)}</div></article>`;
-  } else if (hal === "onepage") {
-    h = semua.map(artikel).join("") || "<p>Belum ada tulisan.</p>";
-  } else if (semua.length) {
-    h = hero(semua) + (semua.length > 5 ? grid(semua.slice(5)) : "");
-  } else h = "<p>Belum ada tulisan.</p>";
-  $("isi").innerHTML = h;
-  const besar = document.querySelector(".lead");
-  if (besar) document.querySelectorAll("[data-id]").forEach(a => {
-    const pasang = id => {
-      const x = semua.find(t => t.id === id);
-      besar.href = link(x);
-      besar.style.cssText = latar(x);
-      besar.innerHTML = sorot(x);
-    };
-    a.onmouseenter = a.onfocus = () => pasang(a.dataset.id);
-    a.onmouseleave = a.onblur = () => pasang(semua[0].id);
+// cadangan bila konten.js tidak ditemukan
+if(typeof KARYA==="undefined") window.KARYA=[];
+if(typeof TENTANG==="undefined") window.TENTANG="";
+</script>
+<script>
+const isi = document.getElementById("isi");
+const B = typeof BERANDA!=="undefined" ? BERANDA : {judul:"Mimpi Toko Buku, Setipis Kertas?",sinopsis:"",foto:"",bab:[{id:"bab-1",judul:"Mimpi Toko Buku, Setipis Kertas?",link:"",isi:"Tulis isi bab di sini."}]};
+const POHON_AWAL = `Tulisan
+ Novel
+  Novel
+   Paparansundanakerata
+   Pangledjar
+   Ketika Legenda Kembali
+  Novela
+   Kehormatan
+  Novelet
+   Marisa
+   Orang-Orang Kotabuku
+   Kotabuku dan Orang-Orangnya
+ Cerpen
+  Cerpen
+   Rendra dan Tulisannya
+   Misteri Hilangnya Penjaga Perpustakaan
+   Korban Sang Arquebus Jawa
+   Misteri Hantu Rumah Kosong
+  Fiksi Kilat
+   Adera dan Lina
+   Gasan dan Rahmi
+   Bintang
+   Balasan Pesan
+  Fiksi Mini
+   UGD
+   Rambut
+   Penyihir
+   Celana Pendek
+ Drama
+  Drama
+   Perjalanan Menuju Antwerpen
+ Puisi
+  Puisi
+   Manusia Normal Baru
+   Mengenai Merah
+   Mengenai Senja
+ Blog
+  Blog Pribadi
+   Judul 1
+  Travel Blog
+   Judul 1
+  Ulasan
+   Judul 1
+Seni
+ Lukisan
+  Lukisan 1
+  Lukisan 2
+  Lukisan 3
+ Fotografi
+  Foto 1
+  Foto 2
+  Foto 3
+ Kartografi
+  Peta 1
+  Peta 2
+  Peta 3`;
+// Susunan menu: satu spasi di depan = satu tingkat lebih dalam
+const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+const JUDUL = {};
+{
+  const akar={anak:[]}, tumpuk=[akar];
+  ((typeof SITUS!=="undefined" && SITUS.pohon) || POHON_AWAL).split("\n").filter(x=>x.trim()).forEach(x=>{
+    const d=Math.min(x.search(/\S/), tumpuk.length-1), n={nama:x.trim(),anak:[]};
+    tumpuk[d].anak.push(n); tumpuk.length=d+1; tumpuk.push(n);
   });
-  window.scrollTo({top:0, behavior:"instant"});
+  // daftar seni di menu mengikuti karya yang dibuat di Admin
+  akar.anak.forEach(k=>k.anak.forEach(a=>{
+    const w=KARYA.filter(x=>["lukisan","fotografi","kartografi"].includes(x.kategori) && x.kategori===slug(a.nama));
+    if(w.length) a.anak=w.map(x=>({nama:x.judul,anak:[]}));
+  }));
+  const buat=(n,jalur)=>{
+    const p=[...jalur,n.nama];
+    if(n.anak.length){
+      // lewati subjudul bila namanya sama dengan satu-satunya induknya, mis. Puisi > Puisi
+      const isiAnak=n.anak.map(a=>buat(a,p)).join("");
+      return n.nama===jalur.at(-1) && jalur.length>1 && JUDUL_SAMA(n) ? isiAnak : `<span class="judul">${n.nama}</span>${isiAnak}`;
+    }
+    const id=p.map(slug).join("_"); JUDUL[id]=n.nama;
+    return `<a href="#/j/${id}">${n.nama}</a>`;
+  };
+  const JUDUL_SAMA = n => tunggal.has(n);
+  const tunggal = new Set();
+  akar.anak.forEach(k=>k.anak.forEach(a=>{ if(a.anak.length===1) tunggal.add(a.anak[0]); }));
+  document.querySelector(".grup .sub").innerHTML = akar.anak.flatMap(k=>k.anak.map(a=>`<div class="kolom">${buat(a,[k.nama])}</div>`)).join("");
+}
+if(typeof SITUS!=="undefined"){
+  document.title = document.querySelector(".nama").textContent = SITUS.nama;
+  document.querySelector("footer").textContent = SITUS.kaki;
+  document.querySelectorAll('nav a[href^="#/"]').forEach(a=>{ const t=SITUS.menu[a.hash.slice(2)]; if(t!==undefined){ a.textContent=t; a.hidden=!t; } });
+}
+const NAMA = {novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
+const tgl = t => new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+const urut = [...KARYA].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
+
+function daftar(list){
+  if(!list.length) return "<p>Belum ada karya di sini.</p>";
+  return '<ul class="daftar">'+list.map(k=>`<li><a href="#/karya/${k.id}">${k.judul}</a><small>${NAMA[k.kategori]}, ${tgl(k.tanggal)}</small></li>`).join("")+"</ul>";
+}
+function galeri(list){
+  if(!list.length) return "<p>Belum ada karya di sini.</p>";
+  return '<div class="galeri">'+list.map(k=>`<a href="#/karya/${k.id}">${k.gambar?`<img src="${k.gambar}" alt="${k.judul}">`:""}${k.judul}</a>`).join("")+"</div>";
+}
+const SENI = ["lukisan","fotografi","kartografi"];
+const daftarTag = w => String(w.tag||"").split(",").map(t=>t.trim().replace(/^#/,"")).filter(Boolean);
+function halamanSeni(w,judul,kat){
+  const tahun = w.tahun || (w.tanggal||"").slice(0,4) || "N/A";
+  const data = [["No.",w.nomor],["Judul asli",judul],["Judul terjemahan",w.terjemahan],["Tahun",tahun],["Teknik dan bahan",w.teknik],["Ukuran (t × l, cm)",w.ukuran]];
+  return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}${w.isi?`<section><h2>Cerita di baliknya</h2><p class="teks">${w.isi}</p></section>`:""}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl><p class="tag">${NAMA[kat]?`<a href="#/${kat}">#${NAMA[kat]}</a>`:""}${daftarTag(w).map(t=>`<a href="#/tag/${encodeURIComponent(t)}">#${t}</a>`).join("")}</p></div></div></article>`;
+}
+function tampil(){
+  const [hal="", id] = location.hash.slice(2).split("/");
+  const k = KARYA.find(x=>x.id===id);
+  if(hal==="karya" && k && SENI.includes(k.kategori))
+    isi.innerHTML = halamanSeni(k,k.judul,k.kategori);
+  else if(hal==="karya" && k)
+    isi.innerHTML = `<h1>${k.judul}</h1><p><small>${NAMA[k.kategori]}, ${tgl(k.tanggal)}</small></p><br>${k.gambar?`<img src="${k.gambar}" alt="${k.judul}"><br>`:""}<div class="teks">${k.isi||""}</div>`;
+  else if(hal==="j" && JUDUL[id]){
+    const w=urut.find(x=>slug(String(x.judul))===slug(JUDUL[id]));
+    if(id.startsWith("seni_")) isi.innerHTML = halamanSeni(w||{},JUDUL[id],w&&SENI.includes(w.kategori)?w.kategori:id.split("_")[1]);
+    else
+    isi.innerHTML = `<h1>${JUDUL[id]}</h1>${w&&w.gambar?`<img src="${w.gambar}" alt="${w.judul}"><br>`:""}<div class="teks">${w?w.isi||"":"Belum ada isi."}</div>`;
+  }
+  else if(NAMA[hal]){
+    const list = urut.filter(x=>x.kategori===hal);
+    const seni = ["lukisan","fotografi","kartografi"].includes(hal);
+    isi.innerHTML = `<h1>${NAMA[hal]}</h1>`+(seni?galeri(list):daftar(list));
+  }
+  else if(hal==="tag"){
+    const t=decodeURIComponent(id||"");
+    isi.innerHTML = `<h1>#${t.replace(/</g,"&lt;")}</h1>`+daftar(urut.filter(x=>daftarTag(x).includes(t)));
+  }
+  else if(hal==="arsip") isi.innerHTML = "<h1>Arsip</h1>"+daftar(urut);
+  else if(hal==="tentang") isi.innerHTML = `<h1>Tentang Saya</h1><p class="teks">${TENTANG}</p>`;
+  else if(hal==="bab" && B.bab.some(x=>x.id===id)){
+    const x=B.bab.find(x=>x.id===id);
+    isi.innerHTML = `<h1>${x.judul}</h1><div class="teks">${x.isi||""}</div><p><a href="#/">Kembali ke daftar bab</a></p>`;
+  }
+  else isi.innerHTML = `<div class="beranda">${B.foto?`<img src="${B.foto}" alt="${B.judul}">`:'<div class="kosong">Gambar belum diunggah</div>'}<h2>Chapter:</h2><ul>${B.bab.map(x=>`<li><a href="${x.link||"#/bab/"+x.id}">${x.judul}</a></li>`).join("")}</ul><p class="teks">${B.sinopsis}</p></div>`;
+  const aktif = hal==="karya" && k ? k.kategori : hal;
+  grup.forEach(g=>g.firstElementChild.classList.toggle("aktif", !!g.querySelector(`[href="#/${aktif}"]`)));
+  document.querySelectorAll("nav>a").forEach(a=>a.classList.toggle("aktif", a.hash==="#/"+aktif));
+  tutup(); scrollTo(0,0);
 }
 
-fetch("data.json", {cache:"no-store"}).then(r => { if (!r.ok) throw 0; return r.json(); }).then(d => {
-  D = d;
-  document.title = D.judul;
-  $("judul").textContent = D.judul;
-  $("slogan").textContent = D.slogan;
-  $("footer").textContent = D.footer;
-  $("menu").innerHTML = [["","Beranda"],
-    ...D.kategori.map(k => ["kategori/" + encodeURIComponent(k.nama), k.nama]), ["tentang","Tentang"]]
-    .map(([u,n]) => `<a href="#${u}">${e(n)}</a>`).join("");
-  $("formCari").onsubmit = ev => {
-    ev.preventDefault();
-    const q = $("kata").value.trim();
-    if (!q) return;
-    location.hash = q.startsWith("#") ? "tag/" + encodeURIComponent(q.slice(1)) : "cari/" + encodeURIComponent(q);
-  };
-  addEventListener("hashchange", tampil);
-  tampil();
-}).catch(() => $("isi").textContent = "data.json tidak bisa dibaca. Pastikan file sudah diunggah.");
+const grup = document.querySelectorAll(".grup");
+function tutup(){ grup.forEach(g=>g.open=false); }
+document.addEventListener("click",e=>{ if(!e.target.closest(".grup")) tutup(); });
+const gelap = document.getElementById("gelap");
+try{ if(localStorage.getItem("tema")==="gelap") gelap.checked=true; }catch(e){}
+document.querySelectorAll('[name="tema"]').forEach(r=>r.onchange=()=>{ try{ localStorage.setItem("tema",r.id); }catch(e){} tutup(); });
+addEventListener("hashchange",tampil); tampil();
 </script>
 </body>
 </html>
