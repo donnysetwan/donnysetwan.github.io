@@ -55,7 +55,7 @@ function seni(kat,label){
 function gambar(){
   const S=D.SITUS,B=D.BERANDA;
   $("form").replaceChildren(
-    el("h2",{textContent:"Situs"}),isian(S,"nama","Nama website"),isian(S,"kaki","Teks bawah"),
+    el("h2",{textContent:"Situs"}),isian(S,"nama","Nama website"),isian(S,"kaki","Teks bawah"),isian(S,"ikon","Ikon tab (gambar persegi; kosongkan untuk ikon DS)","foto"),
     el("details",{},el("summary",{textContent:"Nama menu (kosongkan untuk menyembunyikan)"}),...Object.keys(S.menu).map(k=>isian(S.menu,k,k))),
     isian(S,"pohon","Susunan menu Proyek (satu spasi di depan = satu tingkat lebih dalam)","panjang"),
     el("h2",{textContent:"Beranda"}),isian(B,"judul","Judul cerita"),isian(B,"sinopsis","Sinopsis","panjang"),isian(B,"foto","Foto","foto"),
