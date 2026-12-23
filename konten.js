@@ -168,6 +168,10 @@ const KARYA = [
       {
         "gambar": "gambar/1798039358362-Pangledjar-cover-hd.jpg",
         "tanggal": "2021-05-25"
+      },
+      {
+        "gambar": "gambar/1798040472802-medium_Cover_Pangledjar_2b1cdfc978.jpg",
+        "tanggal": "2024-04-25"
       }
     ],
     "platform": [
