@@ -98,8 +98,10 @@ const KARYA = [
     "id": "buku-novelet-marisa",
     "kategori": "novelet",
     "judul": "Marisa",
-    "tanggal": "",
-    "isi": ""
+    "tanggal": "2021-05-10",
+    "isi": "",
+    "gambar": "gambar/1798027377480-marisa.jpg",
+    "genre": "Fiksi Sejarah, Romansa, Drama"
   },
   {
     "id": "buku-novelet-orang-orang-kotabuku",
