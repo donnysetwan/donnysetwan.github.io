@@ -1,7 +1,7 @@
 :root{--latar:#fff;--teks:#000;--garis:#ddd;color-scheme:light}
 :root[data-tema="gelap"]{--latar:#000;--teks:#fff;--garis:#333;color-scheme:dark}
 *{box-sizing:border-box;margin:0}
-body{background:var(--latar);color:var(--teks);font:1.0625rem/1.7 "Source Sans 3","Helvetica Neue",Arial,sans-serif;max-width:76rem;margin:auto;padding:0 1.25rem}
+body{background:var(--latar);color:var(--teks);font:1.0625rem/1.7 "Source Sans 3","Helvetica Neue",Arial,sans-serif;width:100%;padding:0 clamp(1.25rem,4vw,4rem)}
 a{color:inherit;text-underline-offset:4px}
 header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0;position:relative}
 .nama{font-size:1.5rem;font-weight:600;text-decoration:none}
@@ -36,6 +36,7 @@ nav a:hover,nav button:hover{text-decoration:none;opacity:.55}
 .sub .kolom a{text-transform:none;font-size:.85rem;font-weight:400}
 .sub .kolom .judul{color:#888;text-transform:uppercase;margin-bottom:.3rem}
 h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:500;line-height:1.1;text-align:right;margin-bottom:3rem}
-main>:not(h1):not(.galeri){max-width:48rem}
+.teks{max-width:48rem}
 footer{border:0}
 @media(max-width:40rem){header{padding-bottom:1rem}nav{justify-content:flex-start;gap:1rem}.sub{position:static;width:100%;justify-content:flex-start;gap:1.25rem}.grup.buka{width:100%}}
+.sub .kolom .judul{display:block}
