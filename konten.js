@@ -131,7 +131,7 @@ const KARYA = [
     "gambar": "gambar/1798026813037-pangledjar.jpg",
     "tokoh": [
       {
-        "nama": "Tuan Mr. F (Frisch Houten)",
+        "nama": "Tuan Mr. F",
         "gambar": "gambar/1798042170345-Gemini_Generated_Image-12-.png"
       },
       {
