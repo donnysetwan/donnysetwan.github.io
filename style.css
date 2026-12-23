@@ -1,0 +1,24 @@
+:root{--latar:#fff;--teks:#000;--garis:#ddd;color-scheme:light}
+:root[data-tema="gelap"]{--latar:#000;--teks:#fff;--garis:#333;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--latar);color:var(--teks);font:1.125rem/1.7 Newsreader,Georgia,serif;max-width:46rem;margin:auto;padding:0 1.25rem}
+a{color:inherit;text-underline-offset:4px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0;border-bottom:1px solid var(--teks)}
+.nama{font-size:1.5rem;font-weight:600;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:1.1rem;align-items:center}
+nav a,nav button{font:inherit;font-size:1rem;background:none;border:0;color:inherit;text-decoration:none;cursor:pointer}
+nav a:hover,nav button:hover{text-decoration:underline}
+.grup{position:relative}
+.sub{display:none;position:absolute;top:100%;left:0;background:var(--latar);border:1px solid var(--teks);padding:.5rem 1rem;min-width:10rem;z-index:2}
+.sub a{display:block;padding:.2rem 0}
+.grup.buka .sub{display:block}
+#tema{border:1px solid var(--teks);padding:0 .7rem}
+main{min-height:65vh;padding:3rem 0}
+h1{font-size:2.5rem;line-height:1.15;font-weight:400;margin-bottom:1.5rem}
+.daftar{list-style:none;padding:0}
+.daftar li{border-bottom:1px solid var(--garis);padding:1rem 0}
+.daftar small{display:block;font-size:.9rem}
+.teks{white-space:pre-line}
+.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1.5rem}
+img{width:100%;display:block}
+footer{border-top:1px solid var(--garis);padding:1.5rem 0;font-size:.9rem}
