@@ -109,7 +109,8 @@ const KARYA = [
     "judul": "Orang-Orang Kotabuku",
     "tanggal": "2024-05-12",
     "isi": "",
-    "gambar": "gambar/1798027449018-Gemini_Generated_Image-2-.jpeg"
+    "gambar": "gambar/1798027449018-Gemini_Generated_Image-2-.jpeg",
+    "genre": "Fantasi, Humor, Fiksi Remaja"
   },
   {
     "id": "buku-novelet-kotabuku-dan-orang-orangnya",
