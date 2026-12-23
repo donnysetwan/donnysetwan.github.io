@@ -169,6 +169,13 @@ const KARYA = [
         "gambar": "gambar/1798039358362-Pangledjar-cover-hd.jpg",
         "tanggal": "2021-05-25"
       }
+    ],
+    "platform": [
+      {
+        "nama": "Wattpad",
+        "gambar": "gambar/1798040062008-wattpad.png",
+        "link": "https://www.wattpad.com/story/374638173-pangledjar-tamat"
+      }
     ]
   },
   {
