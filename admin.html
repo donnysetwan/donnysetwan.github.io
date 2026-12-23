@@ -149,6 +149,7 @@ function buku(kat,label){
     const hapus=el("button",{textContent:"Hapus",onclick:()=>{if(confirm("Hapus "+x.judul+" dari katalog dan menu?")){D.KARYA.splice(D.KARYA.indexOf(x),1);D.SITUS.pohon=D.SITUS.pohon.split("\n").filter(b=>b.trim()!==x.judul||["Novel","Novela","Novelet"].includes(x.judul)).join("\n");ubah=true;gambar()}}});
     const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul}),isian(x,"judul","Judul"),isian(x,"gambar","Sampul","foto"),isian(x,"genre","Genre (pisahkan dengan koma)"),isian(x,"tanggal","Tanggal terbit","tanggal"),isian(x,"pembuka","Sinopsis: kalimat pembuka","panjang"),isian(x,"petikan","Sinopsis: petikan dialog"),isian(x,"sinopsis","Sinopsis lengkap","panjang"),
       rincian(x,"kutipanList","Kutipan (slider)",[["teks","Kutipan","panjang"],["sumber","Sumber atau tokoh"]]),
+      rincian(x,"platform","Platform (Wattpad, Lentera, PDF)",[["nama","Nama platform"],["gambar","Logo","foto"],["link","Link (https://...)"]]),
       rincian(x,"edisi","Sampul edisi",[["gambar","Sampul","foto"],["tanggal","Tanggal terbit","tanggal"]]),
       rincian(x,"tokoh","Tokoh cerita",[["nama","Nama"],["gambar","Gambar","foto"],["ket","Keterangan","panjang"]]),
       isian(x,"isi","Isi cerita (boleh kosong)","panjang"),hapus);
