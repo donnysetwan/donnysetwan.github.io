@@ -160,6 +160,25 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .buku .polos{overflow-wrap:anywhere;min-width:0;grid-template-columns:minmax(0,1fr);display:grid;place-items:center;padding:1rem;border:1px solid var(--garis);color:#888}
 main>img{max-width:20rem;margin-bottom:1.5rem}
 @media(max-width:45rem){.katalog{grid-template-columns:1fr;gap:1.5rem}.rak{grid-template-columns:repeat(2,1fr);gap:1.5rem 1rem}}
+.karya-buku>section{margin-bottom:4rem}
+.sinopsis{text-align:center;max-width:56rem;margin-inline:auto}
+.sinopsis img{width:auto;max-width:min(14rem,100%);margin:0 auto 1.5rem}
+.sinopsis h1{text-align:center;font-weight:600;font-size:2.5rem;margin-bottom:1rem}
+.pembuka{font-size:1.3rem;font-weight:600;line-height:1.45;margin-bottom:1rem}
+.petikan{font-weight:600;margin-bottom:.75rem}
+.sinopsis .teks{max-width:42rem;margin:auto}
+.geser{display:grid;grid-template-columns:3rem minmax(0,1fr) 3rem;align-items:center;gap:1rem;text-align:center;padding:3rem 0;border-block:1px solid var(--garis)}
+.geser button{font:300 2.5rem/1 sans-serif;background:none;border:0;color:inherit;cursor:pointer}
+.geser blockquote{font-size:1.6rem;font-weight:600;line-height:1.35}
+.geser figcaption{font-size:.85rem;text-transform:uppercase;margin-top:1rem}
+.karya-buku h2{text-align:center}
+.edisi{display:flex;flex-wrap:wrap;justify-content:space-evenly;gap:2rem;text-align:center}
+.edisi figure{width:13rem}
+.edisi img{aspect-ratio:2/3;object-fit:cover;margin-bottom:.5rem}
+.tokoh{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,17rem));justify-content:center;gap:1.5rem}
+.tokoh img{aspect-ratio:3/2;object-fit:cover}
+.tokoh h3{font-size:1.35rem;margin:.75rem 0 .5rem}
+.tokoh p{font-size:.95rem;line-height:1.5}
 </style>
 </head>
 <body>
@@ -364,10 +383,20 @@ function saringKatalog(){
   isi.querySelector("#jumlah").textContent = n+" karya";
   isi.querySelector("#nihil").hidden = n>0;
 }
+function halamanBuku(w){
+  const q=(w.kutipanList||[]).filter(x=>x.teks), e=(w.edisi||[]).filter(x=>x.gambar), t=(w.tokoh||[]).filter(x=>x.nama);
+  return `<article class="karya-buku"><section class="sinopsis">${w.gambar?`<img src="${w.gambar}" alt="Sampul ${w.judul}">`:""}<h1>${w.judul}</h1>${w.pembuka?`<p class="pembuka">${w.pembuka}</p>`:""}${w.petikan?`<p class="petikan">“${w.petikan}”</p>`:""}${w.sinopsis?`<p class="teks">${w.sinopsis}</p>`:""}</section>
+${q.length?`<section class="geser" aria-label="Kutipan"><button type="button" data-geser="-1" aria-label="Kutipan sebelumnya">‹</button><div aria-live="polite">${q.map((x,i)=>`<figure${i?" hidden":""}><blockquote>“${x.teks}”</blockquote><figcaption>${x.sumber||w.judul}</figcaption></figure>`).join("")}</div><button type="button" data-geser="1" aria-label="Kutipan berikutnya">›</button></section>`:""}
+${e.length?`<section><h2>Edisi</h2><div class="edisi">${e.map(x=>`<figure><img src="${x.gambar}" alt="Sampul edisi"><figcaption>${x.tanggal?tgl(x.tanggal):""}</figcaption></figure>`).join("")}</div></section>`:""}
+${t.length?`<section><h2>Tokoh cerita</h2><div class="tokoh">${t.map(x=>`<div>${x.gambar?`<img src="${x.gambar}" alt="${x.nama}">`:""}<h3>${x.nama}</h3><p class="teks">${x.ket||""}</p></div>`).join("")}</div></section>`:""}
+${w.isi?`<section><div class="teks">${w.isi}</div></section>`:""}</article>`;
+}
 function tampil(){
   const [hal="", id] = location.hash.slice(2).split("/");
   const k = KARYA.find(x=>x.id===id);
-  if(hal==="karya" && k && BLOG.includes(k.kategori))
+  if(hal==="karya" && k && BUKU.includes(k.kategori))
+    isi.innerHTML = halamanBuku(k);
+  else if(hal==="karya" && k && BLOG.includes(k.kategori))
     isi.innerHTML = artikel(k);
   else if(hal==="karya" && k && SENI.includes(k.kategori))
     isi.innerHTML = halamanSeni(k,k.judul,k.kategori);
@@ -375,7 +404,8 @@ function tampil(){
     isi.innerHTML = `<h1>${k.judul}</h1><p><small>${NAMA[k.kategori]}, ${tgl(k.tanggal)}</small></p><br>${k.gambar?`<img src="${k.gambar}" alt="${k.judul}"><br>`:""}<div class="teks">${k.isi||""}</div>`;
   else if(hal==="j" && JUDUL[id]){
     const w=urut.find(x=>slug(String(x.judul))===slug(JUDUL[id]));
-    if(w && BLOG.includes(w.kategori)) isi.innerHTML = artikel(w);
+    if(w && BUKU.includes(w.kategori)) isi.innerHTML = halamanBuku(w);
+    else if(w && BLOG.includes(w.kategori)) isi.innerHTML = artikel(w);
     else if(id.startsWith("seni_")) isi.innerHTML = halamanSeni(w||{},JUDUL[id],w&&SENI.includes(w.kategori)?w.kategori:id.split("_")[1]);
     else
     isi.innerHTML = `<h1>${JUDUL[id]}</h1>${w&&w.gambar?`<img src="${w.gambar}" alt="${w.judul}"><br>`:""}<div class="teks">${w?w.isi||"":"Belum ada isi."}</div>`;
@@ -435,6 +465,11 @@ isi.addEventListener("pointerdown",e=>{
 isi.addEventListener("pointermove",e=>{ if(!goresan) return; goresan.g.lineTo(...titik(goresan.c,e)); goresan.g.stroke(); });
 ["pointerup","pointercancel"].forEach(n=>isi.addEventListener(n,()=>goresan=null));
 isi.addEventListener("input",saringKatalog);
+isi.addEventListener("click",e=>{
+  const t=e.target.closest("[data-geser]"); if(!t) return;
+  const f=[...t.parentNode.querySelectorAll("figure")], i=f.findIndex(x=>!x.hidden);
+  f[i].hidden=true; f[(i+Number(t.dataset.geser)+f.length)%f.length].hidden=false;
+});
 addEventListener("hashchange",tampil); tampil();
 </script>
 </body>
