@@ -151,7 +151,7 @@ const KARYA = [
       }
     ],
     "pembuka": "Kisah klasik ini berlatar belakang Indonesia sekitar tahun 1930-an. Menggunakan tiga sudut pandang berbeda, yaitu Tuan Mr. F (Frisch), Siti, dan Fiso.",
-    "petikan": "\"Di tanah Priangan 1925, ketika dunia berupaya meniadakan diri, hanya kehendak pribadi yang mampu membuatmu tetap ada.\""
+    "petikan": "Di tanah Priangan 1925, ketika dunia berupaya meniadakan diri, hanya kehendak pribadi yang mampu membuatmu tetap ada."
   },
   {
     "id": "karya-1798026161036",
