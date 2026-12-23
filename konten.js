@@ -128,7 +128,28 @@ const KARYA = [
     "tanggal": "2021-02-20",
     "isi": "",
     "genre": "Sejarah Fiksi, Drama",
-    "gambar": "gambar/1798026813037-pangledjar.jpg"
+    "gambar": "gambar/1798026813037-pangledjar.jpg",
+    "tokoh": [
+      {
+        "nama": "Tuan Mr. F (Frisch Houten)"
+      },
+      {
+        "nama": "Siti"
+      },
+      {
+        "nama": "Fiso"
+      }
+    ],
+    "sinopsis": "\"Di tanah Priangan 1925, ketika dunia berupaya meniadakan diri, hanya kehendak pribadi yang mampu membuatmu tetap ada.\"\n\nKisah klasik ini berlatar belakang Indonesia sekitar tahun 1930-an. Menggunakan tiga sudut pandang berbeda, yaitu Tuan Mr. F (Frisch), Siti, dan Fiso.\n\nMenceritakan tentang seorang Belanda tulen lulusan Sekolah Tinggi yang bertekad untuk tinggal hingga menjaga jabatannya di Hindia Belanda sebagai seorang Employee di perkebunan teh, Onderneming Pangledjar.\n\nMenceritakan perjuangan seorang perempuan priangan yang hidup sebagai pekerja perkebunan; dan harus dihadapkan perjodohan yang bertentangan dengan nilai hidupnya.\n\nMenceritakan tentang semangat perjuangan melawan penindasan yang terjadi di kalangan pekerja buruh pabrik semasa zaman hindia belanda. 'Benarkah dongeng yang diciptakan Multatuli itu? Bahwa sesama pribumi masih suka menindas?'",
+    "kutipanList": [
+      {
+        "teks": "\"Indah nian negeri dongeng di tengah laut ini. Ingin sekali lagi aku mengunjungi setelah kehidupan kedua nanti,\"",
+        "sumber": "Tuan Mr. F"
+      },
+      {
+        "teks": "Benar-benar bumi Hindia, buah tangan tuhan bercampur padanya langsung. Berupa hamparan tanah hijau yang menari di bawah langit biru."
+      }
+    ]
   },
   {
     "id": "karya-1798026161036",
