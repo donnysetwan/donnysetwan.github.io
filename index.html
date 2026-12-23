@@ -83,6 +83,13 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .sub details summary::before{content:"+ "}
 .sub details[open]>summary::before{content:"– "}
 @media(min-width:40.01rem){.sub{left:-9rem;max-height:75vh;overflow:auto;flex-wrap:nowrap}}
+.sub .kolom{width:auto;min-width:6rem;max-width:11rem}
+.sub .kolom a,.sub .kolom .judul{font-size:.8rem;line-height:1.35;padding:.12rem 0}
+.sub .kolom .judul{margin:0}
+.sub .kolom .judul~.judul{margin-top:.7rem}
+.sub .kolom .judul:first-child+.judul{margin-top:0}
+@media(min-width:40.01rem){.grup:not(.pilih){position:static}.grup:not(.pilih) .sub{top:4.25rem;left:0;right:0;width:auto;flex-wrap:wrap;justify-content:flex-end;column-gap:2rem;row-gap:1.25rem;max-height:80vh;overflow:auto;padding:.5rem clamp(1.25rem,4vw,4rem) 1.5rem}}
+@media(max-width:40rem){.sub .kolom{width:45%}}
 </style>
 </head>
 <body>
@@ -181,11 +188,18 @@ const JUDUL = {};
   });
   const buat=(n,jalur)=>{
     const p=[...jalur,n.nama];
-    if(n.anak.length) return `<details><summary>${n.nama}</summary><div>${n.anak.map(a=>buat(a,p)).join("")}</div></details>`;
+    if(n.anak.length){
+      // lewati subjudul bila namanya sama dengan satu-satunya induknya, mis. Puisi > Puisi
+      const isiAnak=n.anak.map(a=>buat(a,p)).join("");
+      return n.nama===jalur.at(-1) && jalur.length>1 && JUDUL_SAMA(n) ? isiAnak : `<span class="judul">${n.nama}</span>${isiAnak}`;
+    }
     const id=p.map(slug).join("_"); JUDUL[id]=n.nama;
     return `<a href="#/j/${id}">${n.nama}</a>`;
   };
-  document.querySelector(".grup .sub").innerHTML = akar.anak.map(k=>`<div class="kolom"><span class="judul">${k.nama}</span>${k.anak.map(a=>buat(a,[k.nama])).join("")}</div>`).join("");
+  const JUDUL_SAMA = n => tunggal.has(n);
+  const tunggal = new Set();
+  akar.anak.forEach(k=>k.anak.forEach(a=>{ if(a.anak.length===1) tunggal.add(a.anak[0]); }));
+  document.querySelector(".grup .sub").innerHTML = akar.anak.flatMap(k=>k.anak.map(a=>`<div class="kolom">${buat(a,[k.nama])}</div>`)).join("");
 }
 if(typeof SITUS!=="undefined"){
   document.title = document.querySelector(".nama").textContent = SITUS.nama;
