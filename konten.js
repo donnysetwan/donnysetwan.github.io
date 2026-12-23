@@ -132,15 +132,15 @@ const KARYA = [
     "tokoh": [
       {
         "nama": "Tuan Mr. F (Frisch Houten)",
-        "gambar": "gambar/1798041785269-Gemini_Generated_Image-12-.jpeg"
+        "gambar": "gambar/1798042170345-Gemini_Generated_Image-12-.png"
       },
       {
         "nama": "Siti",
-        "gambar": "gambar/1798041791951-Gemini_Generated_Image_1f2635777171d857.jpeg"
+        "gambar": "gambar/1798042178449-Gemini_Generated_Image_1f2635777171d857.png"
       },
       {
         "nama": "Fiso",
-        "gambar": "gambar/1798041796139-Gemini_Generated_Image-11-.jpeg"
+        "gambar": "gambar/1798042183313-Gemini_Generated_Image-11-.png"
       }
     ],
     "sinopsis": "Menceritakan tentang seorang Belanda tulen lulusan Sekolah Tinggi yang bertekad untuk tinggal hingga menjaga jabatannya di Hindia Belanda sebagai seorang Employee di perkebunan teh, Onderneming Pangledjar.\n\nMenceritakan perjuangan seorang perempuan priangan yang hidup sebagai pekerja perkebunan; dan harus dihadapkan perjodohan yang bertentangan dengan nilai hidupnya.\n\nMenceritakan tentang semangat perjuangan melawan penindasan yang terjadi di kalangan pekerja buruh pabrik semasa zaman hindia belanda. 'Benarkah dongeng yang diciptakan Multatuli itu? Bahwa sesama pribumi masih suka menindas?'",
