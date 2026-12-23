@@ -393,7 +393,7 @@ function saringKatalog(){
   isi.querySelector("#nihil").hidden = n>0;
 }
 function halamanBuku(w){
-  const q=(w.kutipanList||[]).filter(x=>x.teks), e=(w.edisi||[]).filter(x=>x.gambar), t=(w.tokoh||[]).filter(x=>x.nama);
+  const q=(w.kutipanList||[]).filter(x=>x.teks), e=(w.edisi||[]).filter(x=>x.gambar).sort((a,b)=>String(a.tanggal||"").localeCompare(String(b.tanggal||""))), t=(w.tokoh||[]).filter(x=>x.nama);
   const data=[["Jenis",NAMA[w.kategori]],["Genre",String(w.genre||"").split(",").map(x=>x.trim()).filter(Boolean).join(", ")],["Tahun terbit",(w.tanggal||"").slice(0,4)]].filter(x=>x[1]);
   // buang tanda kutip yang sudah diketik agar tidak dobel
   const petikan=String(w.petikan||"").trim().replace(/^["“”]+|["“”]+$/g,"");
@@ -404,7 +404,7 @@ function halamanBuku(w){
   return `<article class="karya-buku"><section class="sinopsis"><div class="info">${w.gambar?`<img src="${w.gambar}" alt="Sampul ${w.judul}">`:""}<h1>${w.judul}</h1><dl>${data.map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join("")}</dl>${platform?`<div class="platform"><p>Platform</p><div>${platform}</div></div>`:""}</div><div>${w.pembuka?`<p class="pembuka">${w.pembuka}</p>`:""}${petikan?`<p class="petikan">“${petikan}”</p>`:""}${w.sinopsis?`<p class="teks">${w.sinopsis}</p>`:""}</div></section>
 ${q.length?`<section class="geser" aria-label="Kutipan"><button type="button" data-geser="-1" aria-label="Kutipan sebelumnya">‹</button><div aria-live="polite">${q.map((x,i)=>`<figure${i?" hidden":""}><blockquote>“${x.teks}”</blockquote><figcaption>${x.sumber||w.judul}</figcaption></figure>`).join("")}</div><button type="button" data-geser="1" aria-label="Kutipan berikutnya">›</button></section>`:""}
 ${e.length?`<section><h2>Edisi</h2><div class="edisi">${e.map(x=>`<figure><img src="${x.gambar}" alt="Sampul edisi"><figcaption>${x.tanggal?tgl(x.tanggal):""}</figcaption></figure>`).join("")}</div></section>`:""}
-${t.length?`<section><h2>Tokoh cerita</h2><div class="tokoh">${t.map(x=>`<div>${x.gambar?`<img src="${x.gambar}" alt="${x.nama}">`:""}<h3>${x.nama}</h3><p class="teks">${x.ket||""}</p></div>`).join("")}</div></section>`:""}
+${t.length?`<section><h2>Tokoh</h2><div class="tokoh">${t.map(x=>`<div>${x.gambar?`<img src="${x.gambar}" alt="${x.nama}">`:""}<h3>${x.nama}</h3><p class="teks">${x.ket||""}</p></div>`).join("")}</div></section>`:""}
 ${w.isi?`<section><div class="teks">${w.isi}</div></section>`:""}</article>`;
 }
 function tampil(){
