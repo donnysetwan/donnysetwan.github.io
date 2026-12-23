@@ -5,7 +5,50 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Donny Setiawan</title>
 <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--latar:#fff;--teks:#000;--garis:#ddd;color-scheme:light}
+:root[data-tema="gelap"]{--latar:#000;--teks:#fff;--garis:#333;color-scheme:dark}
+*{box-sizing:border-box;margin:0}
+body{background:var(--latar);color:var(--teks);font:1.0625rem/1.7 "Source Sans 3","Helvetica Neue",Arial,sans-serif;width:100%;padding:0 clamp(1.25rem,4vw,4rem)}
+a{color:inherit;text-underline-offset:4px}
+header{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding:1.5rem 0;position:relative}
+.nama{font-size:1.5rem;font-weight:600;text-decoration:none}
+nav{display:flex;flex-wrap:wrap;gap:1.1rem;align-items:center}
+nav a,nav button{font:inherit;font-size:1rem;background:none;border:0;color:inherit;text-decoration:none;cursor:pointer}
+nav a:hover,nav button:hover{text-decoration:underline}
+.grup{position:relative}
+.sub{display:none;position:absolute;top:100%;left:0;background:var(--latar);border:1px solid var(--teks);padding:.5rem 1rem;min-width:10rem;z-index:2}
+.sub a{display:block;padding:.2rem 0}
+.grup.buka .sub{display:block}
+main{min-height:65vh;padding:3rem 0}
+h1{font-size:2.5rem;line-height:1.15;font-weight:400;margin-bottom:1.5rem}
+.daftar{list-style:none;padding:0}
+.daftar li{border-bottom:1px solid var(--garis);padding:1rem 0}
+.daftar small{display:block;font-size:.9rem}
+.teks{white-space:pre-line}
+.galeri{display:grid;grid-template-columns:repeat(auto-fill,minmax(13rem,1fr));gap:1.5rem}
+img{width:100%;display:block}
+footer{border-top:1px solid var(--garis);padding:1.5rem 0;font-size:.9rem}
+
+header{align-items:flex-start;padding-bottom:9rem}
+.nama{font-weight:500}
+nav{gap:1.75rem;justify-content:flex-end}
+nav>a,.grup>button,nav a:hover,nav button:hover{text-decoration:none;opacity:.55}
+.aktif::before{content:"• "}
+.grup{position:static}
+.sub{top:4.25rem;left:0;right:0;border:0;padding:0;justify-content:flex-end;gap:2.5rem;font-size:.85rem;line-height:1.5}
+.grup.buka .sub{display:flex;flex-wrap:wrap;background:var(--latar);padding-bottom:1rem}
+.kolom{min-width:8rem;max-width:14rem}
+.sub .kolom a{text-transform:none;font-size:.85rem;font-weight:400}
+.sub .kolom .judul{color:#888;text-transform:uppercase;margin-bottom:.3rem}
+h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:500;line-height:1.1;text-align:right;margin-bottom:3rem}
+.teks{max-width:48rem}
+footer{border:0}
+@media(max-width:40rem){header{padding-bottom:1rem}nav{justify-content:flex-start;gap:1rem}.sub{position:static;width:100%;justify-content:flex-start;gap:1.25rem}.grup.buka{width:100%}}
+.sub .kolom .judul{display:block}
+nav>button{padding:0}
+.tema[aria-pressed="true"]{text-decoration:underline}
+</style>
 </head>
 <body>
 <header>
@@ -23,8 +66,69 @@
   </nav>
 </header>
 <main id="isi"></main>
-<footer>© Donny Setiawan</footer>
+<footer>© Donny Setiawan (versi 5)</footer>
 <script src="konten.js"></script>
-<script src="script.js"></script>
+<script>
+// cadangan bila konten.js tidak ditemukan
+if(typeof KARYA==="undefined") window.KARYA=[];
+if(typeof TENTANG==="undefined") window.TENTANG="";
+</script>
+<script>
+const isi = document.getElementById("isi");
+const NAMA = {novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
+const tgl = t => new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+const urut = [...KARYA].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+
+function daftar(list){
+  if(!list.length) return "<p>Belum ada karya di sini.</p>";
+  return '<ul class="daftar">'+list.map(k=>`<li><a href="#/karya/${k.id}">${k.judul}</a><small>${NAMA[k.kategori]}, ${tgl(k.tanggal)}</small></li>`).join("")+"</ul>";
+}
+function galeri(list){
+  if(!list.length) return "<p>Belum ada karya di sini.</p>";
+  return '<div class="galeri">'+list.map(k=>`<a href="#/karya/${k.id}">${k.gambar?`<img src="${k.gambar}" alt="${k.judul}">`:""}${k.judul}</a>`).join("")+"</div>";
+}
+function tampil(){
+  const [hal="", id] = location.hash.slice(2).split("/");
+  const k = KARYA.find(x=>x.id===id);
+  if(hal==="karya" && k)
+    isi.innerHTML = `<h1>${k.judul}</h1><p><small>${NAMA[k.kategori]}, ${tgl(k.tanggal)}</small></p><br>${k.gambar?`<img src="${k.gambar}" alt="${k.judul}"><br>`:""}<div class="teks">${k.isi||""}</div>`;
+  else if(NAMA[hal]){
+    const list = urut.filter(x=>x.kategori===hal);
+    const seni = ["lukisan","fotografi","kartografi"].includes(hal);
+    isi.innerHTML = `<h1>${NAMA[hal]}</h1>`+(seni?galeri(list):daftar(list));
+  }
+  else if(hal==="arsip") isi.innerHTML = "<h1>Arsip</h1>"+daftar(urut);
+  else if(hal==="tentang") isi.innerHTML = `<h1>Tentang Saya</h1><p class="teks">${TENTANG}</p>`;
+  else isi.innerHTML = "<h1>Karya terbaru</h1>"+daftar(urut.slice(0,5));
+  const aktif = hal==="karya" && k ? k.kategori : hal;
+  grup.forEach(g=>g.firstElementChild.classList.toggle("aktif", !!g.querySelector(`[href="#/${aktif}"]`)));
+  document.querySelectorAll("nav>a").forEach(a=>a.classList.toggle("aktif", a.hash==="#/"+aktif));
+  tutup(); scrollTo(0,0);
+}
+
+const grup = document.querySelectorAll(".grup");
+function tutup(kecuali){
+  grup.forEach(g=>{ if(g!==kecuali){ g.classList.remove("buka"); g.firstElementChild.setAttribute("aria-expanded","false"); }});
+}
+function buka(g){ tutup(g); g.classList.add("buka"); g.firstElementChild.setAttribute("aria-expanded","true"); }
+grup.forEach(g=>{
+  g.firstElementChild.onclick=()=>buka(g);
+  g.firstElementChild.onpointerenter=e=>{ if(e.pointerType==="mouse") buka(g); };
+});
+document.querySelector("header").onpointerleave=e=>{ if(e.pointerType==="mouse") tutup(); };
+document.addEventListener("click",e=>{ if(!e.target.closest(".grup")) tutup(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") tutup(); });
+
+const tombol = document.querySelectorAll(".tema");
+function pakai(t){
+  document.documentElement.dataset.tema = t;
+  tombol.forEach(b=>b.setAttribute("aria-pressed", b.dataset.pilih===t));
+  try{ localStorage.setItem("tema",t); }catch(e){}
+}
+tombol.forEach(b=>b.onclick=()=>pakai(b.dataset.pilih));
+let awal="cerah"; try{ awal=localStorage.getItem("tema")||"cerah"; }catch(e){}
+pakai(awal);
+addEventListener("hashchange",tampil); tampil();
+</script>
 </body>
 </html>
