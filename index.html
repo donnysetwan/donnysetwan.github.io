@@ -292,7 +292,7 @@ const daftarTag = w => String(w.tag||"").split(",").map(t=>t.trim().replace(/^#/
 function halamanSeni(w,judul,kat){
   const tahun = w.tahun || (w.tanggal||"").slice(0,4) || "N/A";
   const data = [["No.",w.nomor],["Judul asli",judul],["Judul terjemahan",w.terjemahan],["Tahun",tahun],["Teknik dan bahan",w.teknik],["Ukuran (t × l, cm)",w.ukuran]];
-  return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar&&kat==="lukisan"?`<div class="kanvas"><a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a><canvas></canvas></div><div class="pensil"><input type="color" value="#ffffff" aria-label="Warna pensil"><button type="button" data-p="reset">Reset</button><a href="${w.gambar}" target="_blank">Perbesar</a></div>`:w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}${w.isi?`<section><h2>Cerita di baliknya</h2><p class="teks">${w.isi}</p></section>`:""}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl></div></div></article>`;
+  return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar&&kat==="lukisan"?`<div class="kanvas"><a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a><canvas></canvas></div><div class="pensil"><input type="color" value="#ffffff" aria-label="Warna pensil"><button type="button" data-p="reset">Reset</button></div>`:w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}${w.isi?`<section><h2>Cerita di baliknya</h2><p class="teks">${w.isi}</p></section>`:""}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl></div></div></article>`;
 }
 function artikel(w){
   const lain = urut.filter(x=>x.kategori===w.kategori && x.id!==w.id).slice(0,8);
@@ -338,7 +338,7 @@ function tampil(){
     const x=B.bab.find(x=>x.id===id);
     isi.innerHTML = `<h1>${x.judul}</h1><div class="teks">${x.isi||""}</div><p><a href="#/">Kembali ke daftar bab</a></p>`;
   }
-  else isi.innerHTML = `<div class="beranda">${B.foto?`<img src="${B.foto}" alt="${B.judul}">`:'<div class="kosong">Gambar belum diunggah</div>'}<h2>Chapter:</h2><ul>${B.bab.map(x=>`<li><a href="${x.link||"#/bab/"+x.id}">${x.judul}</a></li>`).join("")}</ul><p class="teks">${B.sinopsis}</p></div>`;
+  else isi.innerHTML = `<div class="beranda">${B.foto?`<img src="${B.foto}" alt="${B.judul}">`:'<div class="kosong">Gambar belum diunggah</div>'}<h2>Chapter:</h2><ul>${B.bab.map(x=>`<li><a href="${x.link||"#/bab/"+x.id}">${x.judul}</a></li>`).join("")}</ul></div>`;
   const aktif = hal==="karya" && k ? k.kategori : hal;
   grup.forEach(g=>g.firstElementChild.classList.toggle("aktif", !!g.querySelector(`[href="#/${aktif}"]`)));
   document.querySelectorAll("nav>a").forEach(a=>a.classList.toggle("aktif", a.hash==="#/"+aktif));
