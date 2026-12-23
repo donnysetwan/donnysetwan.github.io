@@ -100,9 +100,6 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .seni .label{display:inline-block;margin-top:2rem;padding:.4rem 1rem;background:var(--teks);color:var(--latar);text-decoration:none;font-size:.9rem}
 .seni section h2{font-size:.9rem;font-weight:400;line-height:1.7;color:#777;margin:1rem 0 0}
 .seni section .teks{font-size:1.0625rem;color:var(--teks)}
-.tag{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.5rem}
-.tag a{border:1px solid var(--garis);border-radius:2rem;padding:.1rem .8rem;font-size:.9rem;text-decoration:none}
-.tag a:hover{border-color:var(--teks)}
 </style>
 </head>
 <body>
@@ -241,7 +238,7 @@ const daftarTag = w => String(w.tag||"").split(",").map(t=>t.trim().replace(/^#/
 function halamanSeni(w,judul,kat){
   const tahun = w.tahun || (w.tanggal||"").slice(0,4) || "N/A";
   const data = [["No.",w.nomor],["Judul asli",judul],["Judul terjemahan",w.terjemahan],["Tahun",tahun],["Teknik dan bahan",w.teknik],["Ukuran (t × l, cm)",w.ukuran]];
-  return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}${w.isi?`<section><h2>Cerita di baliknya</h2><p class="teks">${w.isi}</p></section>`:""}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl><p class="tag">${NAMA[kat]?`<a href="#/${kat}">#${NAMA[kat]}</a>`:""}${daftarTag(w).map(t=>`<a href="#/tag/${encodeURIComponent(t)}">#${t}</a>`).join("")}</p></div></div></article>`;
+  return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}${w.isi?`<section><h2>Cerita di baliknya</h2><p class="teks">${w.isi}</p></section>`:""}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl></div></div></article>`;
 }
 function tampil(){
   const [hal="", id] = location.hash.slice(2).split("/");
