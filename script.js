@@ -1,0 +1,47 @@
+const isi = document.getElementById("isi");
+const NAMA = {novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
+const tgl = t => new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
+const urut = [...KARYA].sort((a,b)=>b.tanggal.localeCompare(a.tanggal));
+
+function daftar(list){
+  if(!list.length) return "<p>Belum ada karya di sini.</p>";
+  return '<ul class="daftar">'+list.map(k=>`<li><a href="#/karya/${k.id}">${k.judul}</a><small>${NAMA[k.kategori]}, ${tgl(k.tanggal)}</small></li>`).join("")+"</ul>";
+}
+function galeri(list){
+  if(!list.length) return "<p>Belum ada karya di sini.</p>";
+  return '<div class="galeri">'+list.map(k=>`<a href="#/karya/${k.id}">${k.gambar?`<img src="${k.gambar}" alt="${k.judul}">`:""}${k.judul}</a>`).join("")+"</div>";
+}
+function tampil(){
+  const [hal="", id] = location.hash.slice(2).split("/");
+  const k = KARYA.find(x=>x.id===id);
+  if(hal==="karya" && k)
+    isi.innerHTML = `<h1>${k.judul}</h1><p><small>${NAMA[k.kategori]}, ${tgl(k.tanggal)}</small></p><br>${k.gambar?`<img src="${k.gambar}" alt="${k.judul}"><br>`:""}<div class="teks">${k.isi||""}</div>`;
+  else if(NAMA[hal]){
+    const list = urut.filter(x=>x.kategori===hal);
+    const seni = ["lukisan","fotografi","kartografi"].includes(hal);
+    isi.innerHTML = `<h1>${NAMA[hal]}</h1>`+(seni?galeri(list):daftar(list));
+  }
+  else if(hal==="arsip") isi.innerHTML = "<h1>Arsip</h1>"+daftar(urut);
+  else if(hal==="tentang") isi.innerHTML = `<h1>Tentang Saya</h1><p class="teks">${TENTANG}</p>`;
+  else isi.innerHTML = "<h1>Karya terbaru</h1>"+daftar(urut.slice(0,5));
+  tutup(); scrollTo(0,0);
+}
+
+const grup = document.querySelectorAll(".grup");
+function tutup(kecuali){
+  grup.forEach(g=>{ if(g!==kecuali){ g.classList.remove("buka"); g.firstElementChild.setAttribute("aria-expanded","false"); }});
+}
+grup.forEach(g=>g.firstElementChild.onclick=()=>{ tutup(g); g.firstElementChild.setAttribute("aria-expanded", g.classList.toggle("buka")); });
+document.addEventListener("click",e=>{ if(!e.target.closest(".grup")) tutup(); });
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") tutup(); });
+
+const tombol = document.getElementById("tema");
+function pakai(t){
+  document.documentElement.dataset.tema = t;
+  tombol.textContent = t==="gelap" ? "Cerah" : "Gelap";
+  try{ localStorage.setItem("tema",t); }catch(e){}
+}
+tombol.onclick=()=>pakai(document.documentElement.dataset.tema==="gelap"?"cerah":"gelap");
+let awal="cerah"; try{ awal=localStorage.getItem("tema")||"cerah"; }catch(e){}
+pakai(awal);
+addEventListener("hashchange",tampil); tampil();
