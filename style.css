@@ -12,7 +12,6 @@ nav a:hover,nav button:hover{text-decoration:underline}
 .sub{display:none;position:absolute;top:100%;left:0;background:var(--latar);border:1px solid var(--teks);padding:.5rem 1rem;min-width:10rem;z-index:2}
 .sub a{display:block;padding:.2rem 0}
 .grup.buka .sub{display:block}
-#tema{border:1px solid var(--teks);padding:0 .7rem}
 main{min-height:65vh;padding:3rem 0}
 h1{font-size:2.5rem;line-height:1.15;font-weight:400;margin-bottom:1.5rem}
 .daftar{list-style:none;padding:0}
@@ -26,8 +25,7 @@ footer{border-top:1px solid var(--garis);padding:1.5rem 0;font-size:.9rem}
 header{align-items:flex-start;padding-bottom:9rem}
 .nama{font-weight:500}
 nav{gap:1.75rem;justify-content:flex-end}
-nav>a,.grup>button,#tema{font-size:.9rem;font-weight:500;text-transform:uppercase}
-nav a:hover,nav button:hover{text-decoration:none;opacity:.55}
+nav>a,.grup>button,nav a:hover,nav button:hover{text-decoration:none;opacity:.55}
 .aktif::before{content:"• "}
 .grup{position:static}
 .sub{top:4.25rem;left:0;right:0;border:0;padding:0;justify-content:flex-end;gap:2.5rem;font-size:.85rem;line-height:1.5}
@@ -40,3 +38,5 @@ h1{font-size:clamp(2.5rem,6vw,4rem);font-weight:500;line-height:1.1;text-align:r
 footer{border:0}
 @media(max-width:40rem){header{padding-bottom:1rem}nav{justify-content:flex-start;gap:1rem}.sub{position:static;width:100%;justify-content:flex-start;gap:1.25rem}.grup.buka{width:100%}}
 .sub .kolom .judul{display:block}
+nav>button{padding:0}
+.tema[aria-pressed="true"]{text-decoration:underline}
