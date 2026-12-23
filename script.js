@@ -31,6 +31,9 @@ function tampil(){
 }
 
 const grup = document.querySelectorAll(".grup");
+function tutup(kecuali){
+  grup.forEach(g=>{ if(g!==kecuali){ g.classList.remove("buka"); g.firstElementChild.setAttribute("aria-expanded","false"); }});
+}
 function buka(g){ tutup(g); g.classList.add("buka"); g.firstElementChild.setAttribute("aria-expanded","true"); }
 grup.forEach(g=>{
   g.firstElementChild.onclick=()=>buka(g);
