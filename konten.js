@@ -138,6 +138,15 @@ const KARYA = [
     "isi": "",
     "genre": "Fantasi, Fantasi Epik, Petualangan",
     "gambar": "gambar/1798026692744-klkl.jpg"
+  },
+  {
+    "id": "karya-1798027723642",
+    "kategori": "novelet",
+    "judul": "Wisik",
+    "tanggal": "2026-10-10",
+    "isi": "",
+    "genre": "Horor, Psikologi",
+    "gambar": "gambar/1798027733507-wisik.jpg"
   }
 ];
 const BERANDA = {
