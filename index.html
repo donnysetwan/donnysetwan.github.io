@@ -188,6 +188,9 @@ main>img{max-width:20rem;margin-bottom:1.5rem}
 .tokoh img{aspect-ratio:3/2;object-fit:cover}
 .tokoh h3{font-size:1.35rem;margin:.75rem 0 .5rem}
 .tokoh p{font-size:.95rem;line-height:1.5}
+.tokoh>div{background:#f4f4f4;padding:1rem;text-align:center}
+.tokoh h3:first-child{margin-top:0}
+:root:has(#gelap:checked) .tokoh>div{background:#1a1a1a}
 </style>
 </head>
 <body>
@@ -393,7 +396,7 @@ function saringKatalog(){
   isi.querySelector("#nihil").hidden = n>0;
 }
 function halamanBuku(w){
-  const q=(w.kutipanList||[]).filter(x=>x.teks), e=(w.edisi||[]).filter(x=>x.gambar).sort((a,b)=>String(a.tanggal||"").localeCompare(String(b.tanggal||""))), t=(w.tokoh||[]).filter(x=>x.nama);
+  const q=(w.kutipanList||[]).filter(x=>x.teks), e=(w.edisi||[]).filter(x=>x.gambar).sort((a,b)=>String(b.tanggal||"").localeCompare(String(a.tanggal||""))), t=(w.tokoh||[]).filter(x=>x.nama);
   const data=[["Jenis",NAMA[w.kategori]],["Genre",String(w.genre||"").split(",").map(x=>x.trim()).filter(Boolean).join(", ")],["Tahun terbit",(w.tanggal||"").slice(0,4)]].filter(x=>x[1]);
   // buang tanda kutip yang sudah diketik agar tidak dobel
   const petikan=String(w.petikan||"").trim().replace(/^["“”]+|["“”]+$/g,"");
