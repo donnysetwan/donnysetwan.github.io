@@ -101,6 +101,18 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .seni .label{display:inline-block;margin-top:2rem;padding:.4rem 1rem;background:var(--teks);color:var(--latar);text-decoration:none;font-size:.9rem}
 .seni section h2{font-size:.9rem;font-weight:400;line-height:1.7;color:#777;margin:1rem 0 0}
 .seni section .teks{font-size:1.0625rem;color:var(--teks)}
+.sub .kolom a.judul{color:#888;margin-top:.7rem}
+.artikel{max-width:40rem;margin:0 auto 6rem;font-family:"Gentium Book Plus",Georgia,serif}
+.artikel h1{font:400 2.2rem/1.25 "Source Sans 3",sans-serif;text-align:left;margin-bottom:1.5rem}
+.artikel h1 a{text-decoration:none}
+.epigraf{font-style:italic;color:#777;padding:0 2rem;margin-bottom:1.5rem}
+.artikel hr{border:0;border-top:1px solid var(--garis);margin-bottom:1.5rem}
+.oleh{font:.8rem "Source Sans 3",sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.5rem}
+.badan p,.badan>div{margin-bottom:1.2rem}
+.badan a{color:#c0503a}
+.badan blockquote{margin:1.5rem 0;padding-left:1.25rem;border-left:3px solid var(--garis);font-style:italic;color:#777}
+.badan figure{margin:2rem 0;padding:.75rem;border:1px solid var(--garis)}
+.badan figcaption{font:.85rem "Source Sans 3",sans-serif;color:#888;margin-top:.5rem}
 </style>
 </head>
 <body>
@@ -130,6 +142,7 @@ if(typeof KARYA==="undefined") window.KARYA=[];
 if(typeof TENTANG==="undefined") window.TENTANG="";
 </script>
 <script>
+const BLOG = ["blog-pribadi","travel-blog","ulasan"];
 const isi = document.getElementById("isi");
 const B = typeof BERANDA!=="undefined" ? BERANDA : {judul:"Mimpi Toko Buku, Setipis Kertas?",sinopsis:"",foto:"",bab:[{id:"bab-1",judul:"Mimpi Toko Buku, Setipis Kertas?",link:"",isi:"Tulis isi bab di sini."}]};
 const POHON_AWAL = `Tulisan
@@ -197,17 +210,18 @@ const JUDUL = {};
     const d=Math.min(x.search(/\S/), tumpuk.length-1), n={nama:x.trim(),anak:[]};
     tumpuk[d].anak.push(n); tumpuk.length=d+1; tumpuk.push(n);
   });
-  // daftar seni di menu mengikuti karya yang dibuat di Admin
-  akar.anak.forEach(k=>k.anak.forEach(a=>{
-    const w=KARYA.filter(x=>["lukisan","fotografi","kartografi"].includes(x.kategori) && x.kategori===slug(a.nama));
-    if(w.length) a.anak=w.map(x=>({nama:x.judul,anak:[]}));
-  }));
+  // daftar di menu mengikuti isi Admin
+  const ikut=n=>{
+    const w=KARYA.filter(x=>x.kategori===slug(n.nama) && ["lukisan","fotografi","kartografi",...BLOG].includes(x.kategori));
+    if(w.length) n.anak=w.map(x=>({nama:x.judul,anak:[]})); else n.anak.forEach(ikut);
+  };
+  akar.anak.forEach(k=>k.anak.forEach(ikut));
   const buat=(n,jalur)=>{
     const p=[...jalur,n.nama];
     if(n.anak.length){
       // lewati subjudul bila namanya sama dengan satu-satunya induknya, mis. Puisi > Puisi
       const isiAnak=n.anak.map(a=>buat(a,p)).join("");
-      return n.nama===jalur.at(-1) && jalur.length>1 && JUDUL_SAMA(n) ? isiAnak : `<span class="judul">${n.nama}</span>${isiAnak}`;
+      return n.nama===jalur.at(-1) && jalur.length>1 && JUDUL_SAMA(n) ? isiAnak : (BLOG.includes(slug(n.nama))?`<a class="judul" href="#/${slug(n.nama)}">${n.nama}</a>`:`<span class="judul">${n.nama}</span>`)+isiAnak;
     }
     const id=p.map(slug).join("_"); JUDUL[id]=n.nama;
     return `<a href="#/j/${id}">${n.nama}</a>`;
@@ -223,7 +237,7 @@ if(typeof SITUS!=="undefined"){
   if(SITUS.ikon) document.querySelector('link[rel="icon"]').href = SITUS.ikon;
   document.querySelectorAll('nav a[href^="#/"]').forEach(a=>{ const t=SITUS.menu[a.hash.slice(2)]; if(t!==undefined){ a.textContent=t; a.hidden=!t; } });
 }
-const NAMA = {novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
+const NAMA = {"blog-pribadi":"Blog Pribadi","travel-blog":"Travel Blog",ulasan:"Ulasan",novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
 const tgl = t => new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
 const urut = [...KARYA].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
 
@@ -242,18 +256,28 @@ function halamanSeni(w,judul,kat){
   const data = [["No.",w.nomor],["Judul asli",judul],["Judul terjemahan",w.terjemahan],["Tahun",tahun],["Teknik dan bahan",w.teknik],["Ukuran (t × l, cm)",w.ukuran]];
   return `<article class="seni"><header><h1>${judul}</h1><p>${tahun}</p></header><div class="dua"><div>${w.gambar?`<a href="${w.gambar}" target="_blank" title="Perbesar"><img src="${w.gambar}" alt="${judul}"></a>`:'<div class="kosong">Gambar belum diunggah</div>'}${w.isi?`<section><h2>Cerita di baliknya</h2><p class="teks">${w.isi}</p></section>`:""}</div><div><dl>${data.map(([a,b])=>`<div><dt>${a}</dt><dd>${b||"N/A"}</dd></div>`).join("")}</dl></div></div></article>`;
 }
+function artikel(w){
+  return `<article class="artikel"><h1><a href="#/karya/${w.id}">${w.judul}</a></h1>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<hr><p class="oleh">Oleh ${w.penulis||"Donny Setiawan"}${w.tanggal?" · "+tgl(w.tanggal):""}</p><div class="${w.html?"badan":"badan teks"}">${w.isi||""}</div></article>`;
+}
 function tampil(){
   const [hal="", id] = location.hash.slice(2).split("/");
   const k = KARYA.find(x=>x.id===id);
-  if(hal==="karya" && k && SENI.includes(k.kategori))
+  if(hal==="karya" && k && BLOG.includes(k.kategori))
+    isi.innerHTML = artikel(k);
+  else if(hal==="karya" && k && SENI.includes(k.kategori))
     isi.innerHTML = halamanSeni(k,k.judul,k.kategori);
   else if(hal==="karya" && k)
     isi.innerHTML = `<h1>${k.judul}</h1><p><small>${NAMA[k.kategori]}, ${tgl(k.tanggal)}</small></p><br>${k.gambar?`<img src="${k.gambar}" alt="${k.judul}"><br>`:""}<div class="teks">${k.isi||""}</div>`;
   else if(hal==="j" && JUDUL[id]){
     const w=urut.find(x=>slug(String(x.judul))===slug(JUDUL[id]));
-    if(id.startsWith("seni_")) isi.innerHTML = halamanSeni(w||{},JUDUL[id],w&&SENI.includes(w.kategori)?w.kategori:id.split("_")[1]);
+    if(w && BLOG.includes(w.kategori)) isi.innerHTML = artikel(w);
+    else if(id.startsWith("seni_")) isi.innerHTML = halamanSeni(w||{},JUDUL[id],w&&SENI.includes(w.kategori)?w.kategori:id.split("_")[1]);
     else
     isi.innerHTML = `<h1>${JUDUL[id]}</h1>${w&&w.gambar?`<img src="${w.gambar}" alt="${w.judul}"><br>`:""}<div class="teks">${w?w.isi||"":"Belum ada isi."}</div>`;
+  }
+  else if(BLOG.includes(hal)){
+    const l=urut.filter(x=>x.kategori===hal);
+    isi.innerHTML = l.length ? l.map(artikel).join("") : `<h1>${NAMA[hal]}</h1><p>Belum ada tulisan.</p>`;
   }
   else if(NAMA[hal]){
     const list = urut.filter(x=>x.kategori===hal);
