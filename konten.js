@@ -107,7 +107,7 @@ const KARYA = [
     "id": "buku-novelet-orang-orang-kotabuku",
     "kategori": "novelet",
     "judul": "Orang-Orang Kotabuku",
-    "tanggal": "2024-05-12",
+    "tanggal": "2024-09-28",
     "isi": "",
     "gambar": "gambar/1798027449018-Gemini_Generated_Image-2-.jpeg",
     "genre": "Fantasi, Humor, Fiksi Remaja"
@@ -116,8 +116,10 @@ const KARYA = [
     "id": "buku-novelet-kotabuku-dan-orang-orangnya",
     "kategori": "novelet",
     "judul": "Kotabuku dan Orang-Orangnya",
-    "tanggal": "",
-    "isi": ""
+    "tanggal": "2025-11-28",
+    "isi": "",
+    "genre": "Fantasi, Humor, Fiksi Remaja",
+    "gambar": "gambar/1798027528056-Gemini_Generated_Image-3-.jpeg"
   },
   {
     "id": "karya-1798026151348",
