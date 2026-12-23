@@ -37,7 +37,8 @@ const KARYA = [
     "gambar": "gambar/1798003424985-1702025903571.jpg",
     "tahun": "2021",
     "teknik": "Cat akrilik",
-    "ukuran": "20x30 cm"
+    "ukuran": "20x30 cm",
+    "terjemahan": "The Thinker"
   },
   {
     "id": "karya-1798003458171",
