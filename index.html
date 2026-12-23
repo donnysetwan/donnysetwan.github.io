@@ -217,7 +217,8 @@ Seni
 // Susunan menu: satu spasi di depan = satu tingkat lebih dalam
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const JUDUL = {}, SEMUA = {};
-const BATAS = 4; // jumlah judul per daftar di sub menu
+// jumlah maksimal judul per daftar di sub menu
+const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":4,drama:10,puisi:10,"blog-pribadi":8,"travel-blog":8,ulasan:8,lukisan:8,fotografi:8,kartografi:8};
 {
   const akar={anak:[]}, tumpuk=[akar];
   ((typeof SITUS!=="undefined" && SITUS.pohon) || POHON_AWAL).split("\n").filter(x=>x.trim()).forEach(x=>{
@@ -237,9 +238,10 @@ const BATAS = 4; // jumlah judul per daftar di sub menu
       // lewati subjudul bila namanya sama dengan satu-satunya induknya, mis. Puisi > Puisi
       const daftarAnak=n.anak.map(a=>buat(a,p));
       let isiAnak=daftarAnak.join("");
-      if(daftarAnak.length>BATAS && n.anak.every(a=>!a.anak.length)){
+      const batas = BATAS[slug(n.nama)] || 4;
+      if(daftarAnak.length>batas && n.anak.every(a=>!a.anak.length)){
         const id=p.map(slug).join("_"); SEMUA[id]={nama:n.nama,isi:isiAnak};
-        isiAnak=daftarAnak.slice(0,BATAS).join("")+`<a class="lagi" href="#/semua/${id}">Lebih banyak</a>`;
+        isiAnak=daftarAnak.slice(0,batas).join("")+`<a class="lagi" href="#/semua/${id}">Lebih banyak</a>`;
       }
       return n.nama===jalur.at(-1) && jalur.length>1 && JUDUL_SAMA(n) ? isiAnak : (BLOG.includes(slug(n.nama))?`<a class="judul" href="#/${slug(n.nama)}">${n.nama}</a>`:`<span class="judul">${n.nama}</span>`)+isiAnak;
     }
