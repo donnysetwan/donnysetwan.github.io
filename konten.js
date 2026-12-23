@@ -89,8 +89,10 @@ const KARYA = [
     "id": "buku-novela-kehormatan",
     "kategori": "novela",
     "judul": "Kehormatan",
-    "tanggal": "",
-    "isi": ""
+    "tanggal": "2017-12-20",
+    "isi": "",
+    "genre": "Fiksi Sejarah, Petualangan",
+    "gambar": "gambar/1798027315690-kehormatan.jpg"
   },
   {
     "id": "buku-novelet-marisa",
