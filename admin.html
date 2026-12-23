@@ -151,7 +151,7 @@ function buku(kat,label){
       rincian(x,"kutipanList","Kutipan (slider)",[["teks","Kutipan","panjang"],["sumber","Sumber atau tokoh"]]),
       rincian(x,"platform","Platform (Wattpad, Lentera, PDF)",[["nama","Nama platform"],["gambar","Logo","foto"],["link","Link (https://...)"]]),
       rincian(x,"edisi","Sampul edisi",[["gambar","Sampul","foto"],["tanggal","Tanggal terbit","tanggal"]]),
-      rincian(x,"tokoh","Tokoh cerita",[["nama","Nama"],["gambar","Gambar","foto"],["ket","Keterangan","panjang"]]),
+      rincian(x,"tokoh","Tokoh",[["nama","Nama"],["gambar","Gambar","foto"],["ket","Keterangan","panjang"]]),
       isian(x,"isi","Isi cerita (boleh kosong)","panjang"),hapus);
     d.ontoggle=()=>d.open?buka.add(x.id):buka.delete(x.id);
     kotak.append(d);
