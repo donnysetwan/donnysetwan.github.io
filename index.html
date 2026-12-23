@@ -55,6 +55,11 @@ nav>label{cursor:pointer;font-size:.9rem;font-weight:500;text-transform:uppercas
 nav input{position:absolute;opacity:0}
 nav label:has(:checked){text-decoration:underline}
 nav label:has(:focus-visible){outline:2px solid}
+@media(min-width:40.01rem){
+.grup{position:relative}
+.sub{top:100%;left:0;right:auto;width:max-content;padding-top:.75rem;justify-content:flex-start}
+.kolom{min-width:7rem}
+}
 </style>
 </head>
 <body>
@@ -73,7 +78,7 @@ nav label:has(:focus-visible){outline:2px solid}
   </nav>
 </header>
 <main id="isi"></main>
-<footer>© Donny Setiawan (versi 6)</footer>
+<footer>© Donny Setiawan (versi 7)</footer>
 <script src="konten.js"></script>
 <script>
 // cadangan bila konten.js tidak ditemukan
