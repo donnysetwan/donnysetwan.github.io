@@ -267,10 +267,14 @@ const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":
     if(w.length) n.anak=w.map(x=>({nama:x.judul,anak:[]})); else n.anak.forEach(ikut);
   };
   akar.anak.forEach(k=>k.anak.forEach(ikut));
-  akar.anak.forEach(k=>k.anak.forEach(col=>{ if(slug(col.nama)==="novel") col.anak.forEach(g=>{
-    const jenis=slug(g.nama);
-    if(BUKU.includes(jenis)) g.anak.forEach(l=>KATALOG.push({jenis,judul:l.nama,href:"#/j/"+[k,col,g,l].map(n=>slug(n.nama)).join("_")}));
-  }); }));
+  (function telusur(n,jalur){
+    n.anak.forEach(a=>{
+      const p=[...jalur,a.nama];
+      if(a.anak.length) return telusur(a,p);
+      const jenis=jalur.map(slug).reverse().find(x=>BUKU.includes(x));
+      if(jenis) KATALOG.push({jenis,judul:a.nama,href:"#/j/"+p.map(slug).join("_")});
+    });
+  })(akar,[]);
   const buat=(n,jalur)=>{
     const p=[...jalur,n.nama];
     if(n.anak.length){
@@ -282,7 +286,7 @@ const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":
         const id=p.map(slug).join("_"); SEMUA[id]={nama:n.nama,isi:isiAnak};
         isiAnak=daftarAnak.slice(0,batas).join("")+`<a class="lagi" href="#/semua/${id}">Lebih banyak</a>`;
       }
-      return n.nama===jalur.at(-1) && jalur.length>1 && JUDUL_SAMA(n) ? isiAnak : (slug(n.nama)==="novel"&&jalur.length===1?`<a class="judul" href="#/katalog">${n.nama}</a>`:BUKU.includes(slug(n.nama))&&jalur.length===2?`<a class="judul" href="#/katalog/${slug(n.nama)}">${n.nama}</a>`:BLOG.includes(slug(n.nama))?`<a class="judul" href="#/${slug(n.nama)}">${n.nama}</a>`:`<span class="judul">${n.nama}</span>`)+isiAnak;
+      return n.nama===jalur.at(-1) && jalur.length>1 && JUDUL_SAMA(n) ? isiAnak : (BUKU.includes(slug(n.nama))?`<a class="judul" href="#/katalog/${slug(n.nama)}">${n.nama}</a>`:BLOG.includes(slug(n.nama))?`<a class="judul" href="#/${slug(n.nama)}">${n.nama}</a>`:`<span class="judul">${n.nama}</span>`)+isiAnak;
     }
     const id=p.map(slug).join("_"); JUDUL[id]=n.nama;
     return `<a href="#/j/${id}">${n.nama}</a>`;
@@ -326,22 +330,27 @@ function artikel(w){
   return `<div class="halaman"><article class="artikel"><h1>${w.judul}</h1><p class="oleh"><span>${w.tanggal?tgl(w.tanggal):""}</span><a href="#/${w.kategori}">${NAMA[w.kategori]}</a></p>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<div class="${w.html?"badan":"badan teks"}">${w.isi||""}</div></article><aside><h2>${NAMA[w.kategori]} lainnya</h2>${lain.map(kartu).join("")||"<p>Belum ada tulisan lain.</p>"}</aside></div>`;
 }
 function katalog(pilih){
-  const buku = KATALOG.map(b=>({...b}));
+  if(!BUKU.includes(pilih)) pilih="novel";
+  let buku = KATALOG.map(b=>({...b}));
   urut.filter(w=>BUKU.includes(w.kategori)).forEach(w=>{
     let b = buku.find(x=>x.jenis===w.kategori && slug(x.judul)===slug(String(w.judul)));
     if(!b) buku.push(b={jenis:w.kategori,judul:w.judul});
-    Object.assign(b,{href:"#/karya/"+w.id,gambar:w.gambar,tahun:(w.tanggal||"").slice(0,4)});
+    Object.assign(b,{href:"#/karya/"+w.id,gambar:w.gambar,genre:w.genre,tahun:(w.tanggal||"").slice(0,4)});
   });
   const nama={novel:"Novel",novela:"Novela",novelet:"Novelet"};
-  isi.innerHTML = `<div class="katalog"><aside><label>Cari judul<input type="search" id="cari" placeholder="Judul novel, novela, novelet"></label><fieldset><legend>Jenis</legend>${BUKU.map(j=>`<label><input type="checkbox" value="${j}"${j===pilih?" checked":""}> ${nama[j]} <small>${buku.filter(b=>b.jenis===j).length}</small></label>`).join("")}</fieldset></aside><section><header><b id="jumlah"></b><select id="urutan" aria-label="Urutkan"><option value="baru">Terbaru ke terlama</option><option value="lama">Terlama ke terbaru</option><option value="az">Judul A–Z</option></select></header><div class="rak">${buku.map(b=>`<a class="buku" href="${b.href}" data-judul="${String(b.judul).toLowerCase().replace(/"/g,"&quot;")}" data-jenis="${b.jenis}" data-tahun="${b.tahun||""}">${b.gambar?`<img src="${b.gambar}" alt="" loading="lazy">`:`<span class="polos">${b.judul}</span>`}<i>${b.judul}</i><small>${nama[b.jenis]}${b.tahun?" · "+b.tahun:""}</small></a>`).join("")}</div><p id="nihil" hidden>Judul tidak ditemukan.</p></section></div>`;
+  buku = buku.filter(b=>b.jenis===pilih);
+  const pecah = b=>String(b.genre||"").split(",").map(t=>t.trim()).filter(Boolean);
+  const kutip = t=>String(t).replace(/"/g,"&quot;").replace(/</g,"&lt;");
+  const genre = [...new Set(buku.flatMap(pecah))].sort();
+  isi.innerHTML = `<div class="katalog"><aside><label>Cari judul<input type="search" id="cari" placeholder="Judul ${nama[pilih].toLowerCase()}"></label><fieldset><legend>Genre</legend>${genre.map(g=>`<label><input type="checkbox" value="${kutip(g)}"> ${kutip(g)} <small>${buku.filter(b=>pecah(b).includes(g)).length}</small></label>`).join("")||"<small>Belum ada genre.</small>"}</fieldset></aside><section><h2>${nama[pilih]}</h2><header><b id="jumlah"></b><select id="urutan" aria-label="Urutkan"><option value="baru">Terbaru ke terlama</option><option value="lama">Terlama ke terbaru</option><option value="az">Judul A–Z</option></select></header><div class="rak">${buku.map(b=>`<a class="buku" href="${b.href}" data-judul="${String(b.judul).toLowerCase().replace(/"/g,"&quot;")}" data-genre="${kutip(pecah(b).join("|"))}" data-tahun="${b.tahun||""}">${b.gambar?`<img src="${b.gambar}" alt="" loading="lazy">`:`<span class="polos">${b.judul}</span>`}<i>${b.judul}</i><small>${nama[b.jenis]}${b.tahun?" · "+b.tahun:""}</small></a>`).join("")}</div><p id="nihil" hidden>Judul tidak ditemukan.</p></section></div>`;
   saringKatalog();
 }
 function saringKatalog(){
   const rak=isi.querySelector(".rak"); if(!rak) return;
-  const q=isi.querySelector("#cari").value.trim().toLowerCase(), jenis=[...isi.querySelectorAll(".katalog input:checked")].map(x=>x.value), u=isi.querySelector("#urutan").value;
+  const q=isi.querySelector("#cari").value.trim().toLowerCase(), genre=[...isi.querySelectorAll(".katalog input:checked")].map(x=>x.value), u=isi.querySelector("#urutan").value;
   let n=0;
   [...rak.children].sort((a,b)=>u==="az"?a.dataset.judul.localeCompare(b.dataset.judul):u==="baru"?b.dataset.tahun.localeCompare(a.dataset.tahun):a.dataset.tahun.localeCompare(b.dataset.tahun)).forEach(el=>{
-    el.hidden = !el.dataset.judul.includes(q) || (jenis.length>0 && !jenis.includes(el.dataset.jenis));
+    el.hidden = !el.dataset.judul.includes(q) || (genre.length>0 && !genre.some(g=>el.dataset.genre.split("|").includes(g)));
     if(!el.hidden) n++; rak.append(el);
   });
   isi.querySelector("#jumlah").textContent = n+" karya";
