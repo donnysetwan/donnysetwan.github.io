@@ -127,7 +127,7 @@ const KARYA = [
     "judul": "Pangledjar",
     "tanggal": "2021-02-20",
     "isi": "",
-    "genre": "Sejarah Fiksi, Drama",
+    "genre": "Fiksi Sejarah, Drama",
     "gambar": "gambar/1798026813037-pangledjar.jpg",
     "tokoh": [
       {
