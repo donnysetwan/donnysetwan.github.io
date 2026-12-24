@@ -193,6 +193,24 @@ main>img{max-width:20rem;margin-bottom:1.5rem}
 .platform a{display:flex;align-items:center;border:1px solid var(--garis);padding:.4rem .9rem;text-decoration:none;min-height:3rem;background:#fff;color:#000}
 .sinopsis .platform img{height:2rem;width:auto;max-width:9rem;margin:0}
 @media(max-width:45rem){.karya-buku .sinopsis{grid-template-columns:1fr;gap:1.5rem}.sinopsis>img{max-width:14rem;margin:auto}}
+.samping>img,.samping>.kosong{width:100%;max-width:none;margin:0}
+.samping h1{font-size:2.2rem;margin:1.25rem 0 .75rem}
+.samping dl>div{display:grid;grid-template-columns:7.5rem 1fr;gap:.5rem;padding:.55rem 0;border-top:1px solid var(--garis)}
+.samping dl>div:last-child{border-bottom:1px solid var(--garis)}
+.samping dt,.label-platform{color:#777}
+.label-platform{margin:1.25rem 0 .5rem}
+.sinopsis .platform{margin:0;gap:1.5rem}
+.sinopsis .platform a{border:0;padding:0;background:none;color:inherit}
+.sinopsis .platform img{height:3rem}
+:root:has(#gelap:checked) .sinopsis .platform img{background:#fff;padding:.25rem;border-radius:.3rem}
+@media(max-width:45rem){.samping{max-width:22rem;width:100%;margin:auto}}
+.sinopsis .kiri>img,.kiri .kosong{width:100%;max-width:none;margin:0}
+.sinopsis .kiri h1{font-size:2rem;margin:1rem 0}
+.kiri dl>div{display:grid;grid-template-columns:7rem minmax(0,1fr);gap:.75rem;align-items:center;padding:.6rem 0;border-top:1px solid var(--garis);font-size:.95rem}
+.kiri dt{color:#777}
+.kiri dd{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
+.kiri dd img{height:2.5rem;width:auto;max-width:6rem;margin:0}
+@media(max-width:45rem){.kiri{width:100%;max-width:20rem;margin:auto}}
 </style>
 </head>
 <body>
@@ -399,7 +417,7 @@ function saringKatalog(){
 }
 function halamanBuku(w){
   const q=(w.kutipanList||[]).filter(x=>x.teks), e=(w.edisi||[]).filter(x=>x.gambar), t=(w.tokoh||[]).filter(x=>x.nama);
-  return `<article class="karya-buku"><section class="sinopsis">${w.gambar?`<img src="${w.gambar}" alt="Sampul ${w.judul}">`:'<div class="kosong">Sampul belum diunggah</div>'}<div><h1>${w.judul}</h1>${w.pembuka?`<p class="pembuka">${w.pembuka}</p>`:""}${w.petikan?`<p class="petikan">“${w.petikan}”</p>`:""}${w.sinopsis?`<p class="teks">${w.sinopsis}</p>`:""}${(w.platform||[]).some(p=>p.link)?`<div class="platform">${w.platform.filter(p=>p.link).map(p=>`<a href="${p.link}" target="_blank" rel="noopener" title="${p.nama||""}">${p.logo?`<img src="${p.logo}" alt="${p.nama||"Platform"}">`:p.nama||"Baca"}</a>`).join("")}</div>`:""}</div></section>
+  return `<article class="karya-buku"><section class="sinopsis"><div class="kiri">${w.gambar?`<img src="${w.gambar}" alt="Sampul ${w.judul}">`:'<div class="kosong">Sampul belum diunggah</div>'}<h1>${w.judul}</h1><dl>${[["Jenis",{novel:"Novel",novela:"Novela",novelet:"Novelet"}[w.kategori]],["Genre",w.genre],["Serial",w.serial],["Tahun terbit",(w.tanggal||"").slice(0,4)],["Platform",(w.platform||[]).filter(p=>p.logo||p.nama).map(p=>`<a${p.link?` href="${p.link}" target="_blank" rel="noopener"`:""} title="${p.nama||""}">${p.logo?`<img src="${p.logo}" alt="${p.nama||"Platform"}">`:p.nama}</a>`).join("")]].filter(r=>r[1]).map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join("")}</dl></div><div>${w.pembuka?`<p class="pembuka">${w.pembuka}</p>`:""}${w.petikan?`<p class="petikan">“${w.petikan}”</p>`:""}${w.sinopsis?`<p class="teks">${w.sinopsis}</p>`:""}</div></section>
 ${q.length?`<section class="geser" aria-label="Kutipan"><button type="button" data-geser="-1" aria-label="Kutipan sebelumnya">‹</button><div aria-live="polite">${q.map((x,i)=>`<figure${i?" hidden":""}><blockquote>“${x.teks}”</blockquote><figcaption>${x.sumber||w.judul}</figcaption></figure>`).join("")}</div><button type="button" data-geser="1" aria-label="Kutipan berikutnya">›</button></section>`:""}
 ${e.length?`<section><h2>Edisi</h2><div class="edisi">${e.map(x=>`<figure><img src="${x.gambar}" alt="Sampul edisi"><figcaption>${x.tanggal?tgl(x.tanggal):""}</figcaption></figure>`).join("")}</div></section>`:""}
 ${t.length?`<section><h2>Tokoh cerita</h2><div class="tokoh">${t.map(x=>`<div>${x.gambar?`<img src="${x.gambar}" alt="${x.nama}">`:""}<h3>${x.nama}</h3><p class="teks">${x.ket||""}</p></div>`).join("")}</div></section>`:""}</article>`;
