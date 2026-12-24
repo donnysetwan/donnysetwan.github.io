@@ -399,7 +399,7 @@ if(typeof SITUS!=="undefined"){
     document.querySelector("footer").append(a);
   }
   if(SITUS.ikon) document.querySelector('link[rel="icon"]').href = SITUS.ikon;
-  document.querySelectorAll('nav a[href^="#/"]').forEach(a=>{ const t=SITUS.menu[a.hash.slice(2)]; if(t!==undefined){ a.textContent=t; a.hidden=!t; } });
+  document.querySelectorAll('nav a[href^="#/"]:not(.lagi)').forEach(a=>{ const t=SITUS.menu[a.hash.slice(2)]; if(t!==undefined){ a.textContent=t; a.hidden=!t; } });
 }
 const NAMA = {"blog-pribadi":"Blog Pribadi","travel-blog":"Travel Blog",ulasan:"Ulasan",novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
 const tgl = t => new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
