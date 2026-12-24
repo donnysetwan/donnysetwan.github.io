@@ -161,21 +161,12 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 main>img{max-width:20rem;margin-bottom:1.5rem}
 @media(max-width:45rem){.katalog{grid-template-columns:1fr;gap:1.5rem}.rak{grid-template-columns:repeat(2,1fr);gap:1.5rem 1rem}}
 .karya-buku>section{margin-bottom:4rem}
-.sinopsis{display:grid;grid-template-columns:minmax(0,22rem) minmax(0,42rem);justify-content:center;gap:clamp(2rem,5vw,5rem);align-items:start}
-.info img,.info .kosong{width:100%;margin-bottom:1.25rem}
-.info h1{text-align:left;font-weight:600;font-size:2.5rem;margin-bottom:1rem}
-.info dl>div{display:grid;grid-template-columns:7rem 1fr;gap:1rem;padding:.5rem 0;border-top:1px solid var(--garis)}
-.info dt{color:#777}
-.info dd{margin:0}
+.sinopsis{text-align:center;max-width:56rem;margin-inline:auto}
+.sinopsis img{width:auto;max-width:min(14rem,100%);margin:0 auto 1.5rem}
+.sinopsis h1{text-align:center;font-weight:600;font-size:2.5rem;margin-bottom:1rem}
 .pembuka{font-size:1.3rem;font-weight:600;line-height:1.45;margin-bottom:1rem}
-.petikan{font-weight:600;margin-bottom:1rem}
-.sinopsis .teks{max-width:42rem}
-.platform{display:grid;grid-template-columns:7rem 1fr;gap:1rem;align-items:center;border-top:1px solid var(--garis);padding:.6rem 0}
-.platform p{color:#777}
-.platform div{display:flex;flex-wrap:wrap;gap:1rem;align-items:center}
-.platform a:hover{opacity:.7}
-.info .platform img{width:auto;height:2.75rem;max-width:9rem;object-fit:contain;margin:0}
-@media(max-width:48rem){.sinopsis{grid-template-columns:minmax(0,1fr)}.info{width:100%;max-width:22rem;margin:auto}}
+.petikan{font-weight:600;margin-bottom:.75rem}
+.sinopsis .teks{max-width:42rem;margin:auto}
 .geser{display:grid;grid-template-columns:3rem minmax(0,1fr) 3rem;align-items:center;gap:1rem;text-align:center;padding:3rem 0;border-block:1px solid var(--garis)}
 .geser button{font:300 2.5rem/1 sans-serif;background:none;border:0;color:inherit;cursor:pointer}
 .geser blockquote{font-size:1.6rem;font-weight:600;line-height:1.35}
@@ -188,9 +179,6 @@ main>img{max-width:20rem;margin-bottom:1.5rem}
 .tokoh img{aspect-ratio:3/2;object-fit:cover}
 .tokoh h3{font-size:1.35rem;margin:.75rem 0 .5rem}
 .tokoh p{font-size:.95rem;line-height:1.5}
-.tokoh>div{background:#f4f4f4;padding:1rem;text-align:left}
-.tokoh h3:first-child{margin-top:0}
-:root:has(#gelap:checked) .tokoh>div{background:#1a1a1a}
 </style>
 </head>
 <body>
@@ -341,7 +329,7 @@ if(typeof SITUS!=="undefined"){
   if(SITUS.ikon) document.querySelector('link[rel="icon"]').href = SITUS.ikon;
   document.querySelectorAll('nav a[href^="#/"]').forEach(a=>{ const t=SITUS.menu[a.hash.slice(2)]; if(t!==undefined){ a.textContent=t; a.hidden=!t; } });
 }
-const NAMA = {novela:"Novela",novelet:"Novelet","blog-pribadi":"Blog Pribadi","travel-blog":"Travel Blog",ulasan:"Ulasan",novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
+const NAMA = {"blog-pribadi":"Blog Pribadi","travel-blog":"Travel Blog",ulasan:"Ulasan",novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
 const tgl = t => new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
 const urut = [...KARYA].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
 
@@ -369,46 +357,38 @@ function artikel(w){
   return `<div class="halaman"><article class="artikel"><h1>${w.judul}</h1><p class="oleh"><span>${w.tanggal?tgl(w.tanggal):""}</span><a href="#/${w.kategori}">${NAMA[w.kategori]}</a></p>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<div class="${w.html?"badan":"badan teks"}">${w.isi||""}</div></article><aside><h2>${NAMA[w.kategori]} lainnya</h2>${lain.map(kartu).join("")||"<p>Belum ada tulisan lain.</p>"}</aside></div>`;
 }
 function katalog(pilih){
-  if(!BUKU.includes(pilih)) pilih="novel";
-  let buku = KATALOG.map(b=>({...b}));
+  const buku = KATALOG.map(b=>({...b}));
   urut.filter(w=>BUKU.includes(w.kategori)).forEach(w=>{
     let b = buku.find(x=>x.jenis===w.kategori && slug(x.judul)===slug(String(w.judul)));
     if(!b) buku.push(b={jenis:w.kategori,judul:w.judul});
-    Object.assign(b,{href:"#/karya/"+w.id,gambar:w.gambar,genre:w.genre,tahun:(w.tanggal||"").slice(0,4)});
+    Object.assign(b,{href:"#/karya/"+w.id,gambar:w.gambar,genre:w.genre,serial:w.serial,tahun:(w.tanggal||"").slice(0,4)});
   });
   const nama={novel:"Novel",novela:"Novela",novelet:"Novelet"};
-  buku = buku.filter(b=>b.jenis===pilih);
-  const pecah = b=>String(b.genre||"").split(",").map(t=>t.trim()).filter(Boolean);
+  const pecah = t=>String(t||"").split(",").map(x=>x.trim()).filter(Boolean);
   const kutip = t=>String(t).replace(/"/g,"&quot;").replace(/</g,"&lt;");
-  const genre = [...new Set(buku.flatMap(pecah))].sort();
-  isi.innerHTML = `<div class="katalog"><aside><label>Cari judul<input type="search" id="cari" placeholder="Judul ${nama[pilih].toLowerCase()}"></label><fieldset><legend>Genre</legend>${genre.map(g=>`<label><input type="checkbox" value="${kutip(g)}"> ${kutip(g)} <small>(${buku.filter(b=>pecah(b).includes(g)).length})</small></label>`).join("")||"<small>Belum ada genre.</small>"}</fieldset></aside><section><h2>${nama[pilih]}</h2><header><b id="jumlah"></b><select id="urutan" aria-label="Urutkan"><option value="baru">Terbaru ke terlama</option><option value="lama">Terlama ke terbaru</option><option value="az">Judul A–Z</option></select></header><div class="rak">${buku.map(b=>`<a class="buku" href="${b.href}" data-judul="${String(b.judul).toLowerCase().replace(/"/g,"&quot;")}" data-genre="${kutip(pecah(b).join("|"))}" data-tahun="${b.tahun||""}">${b.gambar?`<img src="${b.gambar}" alt="" loading="lazy">`:`<span class="polos">${b.judul}</span>`}<i>${b.judul}</i><small>${[kutip(pecah(b).join(", ")),b.tahun].filter(Boolean).join(" · ")}</small></a>`).join("")}</div><p id="nihil" hidden>Judul tidak ditemukan.</p></section></div>`;
+  const kelompok = (judul,kunci,daftar,nilai,label=x=>x)=>`<fieldset data-kunci="${kunci}"><legend>${judul}</legend>${daftar.map(v=>`<label><input type="checkbox" value="${kutip(v)}"${kunci==="jenis"&&v===pilih?" checked":""}> ${kutip(label(v))} <small>(${buku.filter(b=>nilai(b).includes(v)).length})</small></label>`).join("")||`<small>Belum ada ${judul.toLowerCase()}.</small>`}</fieldset>`;
+  const unik = f=>[...new Set(buku.flatMap(f))].sort();
+  isi.innerHTML = `<div class="katalog"><aside><label>Cari judul<input type="search" id="cari" placeholder="Judul novel, novela, novelet"></label>${kelompok("Jenis","jenis",BUKU,b=>[b.jenis],j=>nama[j])}${kelompok("Genre","genre",unik(b=>pecah(b.genre)),b=>pecah(b.genre))}${kelompok("Serial","serial",unik(b=>b.serial?[b.serial]:[]),b=>b.serial?[b.serial]:[])}</aside><section><h2>Karya</h2><header><b id="jumlah"></b><select id="urutan" aria-label="Urutkan"><option value="baru">Terbaru ke terlama</option><option value="lama">Terlama ke terbaru</option><option value="az">Judul A–Z</option></select></header><div class="rak">${buku.map(b=>`<a class="buku" href="${b.href}" data-judul="${kutip(String(b.judul).toLowerCase())}" data-jenis="${b.jenis}" data-genre="${kutip(pecah(b.genre).join("|"))}" data-serial="${kutip(b.serial||"")}" data-tahun="${b.tahun||""}">${b.gambar?`<img src="${b.gambar}" alt="" loading="lazy">`:`<span class="polos">${b.judul}</span>`}<i>${b.judul}</i><small>${[kutip(pecah(b.genre).join(", ")),b.tahun].filter(Boolean).join(" · ")}</small></a>`).join("")}</div><p id="nihil" hidden>Judul tidak ditemukan.</p></section></div>`;
   saringKatalog();
 }
 function saringKatalog(){
   const rak=isi.querySelector(".rak"); if(!rak) return;
-  const q=isi.querySelector("#cari").value.trim().toLowerCase(), genre=[...isi.querySelectorAll(".katalog input:checked")].map(x=>x.value), u=isi.querySelector("#urutan").value;
+  const q=isi.querySelector("#cari").value.trim().toLowerCase(), u=isi.querySelector("#urutan").value;
+  const saringan=[...isi.querySelectorAll(".katalog fieldset")].map(f=>[f.dataset.kunci,[...f.querySelectorAll("input:checked")].map(x=>x.value)]).filter(x=>x[1].length);
   let n=0;
   [...rak.children].sort((a,b)=>u==="az"?a.dataset.judul.localeCompare(b.dataset.judul):u==="baru"?b.dataset.tahun.localeCompare(a.dataset.tahun):a.dataset.tahun.localeCompare(b.dataset.tahun)).forEach(el=>{
-    el.hidden = !el.dataset.judul.includes(q) || (genre.length>0 && !genre.some(g=>el.dataset.genre.split("|").includes(g)));
+    el.hidden = !el.dataset.judul.includes(q) || !saringan.every(([k,v])=>el.dataset[k].split("|").some(x=>v.includes(x)));
     if(!el.hidden) n++; rak.append(el);
   });
   isi.querySelector("#jumlah").textContent = n+" karya";
   isi.querySelector("#nihil").hidden = n>0;
 }
 function halamanBuku(w){
-  const q=(w.kutipanList||[]).filter(x=>x.teks), e=(w.edisi||[]).filter(x=>x.gambar).sort((a,b)=>String(b.tanggal||"").localeCompare(String(a.tanggal||""))), t=(w.tokoh||[]).filter(x=>x.nama);
-  const data=[["Jenis",NAMA[w.kategori]],["Genre",String(w.genre||"").split(",").map(x=>x.trim()).filter(Boolean).join(", ")],["Tahun terbit",(w.tanggal||"").slice(0,4)]].filter(x=>x[1]);
-  // buang tanda kutip yang sudah diketik agar tidak dobel
-  const petikan=String(w.petikan||"").trim().replace(/^["“”]+|["“”]+$/g,"");
-  const platform=(w.platform||[]).filter(x=>x.link).map(x=>{
-    const url=/^https?:\/\//i.test(x.link.trim())?x.link.trim():"https://"+x.link.trim();
-    return `<a href="${url}" target="_blank" rel="noopener" title="${x.nama||""}">${x.gambar?`<img src="${x.gambar}" alt="${x.nama||"Platform"}">`:x.nama||"Baca"}</a>`;
-  }).join("");
-  return `<article class="karya-buku"><section class="sinopsis"><div class="info">${w.gambar?`<img src="${w.gambar}" alt="Sampul ${w.judul}">`:""}<h1>${w.judul}</h1><dl>${data.map(([x,y])=>`<div><dt>${x}</dt><dd>${y}</dd></div>`).join("")}</dl>${platform?`<div class="platform"><p>Platform</p><div>${platform}</div></div>`:""}</div><div>${w.pembuka?`<p class="pembuka">${w.pembuka}</p>`:""}${petikan?`<p class="petikan">“${petikan}”</p>`:""}${w.sinopsis?`<p class="teks">${w.sinopsis}</p>`:""}</div></section>
+  const q=(w.kutipanList||[]).filter(x=>x.teks), e=(w.edisi||[]).filter(x=>x.gambar), t=(w.tokoh||[]).filter(x=>x.nama);
+  return `<article class="karya-buku"><section class="sinopsis">${w.gambar?`<img src="${w.gambar}" alt="Sampul ${w.judul}">`:""}<h1>${w.judul}</h1>${w.pembuka?`<p class="pembuka">${w.pembuka}</p>`:""}${w.petikan?`<p class="petikan">“${w.petikan}”</p>`:""}${w.sinopsis?`<p class="teks">${w.sinopsis}</p>`:""}</section>
 ${q.length?`<section class="geser" aria-label="Kutipan"><button type="button" data-geser="-1" aria-label="Kutipan sebelumnya">‹</button><div aria-live="polite">${q.map((x,i)=>`<figure${i?" hidden":""}><blockquote>“${x.teks}”</blockquote><figcaption>${x.sumber||w.judul}</figcaption></figure>`).join("")}</div><button type="button" data-geser="1" aria-label="Kutipan berikutnya">›</button></section>`:""}
 ${e.length?`<section><h2>Edisi</h2><div class="edisi">${e.map(x=>`<figure><img src="${x.gambar}" alt="Sampul edisi"><figcaption>${x.tanggal?tgl(x.tanggal):""}</figcaption></figure>`).join("")}</div></section>`:""}
-${t.length?`<section><h2>Tokoh</h2><div class="tokoh">${t.map(x=>`<div>${x.gambar?`<img src="${x.gambar}" alt="${x.nama}">`:""}<h3>${x.nama}</h3><p class="teks">${x.ket||""}</p></div>`).join("")}</div></section>`:""}
-${w.isi?`<section><div class="teks">${w.isi}</div></section>`:""}</article>`;
+${t.length?`<section><h2>Tokoh cerita</h2><div class="tokoh">${t.map(x=>`<div>${x.gambar?`<img src="${x.gambar}" alt="${x.nama}">`:""}<h3>${x.nama}</h3><p class="teks">${x.ket||""}</p></div>`).join("")}</div></section>`:""}</article>`;
 }
 function tampil(){
   const [hal="", id] = location.hash.slice(2).split("/");
