@@ -240,6 +240,19 @@ const KARYA = [
     "tahun": "2021",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "30x40"
+  },
+  {
+    "id": "karya-1798097521841",
+    "kategori": "lukisan",
+    "judul": "Si Monalisa",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas",
+    "gambar": "gambar/1798097531490-1702025706809.jpg",
+    "terjemahan": "The Monalisa",
+    "tahun": "2021",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "6x9 cm"
   }
 ];
 const BERANDA = {
