@@ -357,6 +357,27 @@ const KARYA = [
     "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "40x30 cm"
+  },
+  {
+    "id": "karya-1798118181076",
+    "kategori": "lukisan",
+    "judul": "Tidak Berjudul-2",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas",
+    "gambar": "gambar/1798118192433-IMG_20240224_161701-1-.jpg",
+    "terjemahan": "Untitled-2",
+    "tahun": "2023",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "40x40 cm"
+  },
+  {
+    "id": "karya-1798118181428",
+    "kategori": "lukisan",
+    "judul": "Lukisan baru",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas"
   }
 ];
 const BERANDA = {
