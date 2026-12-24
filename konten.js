@@ -36,7 +36,7 @@ const KARYA = [
     "tanggal": "2026-12-23",
     "isi": "Lukisan ini terinspirasi dari sebuah adegan di film The Crown. Saya membuatnya menjadi lebih dramatis dengan seorang pria berkepala pelontos dengan melihat jendela sambil memegang dagu. Di bawahnya meja dan beberapa hiasan seperti bingkai foto.",
     "gambar": "gambar/1798003424985-1702025903571.jpg",
-    "tahun": "2021",
+    "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "20x30 cm",
     "terjemahan": "The Thinker",
@@ -50,7 +50,7 @@ const KARYA = [
     "isi": "",
     "gambar": "gambar/1798004515639-412081553_265345886214626_4009419629592330363_n.webp",
     "terjemahan": "The Two's",
-    "tahun": "2021",
+    "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "20x30 cm",
     "media": "canvas"
@@ -63,7 +63,7 @@ const KARYA = [
     "isi": "",
     "gambar": "gambar/1798004646095-1702025706793-1-.jpg",
     "terjemahan": "The Currently Reading",
-    "tahun": "2021",
+    "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "40x30 cm",
     "media": "canvas"
@@ -237,7 +237,7 @@ const KARYA = [
     "media": "canvas",
     "gambar": "gambar/1798097417840-1702025706802.jpg",
     "terjemahan": "The Patience",
-    "tahun": "2021",
+    "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "30x40"
   },
@@ -250,7 +250,7 @@ const KARYA = [
     "media": "canvas",
     "gambar": "gambar/1798097531490-1702025706809.jpg",
     "terjemahan": "The Monalisa",
-    "tahun": "2021",
+    "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "6x9 cm"
   },
@@ -263,7 +263,7 @@ const KARYA = [
     "media": "canvas",
     "gambar": "gambar/1798097623993-1702025706814.jpg",
     "terjemahan": "The Scream",
-    "tahun": "2021",
+    "tahun": "2023",
     "ukuran": "6x9",
     "teknik": "Cat akrilik di atas kanvas"
   },
@@ -276,7 +276,7 @@ const KARYA = [
     "media": "canvas",
     "gambar": "gambar/1798097674622-1702025706821.jpg",
     "terjemahan": "The Persistence of Memory",
-    "tahun": "2021",
+    "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "6x9"
   },
@@ -289,9 +289,17 @@ const KARYA = [
     "media": "canvas",
     "gambar": "gambar/1798098362767-1702025706827.jpg",
     "terjemahan": "The Starry Night",
-    "tahun": "2021",
+    "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "6x9 cm"
+  },
+  {
+    "id": "karya-1798098402391",
+    "kategori": "lukisan",
+    "judul": "Lukisan baru",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas"
   }
 ];
 const BERANDA = {
