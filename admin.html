@@ -1,18 +1,44 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><title>Admin</title>
-<style>body{font:1rem/1.5 system-ui,sans-serif;max-width:48rem;margin:auto;padding:1rem;background:#fff;color:#000}
-input,textarea,select,button{font:inherit;padding:.4rem}label{display:block;margin:.5rem 0}label>input:not([type=file]),textarea,select{width:100%;box-sizing:border-box}
-textarea{min-height:8rem}details{border-bottom:1px solid #ddd;padding:.5rem 0}summary{cursor:pointer}#bar{position:sticky;bottom:0;background:#fff;padding:.75rem 0;border-top:1px solid #000}.baris{display:flex;gap:.25rem;margin:.35rem 0}.baris input{flex:1;min-width:6rem}
-.cabang details{margin-left:1rem;border:0;padding:0}
+<style>
+:root{color-scheme:light;--latar:#f5f5f7;--kartu:#fff;--teks:#161618;--garis:#dedee3;--aksen:#b3262e}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--latar:#121214;--kartu:#1c1c20;--teks:#eee;--garis:#34343a;--aksen:#e0555d}}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{font:.95rem/1.5 system-ui,sans-serif;margin:0;background:var(--latar);color:var(--teks)}
+header{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:1rem;align-items:center;padding:.6rem 1.25rem;background:var(--kartu);border-bottom:3px solid var(--aksen)}
+h1{font-size:1.25rem;margin:0 auto 0 0}h2{font-size:1.1rem;margin:.5rem 0}a{color:inherit}
+#bar{display:flex;gap:1rem;align-items:center}#pesan{width:100%;margin:0;color:var(--aksen)}#pesan:empty{display:none}
+input,textarea,select,button{font:inherit;color:inherit;background:var(--kartu);border:1px solid var(--garis);border-radius:.4rem;padding:.4rem .65rem}
+button{cursor:pointer}button:hover{border-color:var(--aksen)}#simpan,#buka{background:var(--aksen);border-color:var(--aksen);color:#fff;font-weight:600}
+label{display:block;margin:.25rem 0}label>input:not([type=file]),textarea,select{width:100%}textarea{min-height:8rem}
+#masuk{max-width:24rem;margin:3rem auto;padding:0 1rem}
+#form:not(:empty){display:grid;grid-template-columns:13rem minmax(0,1fr);gap:1.25rem;padding:1.25rem;align-items:start}
+nav{position:sticky;top:5rem;display:grid;gap:.15rem;max-height:calc(100vh - 6rem);overflow:auto}
+nav button{display:flex;justify-content:space-between;text-align:left;border-color:transparent;background:none}
+nav button[aria-current=true]{background:var(--aksen);color:#fff}
+.cari{margin-bottom:.75rem;width:100%}
+section{display:grid;grid-template-columns:repeat(auto-fill,minmax(17rem,1fr));gap:.75rem;align-items:start;margin-bottom:1.5rem}
+section>:not(details){grid-column:1/-1;min-width:0}section>button{justify-self:start}
+section>details{background:var(--kartu);border:1px solid var(--garis);border-radius:.6rem;padding:.6rem .8rem}
+section>details[open]{grid-column:1/-1;border-color:var(--aksen)}
+summary{cursor:pointer;font-weight:600}summary img{height:3rem;width:2.25rem;object-fit:cover;vertical-align:middle;margin:0 .6rem;border-radius:.2rem}
+.isi,.dua,.butir{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(18rem,100%),1fr));gap:.5rem 1rem;align-items:start}
+.isi{padding-top:.75rem}
+.isi>label:has(textarea),.isi>fieldset,.isi>div:has(>.editor),.isi>button,.dua>label:has(textarea),.butir>b,.butir>label:has(textarea),.butir>button{grid-column:1/-1}
+.isi>button,.butir>button{justify-self:start}
+.foto{display:grid;grid-template-columns:4rem minmax(0,1fr);gap:.6rem;align-items:center}
+.foto>img{width:4rem;height:4rem;object-fit:contain;background:var(--latar);border-radius:.3rem}
+.foto input[type=file]{border:0;padding:0;max-width:100%;font-size:.8rem}
+.baris{display:flex;gap:.25rem;margin:.2rem 0}.baris input{flex:1;min-width:6rem}.cabang details{margin-left:1.5rem}
 .alat{display:flex;flex-wrap:wrap;gap:.25rem}
-.editor{border:1px solid #888;min-height:16rem;padding:.75rem;margin:.35rem 0 1rem;font-family:Georgia,serif}
-.editor img{max-width:100%}.editor blockquote{border-left:3px solid #ccc;margin-left:0;padding-left:1rem;font-style:italic}
-.editor figcaption{color:#777;font-size:.85rem}
-.editor p,.editor div{margin:0;min-height:1.5em}
-fieldset{margin:1rem 0;border:1px solid #ccc;min-width:0}.butir{border-bottom:1px solid #ddd;padding:.5rem 0}
+.editor{border:1px solid var(--garis);border-radius:.4rem;min-height:16rem;padding:.75rem;margin:.35rem 0;font-family:Georgia,serif;background:var(--kartu)}
+.editor img{max-width:100%}.editor blockquote{border-left:3px solid var(--garis);margin-left:0;padding-left:1rem;font-style:italic}
+.editor figcaption{color:#888;font-size:.85rem}.editor p,.editor div{margin:0;min-height:1.5em}
+fieldset{margin:.5rem 0;border:1px solid var(--garis);border-radius:.5rem;min-width:0}.butir{border-bottom:1px solid var(--garis);padding:.5rem 0}
+@media(max-width:45rem){#form:not(:empty){grid-template-columns:minmax(0,1fr)}nav{position:static;display:flex;max-height:none}nav button{white-space:nowrap;gap:.5rem}}
 </style></head><body>
-<h1>Admin</h1>
+<header><h1>Admin</h1><div id="bar" hidden><a href="./" target="_blank">Lihat website</a><button id="simpan">Simpan ke website</button></div><p id="pesan" role="status"></p></header>
 <div id="masuk"><label>Nama pengguna GitHub<input id="u"></label><label>Nama repository<input id="r"></label><label>Token GitHub<input id="t" type="password"></label><button id="buka">Masuk</button></div>
-<div id="form"></div><div id="bar" hidden><button id="simpan">Simpan ke website</button> <a href="./" target="_blank">Lihat website</a></div><p id="pesan" role="status"></p>
+<div id="form"></div>
 <script>
 const $=id=>document.getElementById(id), pesan=t=>$("pesan").textContent=t;
 const KAT=["novel","cerpen","puisi","blog","lukisan","fotografi","kartografi"];
@@ -34,12 +60,14 @@ function isian(o,k,label,jenis){
   const w=el("label",{},label,i);
   if(jenis!=="foto") return w;
   const f=el("input",{type:"file",accept:"image/*"});
+  const lihat=el("img",{alt:""}), segar=()=>{lihat.style.visibility=i.value?"visible":"hidden";if(i.value)lihat.src=pratinjau[i.value]||i.value};
+  i.oninput=()=>{o[k]=i.value;ubah=true;segar()}; segar();
   f.onchange=async()=>{ const g=f.files[0]; if(!g) return; pesan("Mengunggah foto...");
     try{ const p=`gambar/${Date.now()}-${g.name.replace(/[^\w.]+/g,"-")}`;
       await api(p,{message:"Unggah foto",content:b64(await g.arrayBuffer())});
-      i.value=p;i.oninput();pesan("Foto terunggah. Klik Simpan.");
+      pratinjau[p]=URL.createObjectURL(g);i.value=p;i.oninput();pesan("Foto terunggah. Klik Simpan.");
     }catch(e){pesan(e.message)} };
-  return el("div",{},w,el("label",{},"Unggah foto",f));
+  return el("div",{className:"foto"},lihat,el("div",{},w,f));
 }
 function daftar(judul,arr,baru,kolom){
   const kotak=el("section",{},el("h2",{textContent:judul}));
@@ -175,7 +203,7 @@ function buku(){
       rincian(x,"kutipanList","Kutipan (slider)",[["teks","Kutipan","panjang"],["sumber","Sumber atau tokoh"]]),
       rincian(x,"edisi","Sampul edisi",[["gambar","Sampul","foto"],["tanggal","Tanggal terbit","tanggal"]]),
       rincian(x,"platform","Platform baca atau beli",[["nama","Nama platform"],["logo","Logo","foto"],["link","Link (https://...)"]]),
-      rincian(x,"tokoh","Tokoh cerita",[["nama","Nama"],["gambar","Gambar","foto"],["ket","Keterangan","panjang"]]),
+      rincian(x,"tokoh","Tokoh",[["nama","Nama"],["gambar","Gambar","foto"],["ket","Keterangan","panjang"]]),
       hapus);
     d.ontoggle=()=>d.open?buka.add(x.id):buka.delete(x.id);
     kotak.append(d);
@@ -193,17 +221,41 @@ function rincian(x,kunci,label,kolom){
   kotak.append(el("button",{textContent:"+ Tambah",onclick:()=>{(x[kunci]??=[]).push({});ubah=true;gambar()}}));
   return kotak;
 }
+let aktif="Situs";
 function gambar(){
   const S=D.SITUS,B=D.BERANDA;
-  $("form").replaceChildren(
-    el("h2",{textContent:"Situs"}),isian(S,"nama","Nama website"),isian(S,"kaki","Teks bawah"),isian(S,"ikon","Ikon tab (gambar persegi; kosongkan untuk ikon DS)","foto"),
-    editorMenu(),
-    el("h2",{textContent:"Beranda"}),isian(B,"judul","Judul cerita"),isian(B,"foto","Foto","foto"),
-    daftar("Bab",B.bab,()=>({id:"bab-"+Date.now(),judul:"Bab baru",link:"",isi:""}),[["judul","Judul"],["link","Link luar (kosongkan bila isi ditulis di sini)"],["isi","Isi bab","panjang"]]),
-    buku(),
-    seni("lukisan","Lukisan"),seni("fotografi","Fotografi"),seni("kartografi","Kartografi"),
-    tulisan("ulasan","Ulasan"),tulisan("blog-pribadi","Blog Pribadi"),tulisan("travel-blog","Travel Blog"),
-    el("h2",{textContent:"Tentang Saya"}),isian(D,"TENTANG","Perkenalan","panjang"));
+  const kotak=(judul,...isi)=>el("section",{},el("h2",{textContent:judul}),el("div",{className:"dua"},...isi));
+  const [serial,novel,novela,novelet]=[...buku().children];
+  const panel=[
+    ["Situs",kotak("Situs",isian(S,"nama","Nama website"),isian(S,"kaki","Teks bawah"),isian(S,"ikon","Ikon tab (gambar persegi; kosongkan untuk ikon DS)","foto"))],
+    ["Menu Proyek",editorMenu()],
+    ["Beranda",kotak("Beranda",isian(B,"judul","Judul cerita"),isian(B,"foto","Foto","foto")),daftar("Bab",B.bab,()=>({id:"bab-"+Date.now(),judul:"Bab baru",link:"",isi:""}),[["judul","Judul"],["link","Link luar (kosongkan bila isi ditulis di sini)"],["isi","Isi bab","panjang"]])],
+    ["Serial",serial],["Novel",novel],["Novela",novela],["Novelet",novelet],
+    ["Lukisan",seni("lukisan","Lukisan")],["Fotografi",seni("fotografi","Fotografi")],["Kartografi",seni("kartografi","Kartografi")],
+    ["Ulasan",tulisan("ulasan","Ulasan")],["Blog Pribadi",tulisan("blog-pribadi","Blog Pribadi")],["Travel Blog",tulisan("travel-blog","Travel Blog")],
+    ["Tentang Saya",kotak("Tentang Saya",isian(D,"TENTANG","Perkenalan","panjang"))]
+  ];
+  const nav=el("nav"), isi=el("main");
+  panel.forEach(([nama,...bagian])=>{
+    const p=el("div",{hidden:nama!==aktif},...bagian);
+    // isi tiap kartu disusun berkolom, gambarnya tampil di judul kartu
+    p.querySelectorAll("section>details").forEach(d=>{
+      const [judul,...anak]=[...d.children], wadah=el("div",{className:"isi"},...anak);
+      d.append(wadah);
+      const g=wadah.querySelector(":scope>.foto>img");
+      if(g&&g.getAttribute("src")) judul.append(el("img",{src:g.src,alt:"",loading:"lazy"}));
+    });
+    const jumlah=p.querySelectorAll("section>details").length;
+    if(jumlah>5){
+      const cari=el("input",{type:"search",className:"cari",placeholder:"Cari judul di "+nama});
+      cari.oninput=()=>p.querySelectorAll("section>details").forEach(d=>d.hidden=!d.querySelector("summary").textContent.toLowerCase().includes(cari.value.trim().toLowerCase()));
+      p.prepend(cari);
+    }
+    const t=el("button",{onclick:()=>{aktif=nama;[...isi.children].forEach(x=>x.hidden=x!==p);[...nav.children].forEach(x=>x.ariaCurrent=String(x===t));scrollTo(0,0)}},nama,el("small",{textContent:jumlah||""}));
+    t.ariaCurrent=String(nama===aktif);
+    nav.append(t); isi.append(p);
+  });
+  $("form").replaceChildren(nav,isi);
 }
 $("buka").onclick=async()=>{
   pesan("Memuat...");
@@ -215,6 +267,7 @@ $("buka").onclick=async()=>{
     D.BERANDA??={judul:"Mimpi Toko Buku, Setipis Kertas?",sinopsis:"",foto:"",bab:[{id:"bab-1",judul:"Mimpi Toko Buku, Setipis Kertas?",link:"",isi:"Tulis isi bab di sini."}]};
     D.SITUS??={nama:"Donny Setiawan",kaki:"© Donny Setiawan",menu:{novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi",arsip:"Arsip",tentang:"Tentang Saya"}};
     if(!D.SITUS.pohon){ const h=await (await fetch("index.html?"+Date.now())).text(); D.SITUS.pohon=h.match(/POHON_AWAL = `([^`]*)`/)?.[1]||""; }
+    D.KARYA.forEach(k=>(k.platform||[]).forEach(p=>{if(p.gambar&&!p.logo){p.logo=p.gambar;delete p.gambar;ubah=true}}));
     gambar();$("masuk").hidden=true;$("bar").hidden=false;pesan("");
   }catch(e){pesan(e.message)}
 };
@@ -226,5 +279,6 @@ $("simpan").onclick=async()=>{
     sha=h.content.sha;ubah=false;pesan("Tersimpan. Website diperbarui dalam 1–2 menit.");
   }catch(e){pesan(e.message)}
 };
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&e.key==="s"&&!$("bar").hidden){e.preventDefault();$("simpan").click()}});
 addEventListener("beforeunload",e=>{if(ubah)e.preventDefault()});
 </script></body></html>
