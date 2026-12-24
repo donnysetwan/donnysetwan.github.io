@@ -279,6 +279,19 @@ const KARYA = [
     "tahun": "2021",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "6x9"
+  },
+  {
+    "id": "karya-1798098105626",
+    "kategori": "lukisan",
+    "judul": "Malam Penuh Bintang",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas",
+    "gambar": "gambar/1798098362767-1702025706827.jpg",
+    "terjemahan": "The Starry Night",
+    "tahun": "2021",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "6x9 cm"
   }
 ];
 const BERANDA = {
