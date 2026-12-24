@@ -186,12 +186,14 @@ const KARYA = [
       {
         "nama": "Wattpad",
         "gambar": "gambar/1798040062008-wattpad.png",
-        "link": "https://www.wattpad.com/story/374638173-pangledjar-tamat"
+        "link": "https://www.wattpad.com/story/374638173-pangledjar-tamat",
+        "logo": "gambar/1798092552330-wattpad.png"
       },
       {
         "nama": "Lentera App",
         "gambar": "gambar/1798040099394-lentera.png",
-        "link": "https://link.lentera.app/detail.php?bookId=695&p=android"
+        "link": "https://link.lentera.app/detail.php?bookId=695&p=android",
+        "logo": "gambar/1798092575870-lentera.png"
       }
     ]
   },
