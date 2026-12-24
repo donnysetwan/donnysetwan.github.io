@@ -396,6 +396,19 @@ const KARYA = [
     "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "40x40 cm"
+  },
+  {
+    "id": "karya-1798118464929",
+    "kategori": "lukisan",
+    "judul": "Kegembiraan Melukis",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas",
+    "gambar": "gambar/1798118470538-1702025706869.jpg",
+    "terjemahan": "The Joy of Painting",
+    "tahun": "2023",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "30x30 cm"
   }
 ];
 const BERANDA = {
