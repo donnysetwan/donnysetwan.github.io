@@ -224,6 +224,17 @@ main>img{max-width:20rem;margin-bottom:1.5rem}
 .rupa-daftar .buku>i{align-self:end}
 .rupa-daftar .buku>small{align-self:start}
 .rupa-daftar .ganti span{justify-self:start;text-align:left}
+.rak.tiga:not(.rupa-daftar){grid-template-columns:repeat(3,minmax(0,1fr))}
+.tiga .buku>img,.tiga .buku>.polos{aspect-ratio:4/5;object-fit:contain}
+.katalog fieldset label.anak{padding-left:1.5rem}
+.ukuran{border-top:1px solid var(--teks);padding:1rem 0}
+.ukuran summary{display:flex;justify-content:space-between;cursor:pointer;font-size:1.25rem;list-style:none}
+.ukuran summary::-webkit-details-marker{display:none}
+.ukuran summary::after{content:"";width:.5rem;height:.5rem;margin-top:.7rem;border:solid currentColor;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.ukuran[open] summary::after{transform:rotate(135deg)}
+.ukuran div{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-top:1rem;font-size:.85rem}
+.ukuran input{width:4.5rem;font:inherit;font-size:.95rem;padding:.45rem .6rem;background:var(--latar);color:var(--teks);border:1px solid var(--garis)}
+@media(max-width:45rem){.rak.tiga:not(.rupa-daftar){grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -358,7 +369,7 @@ const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":
         const id=p.map(slug).join("_"); SEMUA[id]={nama:n.nama,isi:isiAnak};
         isiAnak=daftarAnak.slice(0,batas).join("")+`<a class="lagi" href="#/semua/${id}">Lebih banyak</a>`;
       }
-      return n.nama===jalur.at(-1) && jalur.length>1 && JUDUL_SAMA(n) ? isiAnak : (BUKU.includes(slug(n.nama))?`<a class="judul" href="#/katalog/${slug(n.nama)}">${n.nama}</a>`:BLOG.includes(slug(n.nama))?`<a class="judul" href="#/${slug(n.nama)}">${n.nama}</a>`:`<span class="judul">${n.nama}</span>`)+isiAnak;
+      return n.nama===jalur.at(-1) && jalur.length>1 && JUDUL_SAMA(n) ? isiAnak : (BUKU.includes(slug(n.nama))?`<a class="judul" href="#/katalog/${slug(n.nama)}">${n.nama}</a>`:(BLOG.includes(slug(n.nama))||slug(n.nama)==="lukisan")?`<a class="judul" href="#/${slug(n.nama)}">${n.nama}</a>`:`<span class="judul">${n.nama}</span>`)+isiAnak;
     }
     const id=p.map(slug).join("_"); JUDUL[id]=n.nama;
     return `<a href="#/j/${id}">${n.nama}</a>`;
@@ -414,20 +425,40 @@ function katalog(pilih){
   const kelompok = (judul,kunci,daftar,nilai,label=x=>x)=>`<fieldset data-kunci="${kunci}"><legend>${judul}</legend>${daftar.map(v=>`<label><input type="checkbox" value="${kutip(v)}"${kunci==="jenis"&&v===pilih?" checked":""}> ${kutip(label(v))} <small>(${buku.filter(b=>nilai(b).includes(v)).length})</small></label>`).join("")||`<small>Belum ada ${judul.toLowerCase()}.</small>`}</fieldset>`;
   const unik = f=>[...new Set(buku.flatMap(f))].sort();
   isi.innerHTML = `<div class="katalog"><aside><label>Cari judul<input type="search" id="cari" placeholder="Judul novel, novela, novelet"></label>${kelompok("Jenis","jenis",BUKU,b=>[b.jenis],j=>nama[j])}${kelompok("Genre","genre",unik(b=>pecah(b.genre)),b=>pecah(b.genre))}${kelompok("Serial","serial",unik(b=>b.serial?[b.serial]:[]),b=>b.serial?[b.serial]:[])}</aside><section><h2>Karya</h2><header><b id="jumlah"></b><div class="atur"><select id="urutan" aria-label="Urutkan"><option value="baru">Terbaru ke terlama</option><option value="lama">Terlama ke terbaru</option><option value="az">Judul A–Z</option></select><button type="button" data-rupa="grid" title="Tampilan grid" aria-label="Tampilan grid"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h5v5H2zM11 2h5v5h-5zM2 11h5v5H2zM11 11h5v5h-5z"/></svg></button><button type="button" data-rupa="daftar" title="Tampilan daftar" aria-label="Tampilan daftar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button></div></header><div class="rak">${buku.map(b=>`<a class="buku" href="${b.href}" data-judul="${kutip(String(b.judul).toLowerCase())}" data-jenis="${b.jenis}" data-genre="${kutip(pecah(b.genre).join("|"))}" data-serial="${kutip(b.serial||"")}" data-tahun="${b.tahun||""}">${b.gambar?`<img src="${b.gambar}" alt="" loading="lazy">`:`<span class="polos">${b.judul}</span>`}<i>${b.judul}</i><small class="ganti"><span>${[kutip(pecah(b.genre).join(", ")),b.tahun].filter(Boolean).join(" · ")||"&nbsp;"}</span><span>${nama[b.jenis]}</span></small></a>`).join("")}</div><p id="nihil" hidden>Judul tidak ditemukan.</p></section></div>`;
+  pasangRupa();
+  saringKatalog();
+}
+function pasangRupa(){
   const tombol=[...isi.querySelectorAll(".atur button")];
   const pakai=rupa=>{ isi.querySelector(".rak").classList.toggle("rupa-daftar",rupa==="daftar"); tombol.forEach(t=>t.setAttribute("aria-pressed",t.dataset.rupa===rupa)); try{localStorage.setItem("rupa",rupa)}catch(e){} };
   tombol.forEach(t=>t.onclick=()=>pakai(t.dataset.rupa));
   let awal="grid"; try{awal=localStorage.getItem("rupa")||"grid"}catch(e){}
   pakai(awal);
-  saringKatalog();
+}
+function katalogLukisan(list){
+  const aman=t=>String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  const MEDIA={canvas:["Lukisan","Canvas"],kertas:["Gambar","Kertas"]};
+  const data=list.map(k=>({...k,media:MEDIA[k.media]?k.media:"canvas",th:String(k.tahun||(k.tanggal||"").slice(0,4)),
+    // sisi terpanjang dari isian ukuran, misalnya "40 x 60"
+    sisi:Math.max(0,...(String(k.ukuran||"").replace(/,/g,".").match(/\d+(\.\d+)?/g)||[]).map(Number))}));
+  const jenis=Object.entries(MEDIA).map(([v,[induk,sub]])=>{const n=data.filter(k=>k.media===v).length;
+    return `<label><input type="checkbox" data-induk="${v}" value="${v}"> ${induk} <small>(${n})</small></label><label class="anak"><input type="checkbox" data-anak="${v}" value="${v}"> ${sub} <small>(${n})</small></label>`}).join("");
+  const angka=(id,teks)=>`<span><input type="number" id="${id}" min="0" placeholder="${teks}" aria-label="Ukuran ${teks} dalam cm"> cm</span>`;
+  isi.innerHTML = `<div class="katalog"><aside><label>Cari judul<input type="search" id="cari" placeholder="Judul lukisan atau gambar"></label><fieldset data-kunci="media"><legend>Jenis</legend>${jenis}</fieldset><details class="ukuran" open><summary>Ukuran</summary><div>${angka("min","min")}<b>—</b>${angka("maks","max")}</div></details></aside><section><h2>Lukisan</h2><header><b id="jumlah"></b><div class="atur"><select id="urutan" aria-label="Urutkan"><option value="baru">Terbaru ke terlama</option><option value="lama">Terlama ke terbaru</option><option value="az">Judul A–Z</option></select><button type="button" data-rupa="grid" title="Tampilan grid" aria-label="Tampilan grid"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h5v5H2zM11 2h5v5h-5zM2 11h5v5H2zM11 11h5v5h-5z"/></svg></button><button type="button" data-rupa="daftar" title="Tampilan daftar" aria-label="Tampilan daftar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button></div></header><div class="rak tiga">${data.map(k=>`<a class="buku" href="#/karya/${k.id}" data-judul="${aman(String(k.judul).toLowerCase())}" data-media="${k.media}" data-tahun="${k.th}" data-sisi="${k.sisi}">${k.gambar?`<img src="${k.gambar}" alt="" loading="lazy">`:`<span class="polos">${aman(k.judul)}</span>`}<i>${aman(k.judul)}</i><small class="ganti"><span>${[k.th,k.ukuran?aman(k.ukuran)+" cm":""].filter(Boolean).join(" · ")||"&nbsp;"}</span><span>${MEDIA[k.media].join(" · ")}</span></small></a>`).join("")}</div><p id="nihil" hidden>Karya tidak ditemukan.</p></section></div>`;
+  // jenis dan subnya dicentang bersamaan
+  isi.querySelectorAll("[data-induk],[data-anak]").forEach(c=>c.oninput=()=>isi.querySelectorAll(`[data-induk="${c.value}"],[data-anak="${c.value}"]`).forEach(x=>x.checked=c.checked));
+  pasangRupa(); saringKatalog();
 }
 function saringKatalog(){
   const rak=isi.querySelector(".rak"); if(!rak) return;
   const q=isi.querySelector("#cari").value.trim().toLowerCase(), u=isi.querySelector("#urutan").value;
   const saringan=[...isi.querySelectorAll(".katalog fieldset")].map(f=>[f.dataset.kunci,[...f.querySelectorAll("input:checked")].map(x=>x.value)]).filter(x=>x[1].length);
+  const min=Number(isi.querySelector("#min")?.value)||0, maks=Number(isi.querySelector("#maks")?.value)||0;
   let n=0;
   [...rak.children].sort((a,b)=>u==="az"?a.dataset.judul.localeCompare(b.dataset.judul):u==="baru"?b.dataset.tahun.localeCompare(a.dataset.tahun):a.dataset.tahun.localeCompare(b.dataset.tahun)).forEach(el=>{
     el.hidden = !el.dataset.judul.includes(q) || !saringan.every(([k,v])=>el.dataset[k].split("|").some(x=>v.includes(x)));
+    const sisi=Number(el.dataset.sisi)||0;
+    if((min&&sisi<min)||(maks&&(!sisi||sisi>maks))) el.hidden=true;
     if(!el.hidden) n++; rak.append(el);
   });
   isi.querySelector("#jumlah").textContent = n+" karya";
@@ -466,7 +497,8 @@ function tampil(){
   else if(NAMA[hal]){
     const list = urut.filter(x=>x.kategori===hal);
     const seni = ["lukisan","fotografi","kartografi"].includes(hal);
-    isi.innerHTML = `<h1>${NAMA[hal]}</h1>`+(seni?galeri(list):daftar(list));
+    if(hal==="lukisan") katalogLukisan(list);
+    else isi.innerHTML = `<h1>${NAMA[hal]}</h1>`+(seni?galeri(list):daftar(list));
   }
   else if(hal==="tag"){
     const t=decodeURIComponent(id||"");
