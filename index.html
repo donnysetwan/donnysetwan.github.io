@@ -224,10 +224,8 @@ main>img{max-width:20rem;margin-bottom:1.5rem}
 .rupa-daftar .buku>i{align-self:end}
 .rupa-daftar .buku>small{align-self:start}
 .rupa-daftar .ganti span{justify-self:start;text-align:left}
-.rak.tiga:not(.rupa-daftar){grid-template-columns:repeat(3,minmax(0,1fr))}
-.tiga .buku>img,.tiga .buku>.polos{box-sizing:border-box;aspect-ratio:1;object-fit:contain;background:#f4f4f4;padding:1.25rem}
-.rupa-daftar.tiga .buku>img,.rupa-daftar.tiga .buku>.polos{padding:.3rem}
-:root:has(#gelap:checked) .tiga .buku>img,:root:has(#gelap:checked) .tiga .buku>.polos{background:#1a1a1a}
+.rak.tiga:not(.rupa-daftar){grid-template-columns:repeat(3,minmax(0,18rem));justify-content:space-evenly}
+.tiga .buku>img,.tiga .buku>.polos{aspect-ratio:1;object-fit:contain;object-position:bottom}
 .katalog fieldset label.anak{padding-left:1.5rem}
 .ukuran{border-top:1px solid var(--garis);padding:1rem 0}
 .ukuran summary{display:flex;justify-content:space-between;cursor:pointer;font-size:1.25rem;list-style:none}
@@ -439,7 +437,7 @@ function pasangRupa(){
 }
 function katalogLukisan(list){
   const aman=t=>String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
-  const MEDIA={canvas:["Lukisan","Canvas"],kertas:["Gambar","Kertas"]};
+  const MEDIA={canvas:["Lukisan","Kanvas"],kertas:["Gambar","Kertas"]};
   const data=list.map(k=>({...k,media:MEDIA[k.media]?k.media:"canvas",th:String(k.tahun||(k.tanggal||"").slice(0,4)),
     // sisi terpanjang dari isian ukuran, misalnya "40 x 60"
     sisi:Math.max(0,...(String(k.ukuran||"").replace(/,/g,".").match(/\d+(\.\d+)?/g)||[]).map(Number))}));
