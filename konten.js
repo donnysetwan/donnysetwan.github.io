@@ -383,6 +383,19 @@ const KARYA = [
     "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "40x40 cm"
+  },
+  {
+    "id": "karya-1798118427953",
+    "kategori": "lukisan",
+    "judul": "Dapur",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas",
+    "gambar": "gambar/1798118434056-IMG_20231222_164407-1-.jpg",
+    "terjemahan": "The Kitchen",
+    "tahun": "2023",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "40x40 cm"
   }
 ];
 const BERANDA = {
