@@ -77,7 +77,6 @@ h2{font-size:2rem;font-weight:500;line-height:1.2;margin-bottom:1rem}
 .beranda ul{list-style:none;padding:0;font-size:1.3rem}
 .beranda li{margin-bottom:.75rem}
 .beranda .teks{margin:1.5rem auto}
-:root:has(#gelap:checked) .beranda img{background:#fff}
 .sub .kolom{width:13rem;max-width:13rem}
 .sub details>div{padding-left:.8rem}
 .sub details summary{font-size:.85rem;font-weight:500;padding:.1rem 0}
@@ -268,6 +267,7 @@ if(typeof TENTANG==="undefined") window.TENTANG="";
 </script>
 <script>
 const BLOG = ["blog-pribadi","travel-blog","ulasan"];
+const SASTRA = ["cerpen","fiksi-kilat","fiksi-mini","drama","puisi"];
 const isi = document.getElementById("isi");
 const B = typeof BERANDA!=="undefined" ? BERANDA : {judul:"Mimpi Toko Buku, Setipis Kertas?",sinopsis:"",foto:"",bab:[{id:"bab-1",judul:"Mimpi Toko Buku, Setipis Kertas?",link:"",isi:"Tulis isi bab di sini."}]};
 const POHON_AWAL = `Tulisan
@@ -329,6 +329,9 @@ Seni
 // Susunan menu: satu spasi di depan = satu tingkat lebih dalam
 const slug = t => t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 const JUDUL = {}, SEMUA = {}, KATALOG = [];
+// terbaru dulu; bila tanggalnya sama, yang terakhir ditambahkan di Admin lebih dulu
+const waktu = k => Number((String(k.id).match(/\d{10,}/)||[0])[0]);
+const baru = (a,b) => String(b.tanggal||"").localeCompare(String(a.tanggal||"")) || waktu(b)-waktu(a);
 const BUKU = ["novel","novela","novelet"];
 // jumlah maksimal judul per daftar di sub menu
 const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":4,drama:10,puisi:10,"blog-pribadi":8,"travel-blog":8,ulasan:8,lukisan:8,fotografi:8,kartografi:8};
@@ -343,13 +346,23 @@ const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":
     // Novel, Novela, Novelet: judul di menu mengikuti judul sampul
     const j=slug(n.nama);
     if(BUKU.includes(j) && !n.anak.some(a=>slug(a.nama)===j)){
-      const b=KARYA.filter(x=>x.kategori===j).sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
+      const b=KARYA.filter(x=>x.kategori===j).sort(baru);
       if(b.length) n.anak=[...b.map(x=>({nama:x.judul,anak:[]})), ...n.anak.filter(a=>a.anak.length)];
       n.anak.forEach(a=>a.anak.length && ikut(a));
       return;
     }
+    // Cerpen, Drama, Puisi: karya dari Admin lebih dulu, lalu judul menu yang belum punya karya
+    if(SASTRA.includes(j)){
+      n.anak.forEach(a=>a.anak.length && ikut(a));
+      const sub=n.anak.filter(a=>a.anak.length || SASTRA.includes(slug(a.nama)));
+      const karya=KARYA.filter(x=>x.kategori===j).sort(baru);
+      const ada=new Set(karya.map(x=>slug(String(x.judul))));
+      const sisa=n.anak.filter(a=>!sub.includes(a) && !ada.has(slug(a.nama)));
+      n.anak=[...karya.map(x=>({nama:x.judul,anak:[],href:"#/karya/"+x.id})), ...sisa, ...sub];
+      return;
+    }
     const w=KARYA.filter(x=>x.kategori===slug(n.nama) && ["lukisan","fotografi","kartografi",...BLOG].includes(x.kategori) && !(x.kategori==="lukisan" && x.media==="kertas"));
-    if(BLOG.includes(slug(n.nama))) w.sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
+    w.sort(baru);
     if(w.length) n.anak=w.map(x=>({nama:x.judul,anak:[]})); else n.anak.forEach(ikut);
   };
   akar.anak.forEach(k=>k.anak.forEach(ikut));
@@ -368,21 +381,24 @@ const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":
       const daftarAnak=n.anak.map(a=>buat(a,p));
       let isiAnak=daftarAnak.join("");
       const batas = BATAS[slug(n.nama)] || 4;
-      if(daftarAnak.length>batas && n.anak.every(a=>!a.anak.length)){
-        const id=p.map(slug).join("_"); SEMUA[id]={nama:n.nama,isi:isiAnak};
-        isiAnak=daftarAnak.slice(0,batas).join("")+`<a class="lagi" href="${slug(n.nama)==="lukisan"?"#/lukisan":"#/semua/"+id}">Lebih banyak</a>`;
+      // batas berlaku untuk judul saja; sub kelompok di bawahnya tetap tampil
+      const judulSaja=daftarAnak.filter((_,i)=>!n.anak[i].anak.length);
+      if(judulSaja.length>batas){
+        const id=p.map(slug).join("_"); SEMUA[id]={nama:n.nama,isi:judulSaja.join("")};
+        isiAnak=judulSaja.slice(0,batas).join("")+`<a class="lagi" href="${slug(n.nama)==="lukisan"?"#/lukisan":"#/semua/"+id}">Lebih banyak</a>`+daftarAnak.filter((_,i)=>n.anak[i].anak.length).join("");
       }
       return n.nama===jalur.at(-1) && jalur.length>1 && JUDUL_SAMA(n) ? isiAnak : (BUKU.includes(slug(n.nama))?`<a class="judul" href="#/katalog/${slug(n.nama)}">${n.nama}</a>`:(BLOG.includes(slug(n.nama))||slug(n.nama)==="lukisan")?`<a class="judul" href="#/${slug(n.nama)}">${n.nama}</a>`:`<span class="judul">${n.nama}</span>`)+isiAnak;
     }
     const id=p.map(slug).join("_"); JUDUL[id]=n.nama;
-    return `<a href="#/j/${id}">${n.nama}</a>`;
+    if(jalur.length && SASTRA.includes(slug(n.nama))) return `<span class="judul">${n.nama}</span>`;
+    return `<a href="${n.href||"#/j/"+id}">${n.nama}</a>`;
   };
   const JUDUL_SAMA = n => tunggal.has(n);
   const tunggal = new Set();
   akar.anak.forEach(k=>k.anak.forEach(a=>{ if(a.anak.length===1) tunggal.add(a.anak[0]); }));
-  const BATAS_GAMBAR=6;
+  const BATAS_GAMBAR=3;
   const menuGambar=()=>{
-    const g=KARYA.filter(x=>x.kategori==="lukisan" && x.media==="kertas");
+    const g=KARYA.filter(x=>x.kategori==="lukisan" && x.media==="kertas").sort(baru);
     const isiGambar=g.length
       ? g.slice(0,BATAS_GAMBAR).map(x=>`<a href="#/karya/${x.id}">${x.judul}</a>`).join("")+(g.length>BATAS_GAMBAR?`<a class="lagi" href="#/lukisan/gambar">Lebih banyak</a>`:"")
       : [1,2,3].map(i=>`<span>Gambar ${i}</span>`).join("");
@@ -401,13 +417,13 @@ if(typeof SITUS!=="undefined"){
   if(SITUS.ikon) document.querySelector('link[rel="icon"]').href = SITUS.ikon;
   document.querySelectorAll('nav a[href^="#/"]:not(.lagi)').forEach(a=>{ const t=SITUS.menu[a.hash.slice(2)]; if(t!==undefined){ a.textContent=t; a.hidden=!t; } });
 }
-const NAMA = {"blog-pribadi":"Blog Pribadi","travel-blog":"Travel Blog",ulasan:"Ulasan",novel:"Novel",cerpen:"Cerpen",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
-const tgl = t => new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"});
-const urut = [...KARYA].sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
+const NAMA = {"blog-pribadi":"Blog Pribadi","travel-blog":"Travel Blog",ulasan:"Ulasan",novel:"Novel",novela:"Novela",novelet:"Novelet",cerpen:"Cerpen","fiksi-kilat":"Fiksi Kilat","fiksi-mini":"Fiksi Mini",drama:"Drama",puisi:"Puisi",blog:"Blog",lukisan:"Lukisan",fotografi:"Fotografi",kartografi:"Kartografi"};
+const tgl = t => t ? new Date(t+"T00:00").toLocaleDateString("id-ID",{day:"numeric",month:"long",year:"numeric"}) : "";
+const urut = [...KARYA].sort(baru);
 
 function daftar(list){
   if(!list.length) return "<p>Belum ada karya di sini.</p>";
-  return '<ul class="daftar">'+list.map(k=>`<li><a href="#/karya/${k.id}">${k.judul}</a><small>${NAMA[k.kategori]}, ${tgl(k.tanggal)}</small></li>`).join("")+"</ul>";
+  return '<ul class="daftar">'+list.map(k=>`<li><a href="#/karya/${k.id}">${k.judul}</a><small>${[NAMA[k.kategori],tgl(k.tanggal)].filter(Boolean).join(", ")}</small></li>`).join("")+"</ul>";
 }
 function galeri(list){
   if(!list.length) return "<p>Belum ada karya di sini.</p>";
@@ -426,7 +442,7 @@ function artikel(w){
     const foto = (String(x.isi).match(/<img[^>]+src="([^"]+)"/)||[])[1];
     return `<a class="kartu" href="#/karya/${x.id}">${foto?`<img src="${foto}" alt="">`:"<span></span>"}<span><b>${x.judul}</b>${x.tanggal?tgl(x.tanggal):""}</span></a>`;
   };
-  return `<div class="halaman"><article class="artikel"><h1>${w.judul}</h1><p class="oleh"><span>${w.tanggal?tgl(w.tanggal):""}</span><a href="#/${w.kategori}">${NAMA[w.kategori]}</a></p>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<div class="${w.html?"badan":"badan teks"}">${w.isi||""}</div></article><aside><h2>${NAMA[w.kategori]} lainnya</h2>${lain.map(kartu).join("")||"<p>Belum ada tulisan lain.</p>"}</aside></div>`;
+  return `<div class="halaman"><article class="artikel"><h1>${w.judul}</h1><p class="oleh"><span>${w.tanggal?tgl(w.tanggal):""}</span><a href="#/${w.kategori}">${NAMA[w.kategori]}</a></p>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<div class="${w.html?"badan":"badan teks"}">${w.isi||"<p>Belum ada isi.</p>"}</div></article><aside><h2>${NAMA[w.kategori]} lainnya</h2>${lain.map(kartu).join("")||"<p>Belum ada tulisan lain.</p>"}</aside></div>`;
 }
 function katalog(pilih){
   const buku = KATALOG.map(b=>({...b}));
@@ -492,7 +508,7 @@ function tampil(){
   const k = KARYA.find(x=>x.id===id);
   if(hal==="karya" && k && BUKU.includes(k.kategori))
     isi.innerHTML = halamanBuku(k);
-  else if(hal==="karya" && k && BLOG.includes(k.kategori))
+  else if(hal==="karya" && k && [...BLOG,...SASTRA].includes(k.kategori))
     isi.innerHTML = artikel(k);
   else if(hal==="karya" && k && SENI.includes(k.kategori))
     isi.innerHTML = halamanSeni(k,k.judul,k.kategori);
@@ -501,7 +517,7 @@ function tampil(){
   else if(hal==="j" && JUDUL[id]){
     const w=urut.find(x=>slug(String(x.judul))===slug(JUDUL[id]));
     if(w && BUKU.includes(w.kategori)) isi.innerHTML = halamanBuku(w);
-    else if(w && BLOG.includes(w.kategori)) isi.innerHTML = artikel(w);
+    else if(w && [...BLOG,...SASTRA].includes(w.kategori)) isi.innerHTML = artikel(w);
     else if(id.startsWith("seni_")) isi.innerHTML = halamanSeni(w||{},JUDUL[id],w&&SENI.includes(w.kategori)?w.kategori:id.split("_")[1]);
     else
     isi.innerHTML = `<h1>${JUDUL[id]}</h1>${w&&w.gambar?`<img src="${w.gambar}" alt="${w.judul}"><br>`:""}<div class="teks">${w?w.isi||"":"Belum ada isi."}</div>`;
