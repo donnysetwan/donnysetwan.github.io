@@ -409,6 +409,134 @@ const KARYA = [
     "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "30x30 cm"
+  },
+  {
+    "id": "sastra-cerpen-rendra-dan-tulisannya",
+    "kategori": "cerpen",
+    "judul": "Rendra dan Tulisannya",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-cerpen-misteri-hilangnya-penjaga-perpustakaan",
+    "kategori": "cerpen",
+    "judul": "Misteri Hilangnya Penjaga Perpustakaan",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-cerpen-korban-sang-arquebus-jawa",
+    "kategori": "cerpen",
+    "judul": "Korban Sang Arquebus Jawa",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-cerpen-misteri-hantu-rumah-kosong",
+    "kategori": "cerpen",
+    "judul": "Misteri Hantu Rumah Kosong",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-fiksi-kilat-adera-dan-lina",
+    "kategori": "fiksi-kilat",
+    "judul": "Adera dan Lina",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-fiksi-kilat-gasan-dan-rahmi",
+    "kategori": "fiksi-kilat",
+    "judul": "Gasan dan Rahmi",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-fiksi-kilat-bintang",
+    "kategori": "fiksi-kilat",
+    "judul": "Bintang",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-fiksi-kilat-balasan-pesan",
+    "kategori": "fiksi-kilat",
+    "judul": "Balasan Pesan",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-fiksi-mini-ugd",
+    "kategori": "fiksi-mini",
+    "judul": "UGD",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-fiksi-mini-rambut",
+    "kategori": "fiksi-mini",
+    "judul": "Rambut",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-fiksi-mini-penyihir",
+    "kategori": "fiksi-mini",
+    "judul": "Penyihir",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-fiksi-mini-celana-pendek",
+    "kategori": "fiksi-mini",
+    "judul": "Celana Pendek",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-drama-perjalanan-menuju-antwerpen",
+    "kategori": "drama",
+    "judul": "Perjalanan Menuju Antwerpen",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-puisi-manusia-normal-baru",
+    "kategori": "puisi",
+    "judul": "Manusia Normal Baru",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-puisi-mengenai-merah",
+    "kategori": "puisi",
+    "judul": "Mengenai Merah",
+    "tanggal": "",
+    "isi": "",
+    "html": true
+  },
+  {
+    "id": "sastra-puisi-mengenai-senja",
+    "kategori": "puisi",
+    "judul": "Mengenai Senja",
+    "tanggal": "",
+    "isi": "",
+    "html": true
   }
 ];
 const BERANDA = {
@@ -442,5 +570,6 @@ const SITUS = {
   "serial": [
     "Kotabuku",
     "Legenda Kembali"
-  ]
+  ],
+  "instagram": "https://www.instagram.com/donnysetwan/"
 };
