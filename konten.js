@@ -339,7 +339,7 @@ const KARYA = [
     "tanggal": "2026-12-24",
     "isi": "",
     "media": "canvas",
-    "gambar": "gambar/1798118075175-1702025706841.jpg",
+    "gambar": "gambar/1798118301821-1702025706841.jpg",
     "terjemahan": "The Pathway",
     "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
