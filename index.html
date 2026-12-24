@@ -185,6 +185,14 @@ main>img{max-width:20rem;margin-bottom:1.5rem}
 .ganti span{transition:transform .3s ease,opacity .3s ease}
 .ganti:hover span:first-child{opacity:0;transform:translateY(-100%)}
 .ganti:hover span+span{opacity:1;transform:none}
+.karya-buku .sinopsis{display:grid;grid-template-columns:minmax(0,18rem) minmax(0,1fr);gap:3rem;align-items:start;text-align:left;max-width:64rem}
+.sinopsis>img{width:100%;max-width:none;margin:0}
+.sinopsis h1{text-align:left}
+.sinopsis .teks{margin:0;max-width:none}
+.platform{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;margin-top:2rem}
+.platform a{display:flex;align-items:center;border:1px solid var(--garis);padding:.4rem .9rem;text-decoration:none;min-height:3rem;background:#fff;color:#000}
+.sinopsis .platform img{height:2rem;width:auto;max-width:9rem;margin:0}
+@media(max-width:45rem){.karya-buku .sinopsis{grid-template-columns:1fr;gap:1.5rem}.sinopsis>img{max-width:14rem;margin:auto}}
 </style>
 </head>
 <body>
@@ -391,7 +399,7 @@ function saringKatalog(){
 }
 function halamanBuku(w){
   const q=(w.kutipanList||[]).filter(x=>x.teks), e=(w.edisi||[]).filter(x=>x.gambar), t=(w.tokoh||[]).filter(x=>x.nama);
-  return `<article class="karya-buku"><section class="sinopsis">${w.gambar?`<img src="${w.gambar}" alt="Sampul ${w.judul}">`:""}<h1>${w.judul}</h1>${w.pembuka?`<p class="pembuka">${w.pembuka}</p>`:""}${w.petikan?`<p class="petikan">“${w.petikan}”</p>`:""}${w.sinopsis?`<p class="teks">${w.sinopsis}</p>`:""}</section>
+  return `<article class="karya-buku"><section class="sinopsis">${w.gambar?`<img src="${w.gambar}" alt="Sampul ${w.judul}">`:'<div class="kosong">Sampul belum diunggah</div>'}<div><h1>${w.judul}</h1>${w.pembuka?`<p class="pembuka">${w.pembuka}</p>`:""}${w.petikan?`<p class="petikan">“${w.petikan}”</p>`:""}${w.sinopsis?`<p class="teks">${w.sinopsis}</p>`:""}${(w.platform||[]).some(p=>p.link)?`<div class="platform">${w.platform.filter(p=>p.link).map(p=>`<a href="${p.link}" target="_blank" rel="noopener" title="${p.nama||""}">${p.logo?`<img src="${p.logo}" alt="${p.nama||"Platform"}">`:p.nama||"Baca"}</a>`).join("")}</div>`:""}</div></section>
 ${q.length?`<section class="geser" aria-label="Kutipan"><button type="button" data-geser="-1" aria-label="Kutipan sebelumnya">‹</button><div aria-live="polite">${q.map((x,i)=>`<figure${i?" hidden":""}><blockquote>“${x.teks}”</blockquote><figcaption>${x.sumber||w.judul}</figcaption></figure>`).join("")}</div><button type="button" data-geser="1" aria-label="Kutipan berikutnya">›</button></section>`:""}
 ${e.length?`<section><h2>Edisi</h2><div class="edisi">${e.map(x=>`<figure><img src="${x.gambar}" alt="Sampul edisi"><figcaption>${x.tanggal?tgl(x.tanggal):""}</figcaption></figure>`).join("")}</div></section>`:""}
 ${t.length?`<section><h2>Tokoh cerita</h2><div class="tokoh">${t.map(x=>`<div>${x.gambar?`<img src="${x.gambar}" alt="${x.nama}">`:""}<h3>${x.nama}</h3><p class="teks">${x.ket||""}</p></div>`).join("")}</div></section>`:""}</article>`;
