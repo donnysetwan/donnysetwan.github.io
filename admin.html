@@ -132,31 +132,54 @@ function pilihTanggal(kat,label){
   p.value=saring[kat]; p.onchange=()=>{saring[kat]=p.value;gambar()};
   return el("label",{},"Pilih tanggal "+label.toLowerCase(),p);
 }
-// judul yang sudah ada di menu otomatis disiapkan agar tinggal diberi sampul
-function buku(kat,label){
-  const kunci=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
-  const jalur=[], baris=(D.SITUS.pohon||"").split("\n").filter(b=>b.trim());
-  const punya=D.KARYA.some(x=>x.kategori===kat); // judul dari menu hanya dipakai bila belum ada sampul
+const JENIS={novel:"Novel",novela:"Novela",novelet:"Novelet"};
+const kunciJudul=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
+function buangDariMenu(judul){ D.SITUS.pohon=(D.SITUS.pohon||"").split("\n").filter(b=>b.trim()!==judul||Object.values(JENIS).includes(judul)).join("\n"); }
+// judul di menu disiapkan otomatis bila jenisnya belum punya karya
+function siapkan(kat){
+  const punya=D.KARYA.some(x=>x.kategori===kat), jalur=[], baris=(D.SITUS.pohon||"").split("\n").filter(b=>b.trim());
+  if(punya) return;
   baris.forEach((b,i)=>{
-    const d=b.search(/\S/), n=b.trim();
-    jalur.length=d; jalur[d]=kunci(n);
+    const d=b.search(/\S/), n=b.trim(); jalur.length=d; jalur[d]=kunciJudul(n);
     const daun=!baris[i+1]||baris[i+1].search(/\S/)<=d;
-    const jenis=jalur.slice(0,d).reverse().find(x=>["novel","novela","novelet"].includes(x));
-    if(!punya && daun && jenis===kat && !D.KARYA.some(x=>x.kategori===kat&&kunci(x.judul)===kunci(n))) D.KARYA.push({id:"buku-"+kat+"-"+kunci(n),kategori:kat,judul:n,tanggal:"",isi:""});
+    if(daun && jalur.slice(0,d).reverse().find(x=>x in JENIS)===kat) D.KARYA.push({id:"buku-"+kat+"-"+kunciJudul(n),kategori:kat,judul:n,tanggal:"",isi:""});
   });
-  const kotak=el("section",{},el("h2",{textContent:"Sampul "+label}));
-  D.KARYA.filter(x=>x.kategori===kat).forEach(x=>{
-    const hapus=el("button",{textContent:"Hapus",onclick:()=>{if(confirm("Hapus "+x.judul+" dari katalog dan menu?")){D.KARYA.splice(D.KARYA.indexOf(x),1);D.SITUS.pohon=D.SITUS.pohon.split("\n").filter(b=>b.trim()!==x.judul||["Novel","Novela","Novelet"].includes(x.judul)).join("\n");ubah=true;gambar()}}});
-    const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul}),isian(x,"judul","Judul"),isian(x,"gambar","Sampul","foto"),isian(x,"genre","Genre (pisahkan dengan koma)"),isian(x,"tanggal","Tanggal terbit","tanggal"),isian(x,"pembuka","Sinopsis: kalimat pembuka","panjang"),isian(x,"petikan","Sinopsis: petikan dialog"),isian(x,"sinopsis","Sinopsis lengkap","panjang"),
+}
+function daftarSerial(){
+  const arr=D.SITUS.serial??=[...new Set(D.KARYA.map(x=>x.serial).filter(Boolean))];
+  const kotak=el("section",{},el("h2",{textContent:"Daftar Serial"}));
+  arr.forEach((nama,n)=>{
+    const i=el("input",{value:nama,onchange:()=>{const baru=i.value.trim();if(!baru||arr.includes(baru)){i.value=nama;return}D.KARYA.forEach(x=>{if(x.serial===nama)x.serial=baru});arr[n]=baru;ubah=true;gambar()}});
+    kotak.append(el("div",{className:"baris"},i,el("button",{textContent:"Hapus",onclick:()=>{if(confirm("Hapus serial "+nama+"?")){arr.splice(n,1);D.KARYA.forEach(x=>{if(x.serial===nama)x.serial=""});ubah=true;gambar()}}})));
+  });
+  const baru=el("input",{placeholder:"Nama serial baru"});
+  kotak.append(el("div",{className:"baris"},baru,el("button",{textContent:"+ Tambah serial",onclick:()=>{const v=baru.value.trim();if(v&&!arr.includes(v)){arr.push(v);ubah=true;gambar()}}})));
+  return kotak;
+}
+function pilihan(x,kunci,label,opsi){
+  const p=el("select",{},...opsi.map(([v,t])=>el("option",{value:v,textContent:t})));
+  p.value=x[kunci]||"";
+  p.onchange=()=>{ if(kunci==="kategori") buangDariMenu(x.judul); x[kunci]=p.value; ubah=true; };
+  return el("label",{},label,p);
+}
+function buku(){
+  Object.keys(JENIS).forEach(siapkan);
+  const serial=daftarSerial();
+  const kotak=el("section",{},el("h2",{textContent:"Novel, Novela, Novelet"}));
+  const tambah=el("button",{textContent:"+ Tambah karya",onclick:()=>{const id="karya-"+Date.now();D.KARYA.push({id,kategori:"novel",judul:"Judul baru",tanggal:"",isi:""});buka.add(id);ubah=true;gambar()}});
+  D.KARYA.filter(x=>x.kategori in JENIS).forEach(x=>{
+    const hapus=el("button",{textContent:"Hapus karya",onclick:()=>{if(confirm("Hapus "+x.judul+" dari katalog dan menu?")){D.KARYA.splice(D.KARYA.indexOf(x),1);buangDariMenu(x.judul);ubah=true;gambar()}}});
+    const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul+" ("+JENIS[x.kategori]+")"}),isian(x,"judul","Judul"),pilihan(x,"kategori","Jenis",Object.entries(JENIS)),isian(x,"gambar","Sampul","foto"),isian(x,"genre","Genre (pisahkan dengan koma)"),pilihan(x,"serial","Serial",[["","Tanpa serial"],...D.SITUS.serial.map(v=>[v,v])]),isian(x,"tanggal","Tanggal terbit","tanggal"),
+      isian(x,"pembuka","Sinopsis: kalimat pembuka","panjang"),isian(x,"petikan","Sinopsis: petikan dialog"),isian(x,"sinopsis","Sinopsis lengkap","panjang"),
       rincian(x,"kutipanList","Kutipan (slider)",[["teks","Kutipan","panjang"],["sumber","Sumber atau tokoh"]]),
       rincian(x,"edisi","Sampul edisi",[["gambar","Sampul","foto"],["tanggal","Tanggal terbit","tanggal"]]),
       rincian(x,"tokoh","Tokoh cerita",[["nama","Nama"],["gambar","Gambar","foto"],["ket","Keterangan","panjang"]]),
-      isian(x,"isi","Isi cerita (boleh kosong)","panjang"),hapus);
+      hapus);
     d.ontoggle=()=>d.open?buka.add(x.id):buka.delete(x.id);
     kotak.append(d);
   });
-  kotak.append(el("button",{textContent:"+ Tambah "+label.toLowerCase(),onclick:()=>{const id="karya-"+Date.now();D.KARYA.push({id,kategori:kat,judul:label+" baru",tanggal:"",isi:""});buka.add(id);ubah=true;gambar()}}));
-  return kotak;
+  kotak.append(tambah);
+  return el("div",{},serial,kotak);
 }
 // daftar tambahan di dalam satu buku (kutipan, edisi, tokoh)
 function rincian(x,kunci,label,kolom){
@@ -173,7 +196,7 @@ function gambar(){
     editorMenu(),
     el("h2",{textContent:"Beranda"}),isian(B,"judul","Judul cerita"),isian(B,"foto","Foto","foto"),
     daftar("Bab",B.bab,()=>({id:"bab-"+Date.now(),judul:"Bab baru",link:"",isi:""}),[["judul","Judul"],["link","Link luar (kosongkan bila isi ditulis di sini)"],["isi","Isi bab","panjang"]]),
-    buku("novel","Novel"),buku("novela","Novela"),buku("novelet","Novelet"),
+    buku(),
     seni("lukisan","Lukisan"),seni("fotografi","Fotografi"),seni("kartografi","Kartografi"),
     tulisan("ulasan","Ulasan"),tulisan("blog-pribadi","Blog Pribadi"),tulisan("travel-blog","Travel Blog"),
     el("h2",{textContent:"Tentang Saya"}),isian(D,"TENTANG","Perkenalan","panjang"));
