@@ -253,6 +253,27 @@ const KARYA = [
     "tahun": "2021",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "6x9 cm"
+  },
+  {
+    "id": "karya-1798097616504",
+    "kategori": "lukisan",
+    "judul": "Teriakan",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas",
+    "gambar": "gambar/1798097623993-1702025706814.jpg",
+    "terjemahan": "The Scream",
+    "tahun": "2021",
+    "ukuran": "6x9",
+    "teknik": "Cat akrilik di atas kanvas"
+  },
+  {
+    "id": "karya-1798097660679",
+    "kategori": "lukisan",
+    "judul": "Lukisan baru",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas"
   }
 ];
 const BERANDA = {
