@@ -240,6 +240,7 @@ main>img{max-width:20rem;margin-bottom:1.5rem}
 footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
 .ig img{display:block;width:1.5rem;height:1.5rem;object-fit:contain}
 :root:has(#gelap:checked) .ig img{background:#fff;border-radius:.3rem;padding:.1rem}
+.ig-bawaan{display:block;width:1.5rem;height:1.5rem;background:currentColor;--ikon:url(https://cdn.jsdelivr.net/npm/simple-icons@13.21.0/icons/instagram.svg);-webkit-mask:var(--ikon) center/contain no-repeat;mask:var(--ikon) center/contain no-repeat}
 </style>
 </head>
 <body>
@@ -410,8 +411,9 @@ if(typeof SITUS!=="undefined"){
   document.title = document.querySelector(".nama").textContent = SITUS.nama;
   document.querySelector("footer").textContent = SITUS.kaki;
   if(SITUS.instagram){
-    const link=SITUS.instagram.trim(), a=Object.assign(document.createElement("a"),{className:"ig",target:"_blank",rel:"noopener",href:/^https?:\/\//i.test(link)?link:"https://"+link,title:"Instagram",textContent:"Instagram"});
+    const link=SITUS.instagram.trim(), a=Object.assign(document.createElement("a"),{className:"ig",target:"_blank",rel:"noopener",href:/^https?:\/\//i.test(link)?link:"https://"+link,title:"Instagram",ariaLabel:"Instagram"});
     if(SITUS.instagramLogo) a.replaceChildren(Object.assign(document.createElement("img"),{src:SITUS.instagramLogo,alt:"Instagram"}));
+    else a.append(Object.assign(document.createElement("span"),{className:"ig-bawaan"}));
     document.querySelector("footer").append(a);
   }
   if(SITUS.ikon) document.querySelector('link[rel="icon"]').href = SITUS.ikon;
