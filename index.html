@@ -179,6 +179,13 @@ main>img{max-width:20rem;margin-bottom:1.5rem}
 .tokoh img{aspect-ratio:3/2;object-fit:cover}
 .tokoh h3{font-size:1.35rem;margin:.75rem 0 .5rem}
 .tokoh p{font-size:.95rem;line-height:1.5}
+.ganti{display:grid;overflow:hidden;width:100%}
+.ganti span{grid-area:1/1}
+.ganti span+span{opacity:0;transform:translateY(100%)}
+.ganti:hover span:first-child{animation:genre 4s ease infinite}
+.ganti:hover span+span{animation:jenis 4s ease infinite}
+@keyframes genre{0%,35%{opacity:1;transform:none}50%,85%{opacity:0;transform:translateY(-100%)}86%{opacity:0;transform:translateY(100%)}100%{opacity:1;transform:none}}
+@keyframes jenis{0%,35%{opacity:0;transform:translateY(100%)}50%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-100%)}}
 </style>
 </head>
 <body>
@@ -368,7 +375,7 @@ function katalog(pilih){
   const kutip = t=>String(t).replace(/"/g,"&quot;").replace(/</g,"&lt;");
   const kelompok = (judul,kunci,daftar,nilai,label=x=>x)=>`<fieldset data-kunci="${kunci}"><legend>${judul}</legend>${daftar.map(v=>`<label><input type="checkbox" value="${kutip(v)}"${kunci==="jenis"&&v===pilih?" checked":""}> ${kutip(label(v))} <small>(${buku.filter(b=>nilai(b).includes(v)).length})</small></label>`).join("")||`<small>Belum ada ${judul.toLowerCase()}.</small>`}</fieldset>`;
   const unik = f=>[...new Set(buku.flatMap(f))].sort();
-  isi.innerHTML = `<div class="katalog"><aside><label>Cari judul<input type="search" id="cari" placeholder="Judul novel, novela, novelet"></label>${kelompok("Jenis","jenis",BUKU,b=>[b.jenis],j=>nama[j])}${kelompok("Genre","genre",unik(b=>pecah(b.genre)),b=>pecah(b.genre))}${kelompok("Serial","serial",unik(b=>b.serial?[b.serial]:[]),b=>b.serial?[b.serial]:[])}</aside><section><h2>Karya</h2><header><b id="jumlah"></b><select id="urutan" aria-label="Urutkan"><option value="baru">Terbaru ke terlama</option><option value="lama">Terlama ke terbaru</option><option value="az">Judul A–Z</option></select></header><div class="rak">${buku.map(b=>`<a class="buku" href="${b.href}" data-judul="${kutip(String(b.judul).toLowerCase())}" data-jenis="${b.jenis}" data-genre="${kutip(pecah(b.genre).join("|"))}" data-serial="${kutip(b.serial||"")}" data-tahun="${b.tahun||""}">${b.gambar?`<img src="${b.gambar}" alt="" loading="lazy">`:`<span class="polos">${b.judul}</span>`}<i>${b.judul}</i><small>${[kutip(pecah(b.genre).join(", ")),b.tahun].filter(Boolean).join(" · ")}</small></a>`).join("")}</div><p id="nihil" hidden>Judul tidak ditemukan.</p></section></div>`;
+  isi.innerHTML = `<div class="katalog"><aside><label>Cari judul<input type="search" id="cari" placeholder="Judul novel, novela, novelet"></label>${kelompok("Jenis","jenis",BUKU,b=>[b.jenis],j=>nama[j])}${kelompok("Genre","genre",unik(b=>pecah(b.genre)),b=>pecah(b.genre))}${kelompok("Serial","serial",unik(b=>b.serial?[b.serial]:[]),b=>b.serial?[b.serial]:[])}</aside><section><h2>Karya</h2><header><b id="jumlah"></b><select id="urutan" aria-label="Urutkan"><option value="baru">Terbaru ke terlama</option><option value="lama">Terlama ke terbaru</option><option value="az">Judul A–Z</option></select></header><div class="rak">${buku.map(b=>`<a class="buku" href="${b.href}" data-judul="${kutip(String(b.judul).toLowerCase())}" data-jenis="${b.jenis}" data-genre="${kutip(pecah(b.genre).join("|"))}" data-serial="${kutip(b.serial||"")}" data-tahun="${b.tahun||""}">${b.gambar?`<img src="${b.gambar}" alt="" loading="lazy">`:`<span class="polos">${b.judul}</span>`}<i>${b.judul}</i><small class="ganti"><span>${[kutip(pecah(b.genre).join(", ")),b.tahun].filter(Boolean).join(" · ")||"&nbsp;"}</span><span>${nama[b.jenis]}</span></small></a>`).join("")}</div><p id="nihil" hidden>Judul tidak ditemukan.</p></section></div>`;
   saringKatalog();
 }
 function saringKatalog(){
