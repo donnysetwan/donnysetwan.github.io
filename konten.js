@@ -110,7 +110,8 @@ const KARYA = [
     "tanggal": "2024-09-28",
     "isi": "",
     "gambar": "gambar/1798027449018-Gemini_Generated_Image-2-.jpeg",
-    "genre": "Fantasi, Humor, Fiksi Remaja"
+    "genre": "Fantasi, Humor, Fiksi Remaja",
+    "serial": "Kotabuku"
   },
   {
     "id": "buku-novelet-kotabuku-dan-orang-orangnya",
@@ -119,7 +120,8 @@ const KARYA = [
     "tanggal": "2025-11-28",
     "isi": "",
     "genre": "Fantasi, Humor, Fiksi Remaja",
-    "gambar": "gambar/1798027528056-Gemini_Generated_Image-3-.jpeg"
+    "gambar": "gambar/1798027528056-Gemini_Generated_Image-3-.jpeg",
+    "serial": "Kotabuku"
   },
   {
     "id": "karya-1798026151348",
@@ -200,7 +202,8 @@ const KARYA = [
     "tanggal": "2017-11-25",
     "isi": "",
     "genre": "Fantasi, Fantasi Epik, Petualangan",
-    "gambar": "gambar/1798026692744-klkl.jpg"
+    "gambar": "gambar/1798026692744-klkl.jpg",
+    "serial": "Legenda Kembali"
   },
   {
     "id": "karya-1798027723642",
@@ -248,5 +251,9 @@ const SITUS = {
     "arsip": "Arsip",
     "tentang": "Tentang Saya"
   },
-  "pohon": "Tulisan\n Novel\n  Paparansundanakerata\n  Pangledjar\n  Novela\n   Kehormatan\n  Novelet\n   Marisa\n   Orang-Orang Kotabuku\n   Kotabuku dan Orang-Orangnya\n Cerpen\n  Rendra dan Tulisannya\n  Misteri Hilangnya Penjaga Perpustakaan\n  Korban Sang Arquebus Jawa\n  Misteri Hantu Rumah Kosong\n  Fiksi Kilat\n   Adera dan Lina\n   Gasan dan Rahmi\n   Bintang\n   Balasan Pesan\n  Fiksi Mini\n   UGD\n   Rambut\n   Penyihir\n   Celana Pendek\n Drama\n   Perjalanan Menuju Antwerpen\n Puisi\n  Manusia Normal Baru\n  Mengenai Merah\n  Mengenai Senja\n Blog Pribadi\n  Judul 1\n Travel Blog\n  Judul 1\n Ulasan\n  Judul 1\nSeni\n Lukisan\n  Lukisan 1\n  Lukisan 2\n  Lukisan 3\n Fotografi\n  Foto 1\n  Foto 2\n  Foto 3\n Kartografi\n  Peta 1\n  Peta 2\n  Peta 3"
+  "pohon": "Tulisan\n Novel\n  Paparansundanakerata\n  Pangledjar\n  Novela\n   Kehormatan\n  Novelet\n   Marisa\n   Orang-Orang Kotabuku\n   Kotabuku dan Orang-Orangnya\n Cerpen\n  Rendra dan Tulisannya\n  Misteri Hilangnya Penjaga Perpustakaan\n  Korban Sang Arquebus Jawa\n  Misteri Hantu Rumah Kosong\n  Fiksi Kilat\n   Adera dan Lina\n   Gasan dan Rahmi\n   Bintang\n   Balasan Pesan\n  Fiksi Mini\n   UGD\n   Rambut\n   Penyihir\n   Celana Pendek\n Drama\n   Perjalanan Menuju Antwerpen\n Puisi\n  Manusia Normal Baru\n  Mengenai Merah\n  Mengenai Senja\n Blog Pribadi\n  Judul 1\n Travel Blog\n  Judul 1\n Ulasan\n  Judul 1\nSeni\n Lukisan\n  Lukisan 1\n  Lukisan 2\n  Lukisan 3\n Fotografi\n  Foto 1\n  Foto 2\n  Foto 3\n Kartografi\n  Peta 1\n  Peta 2\n  Peta 3",
+  "serial": [
+    "Kotabuku",
+    "Legenda Kembali"
+  ]
 };
