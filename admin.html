@@ -145,8 +145,10 @@ function editorTeks(x){
 function tulisan(kat,label){
   const kotak=el("section",{},el("h2",{textContent:label}),pilihTanggal(kat,label));
   D.KARYA.filter(x=>x.kategori===kat&&(!saring[kat]||x.tanggal===saring[kat])).forEach(x=>{
-    const hapus=el("button",{textContent:"Hapus tulisan",onclick:()=>{if(confirm("Hapus "+x.judul+"?")){D.KARYA.splice(D.KARYA.indexOf(x),1);ubah=true;gambar()}}});
-    const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul||"(tanpa judul)"}),isian(x,"judul","Judul"),isian(x,"kutipan","Kutipan pembuka (boleh kosong)"),isian(x,"tanggal","Tanggal","tanggal"),editorTeks(x),hapus);
+    const hapus=el("button",{textContent:"Hapus tulisan",onclick:()=>{if(confirm("Hapus "+x.judul+"?")){D.KARYA.splice(D.KARYA.indexOf(x),1);if(kat in SASTRA)buangDariMenu(x.judul);ubah=true;gambar()}}});
+    const judul=isian(x,"judul","Judul");
+    if(kat in SASTRA){ let lama=x.judul; judul.querySelector("input").onchange=()=>{const baru=(x.judul||"").trim();if(lama&&baru){gantiDiMenu(lama,baru);lama=baru}}; }
+    const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul||"(tanpa judul)"}),judul,isian(x,"kutipan","Kutipan pembuka (boleh kosong)"),isian(x,"tanggal","Tanggal","tanggal"),editorTeks(x),hapus);
     d.ontoggle=()=>d.open?buka.add(x.id):buka.delete(x.id);
     kotak.append(d);
   });
@@ -162,8 +164,22 @@ function pilihTanggal(kat,label){
   return el("label",{},"Pilih tanggal "+label.toLowerCase(),p);
 }
 const JENIS={novel:"Novel",novela:"Novela",novelet:"Novelet"};
+const SASTRA={cerpen:"Cerpen","fiksi-kilat":"Fiksi Kilat","fiksi-mini":"Fiksi Mini",drama:"Drama",puisi:"Puisi"};
 const kunciJudul=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");
 function buangDariMenu(judul){ D.SITUS.pohon=(D.SITUS.pohon||"").split("\n").filter(b=>b.trim()!==judul||Object.values(JENIS).includes(judul)).join("\n"); }
+// judul cerpen, drama, puisi yang ada di menu tetapi belum punya karya ikut disiapkan
+function siapkanSastra(){
+  const jalur=[], baris=(D.SITUS.pohon||"").split("\n").filter(b=>b.trim());
+  baris.forEach((b,i)=>{
+    const d=b.search(/\S/), n=b.trim(), k=kunciJudul(n); jalur.length=d; jalur[d]=k;
+    const daun=!baris[i+1]||baris[i+1].search(/\S/)<=d;
+    const kat=jalur.slice(0,d).reverse().find(x=>x in SASTRA);
+    if(daun && kat && !(k in SASTRA) && !D.KARYA.some(x=>x.kategori===kat&&kunciJudul(x.judul||"")===k))
+      D.KARYA.push({id:"sastra-"+kat+"-"+k,kategori:kat,judul:n,tanggal:"",isi:"",html:true});
+  });
+}
+// judul yang diganti di editor ikut diganti di menu
+function gantiDiMenu(lama,baru){ D.SITUS.pohon=(D.SITUS.pohon||"").split("\n").map(b=>b.trim()===lama?b.replace(lama,()=>baru):b).join("\n"); }
 // judul di menu disiapkan otomatis bila jenisnya belum punya karya
 function siapkan(kat){
   const punya=D.KARYA.some(x=>x.kategori===kat), jalur=[], baris=(D.SITUS.pohon||"").split("\n").filter(b=>b.trim());
@@ -225,6 +241,7 @@ function rincian(x,kunci,label,kolom){
 let aktif="Situs";
 function gambar(){
   const S=D.SITUS,B=D.BERANDA;
+  siapkanSastra();
   const kotak=(judul,...isi)=>el("section",{},el("h2",{textContent:judul}),el("div",{className:"dua"},...isi));
   const [serial,novel,novela,novelet]=[...buku().children];
   const panel=[
@@ -233,6 +250,7 @@ function gambar(){
     ["Beranda",kotak("Beranda",isian(B,"judul","Judul cerita"),isian(B,"foto","Foto","foto")),daftar("Bab",B.bab,()=>({id:"bab-"+Date.now(),judul:"Bab baru",link:"",isi:""}),[["judul","Judul"],["link","Link luar (kosongkan bila isi ditulis di sini)"],["isi","Isi bab","panjang"]])],
     ["Serial",serial],["Novel",novel],["Novela",novela],["Novelet",novelet],
     ["Lukisan",seni("lukisan","Lukisan")],["Fotografi",seni("fotografi","Fotografi")],["Kartografi",seni("kartografi","Kartografi")],
+    ...Object.entries(SASTRA).map(([k,l])=>[l,tulisan(k,l)]),
     ["Ulasan",tulisan("ulasan","Ulasan")],["Blog Pribadi",tulisan("blog-pribadi","Blog Pribadi")],["Travel Blog",tulisan("travel-blog","Travel Blog")],
     ["Tentang Saya",kotak("Tentang Saya",isian(D,"TENTANG","Perkenalan","panjang"))]
   ];
