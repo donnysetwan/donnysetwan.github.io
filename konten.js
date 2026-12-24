@@ -39,7 +39,8 @@ const KARYA = [
     "tahun": "2021",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "20x30 cm",
-    "terjemahan": "The Thinker"
+    "terjemahan": "The Thinker",
+    "media": "canvas"
   },
   {
     "id": "karya-1798004498032",
@@ -51,7 +52,8 @@ const KARYA = [
     "terjemahan": "The Two's",
     "tahun": "2021",
     "teknik": "Cat akrilik di atas kanvas",
-    "ukuran": "20x30 cm"
+    "ukuran": "20x30 cm",
+    "media": "canvas"
   },
   {
     "id": "karya-1798004639574",
@@ -63,7 +65,8 @@ const KARYA = [
     "terjemahan": "The Currently Reading",
     "tahun": "2021",
     "teknik": "Cat akrilik di atas kanvas",
-    "ukuran": "40x30 cm"
+    "ukuran": "40x30 cm",
+    "media": "canvas"
   },
   {
     "id": "karya-1798018114245",
@@ -224,6 +227,19 @@ const KARYA = [
     "isi": "",
     "gambar": "gambar/1798027794239-ikhouvanjou.jpg",
     "genre": "Fiksi Remaja, Romansa, Drama"
+  },
+  {
+    "id": "karya-1798097370027",
+    "kategori": "lukisan",
+    "judul": "Kesabaran",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas",
+    "gambar": "gambar/1798097417840-1702025706802.jpg",
+    "terjemahan": "The Patience",
+    "tahun": "2021",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "30x40"
   }
 ];
 const BERANDA = {
