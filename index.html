@@ -513,7 +513,7 @@ function tampil(){
   else if(NAMA[hal]){
     const list = urut.filter(x=>x.kategori===hal);
     const seni = ["lukisan","fotografi","kartografi"].includes(hal);
-    if(hal==="lukisan"){ katalogLukisan(list); if(id==="gambar") isi.querySelector('[data-induk="kertas"]').click(); }
+    if(hal==="lukisan"){ katalogLukisan(list); isi.querySelector(`[data-induk="${id==="gambar"?"kertas":"canvas"}"]`).click(); }
     else isi.innerHTML = `<h1>${NAMA[hal]}</h1>`+(seni?galeri(list):daftar(list));
   }
   else if(hal==="tag"){
