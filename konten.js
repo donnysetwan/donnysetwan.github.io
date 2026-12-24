@@ -322,10 +322,15 @@ const KARYA = [
   {
     "id": "karya-1798117917511",
     "kategori": "lukisan",
-    "judul": "Lukisan baru",
+    "judul": "Pemandangan",
     "tanggal": "2026-12-24",
     "isi": "",
-    "media": "canvas"
+    "media": "canvas",
+    "gambar": "gambar/1798117926747-1702025706847.jpg",
+    "terjemahan": "The View's",
+    "tahun": "2023",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "40x30 cm"
   }
 ];
 const BERANDA = {
