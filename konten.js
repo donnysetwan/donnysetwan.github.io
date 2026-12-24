@@ -270,10 +270,15 @@ const KARYA = [
   {
     "id": "karya-1798097660679",
     "kategori": "lukisan",
-    "judul": "Lukisan baru",
+    "judul": "Ketahanan Ingatan",
     "tanggal": "2026-12-24",
     "isi": "",
-    "media": "canvas"
+    "media": "canvas",
+    "gambar": "gambar/1798097674622-1702025706821.jpg",
+    "terjemahan": "The Persistence of Memory",
+    "tahun": "2021",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "6x9"
   }
 ];
 const BERANDA = {
