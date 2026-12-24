@@ -216,13 +216,14 @@ main>img{max-width:20rem;margin-bottom:1.5rem}
 .atur{display:flex;gap:.4rem;align-items:stretch}
 .atur button{display:grid;place-items:center;width:2.4rem;background:none;color:#999;border:1px solid var(--garis);cursor:pointer}
 .atur button[aria-pressed=true]{color:var(--teks);border-color:var(--teks)}
-.rak.daftar{grid-template-columns:minmax(0,1fr);gap:0}
-.daftar .buku{display:grid;grid-template-columns:4.5rem minmax(0,1fr);grid-template-rows:auto auto;column-gap:1.25rem;align-content:center;text-align:left;padding:.9rem 0;border-bottom:1px solid var(--garis)}
-.daftar .buku[hidden]{display:none}
-.daftar .buku>img,.daftar .buku>.polos{grid-row:1/3;margin:0;width:100%}
-.daftar .buku>.polos{font-size:.55rem;padding:.25rem}
-.daftar .buku>i{align-self:end}
-.daftar .buku>small{align-self:start}
+.rak.rupa-daftar{grid-template-columns:minmax(0,1fr);gap:0}
+.rupa-daftar .buku{display:grid;grid-template-columns:4.5rem minmax(0,1fr);grid-template-rows:auto auto;column-gap:1.25rem;align-content:center;text-align:left;padding:.9rem 0;border-bottom:1px solid var(--garis)}
+.rupa-daftar .buku[hidden]{display:none}
+.rupa-daftar .buku>img,.rupa-daftar .buku>.polos{grid-row:1/3;margin:0;width:100%}
+.rupa-daftar .buku>.polos{font-size:.55rem;padding:.25rem}
+.rupa-daftar .buku>i{align-self:end}
+.rupa-daftar .buku>small{align-self:start}
+.rupa-daftar .ganti span{justify-self:start;text-align:left}
 </style>
 </head>
 <body>
@@ -414,7 +415,7 @@ function katalog(pilih){
   const unik = f=>[...new Set(buku.flatMap(f))].sort();
   isi.innerHTML = `<div class="katalog"><aside><label>Cari judul<input type="search" id="cari" placeholder="Judul novel, novela, novelet"></label>${kelompok("Jenis","jenis",BUKU,b=>[b.jenis],j=>nama[j])}${kelompok("Genre","genre",unik(b=>pecah(b.genre)),b=>pecah(b.genre))}${kelompok("Serial","serial",unik(b=>b.serial?[b.serial]:[]),b=>b.serial?[b.serial]:[])}</aside><section><h2>Karya</h2><header><b id="jumlah"></b><div class="atur"><select id="urutan" aria-label="Urutkan"><option value="baru">Terbaru ke terlama</option><option value="lama">Terlama ke terbaru</option><option value="az">Judul A–Z</option></select><button type="button" data-rupa="grid" title="Tampilan grid" aria-label="Tampilan grid"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 2h5v5H2zM11 2h5v5h-5zM2 11h5v5H2zM11 11h5v5h-5z"/></svg></button><button type="button" data-rupa="daftar" title="Tampilan daftar" aria-label="Tampilan daftar"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 4h14M2 9h14M2 14h14"/></svg></button></div></header><div class="rak">${buku.map(b=>`<a class="buku" href="${b.href}" data-judul="${kutip(String(b.judul).toLowerCase())}" data-jenis="${b.jenis}" data-genre="${kutip(pecah(b.genre).join("|"))}" data-serial="${kutip(b.serial||"")}" data-tahun="${b.tahun||""}">${b.gambar?`<img src="${b.gambar}" alt="" loading="lazy">`:`<span class="polos">${b.judul}</span>`}<i>${b.judul}</i><small class="ganti"><span>${[kutip(pecah(b.genre).join(", ")),b.tahun].filter(Boolean).join(" · ")||"&nbsp;"}</span><span>${nama[b.jenis]}</span></small></a>`).join("")}</div><p id="nihil" hidden>Judul tidak ditemukan.</p></section></div>`;
   const tombol=[...isi.querySelectorAll(".atur button")];
-  const pakai=rupa=>{ isi.querySelector(".rak").classList.toggle("daftar",rupa==="daftar"); tombol.forEach(t=>t.setAttribute("aria-pressed",t.dataset.rupa===rupa)); try{localStorage.setItem("rupa",rupa)}catch(e){} };
+  const pakai=rupa=>{ isi.querySelector(".rak").classList.toggle("rupa-daftar",rupa==="daftar"); tombol.forEach(t=>t.setAttribute("aria-pressed",t.dataset.rupa===rupa)); try{localStorage.setItem("rupa",rupa)}catch(e){} };
   tombol.forEach(t=>t.onclick=()=>pakai(t.dataset.rupa));
   let awal="grid"; try{awal=localStorage.getItem("rupa")||"grid"}catch(e){}
   pakai(awal);
