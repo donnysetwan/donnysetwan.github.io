@@ -305,6 +305,27 @@ const KARYA = [
     "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "40x30 cm"
+  },
+  {
+    "id": "karya-1798117868096",
+    "kategori": "lukisan",
+    "judul": "Sekolah",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas",
+    "gambar": "gambar/1798117881849-1702025706863.jpg",
+    "terjemahan": "The School",
+    "tahun": "2023",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "30x40 cm"
+  },
+  {
+    "id": "karya-1798117917511",
+    "kategori": "lukisan",
+    "judul": "Lukisan baru",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas"
   }
 ];
 const BERANDA = {
