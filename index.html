@@ -235,6 +235,12 @@ main>img{max-width:20rem;margin-bottom:1.5rem}
 .ukuran div{display:flex;align-items:center;justify-content:space-between;gap:.5rem;padding-top:1rem;font-size:.85rem}
 .ukuran input{width:4.5rem;font:inherit;font-size:.95rem;padding:.45rem .6rem;background:var(--latar);color:var(--teks);border:1px solid var(--garis)}
 @media(max-width:45rem){.rak.tiga:not(.rupa-daftar){grid-template-columns:repeat(2,minmax(0,1fr))}}
+#tema{display:grid;place-items:center;padding:0}
+.judul-gambar{margin-top:1.25rem}
+.kolom>span:not(.judul){display:block}
+footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.ig img{display:block;width:1.5rem;height:1.5rem;object-fit:contain}
+:root:has(#gelap:checked) .ig img{background:#fff;border-radius:.3rem;padding:.1rem}
 </style>
 </head>
 <body>
@@ -248,11 +254,8 @@ main>img{max-width:20rem;margin-bottom:1.5rem}
       </div></div></details>
     <a href="#/arsip">Arsip</a>
     <a href="#/tentang">Tentang Saya</a>
-    <details class="grup pilih"><summary><span class="t-cerah">Cerah</span><span class="t-gelap">Gelap</span></summary>
-      <div class="opsi">
-        <label><input type="radio" name="tema" id="cerah" checked>Cerah</label>
-        <label><input type="radio" name="tema" id="gelap">Gelap</label>
-      </div></details>
+    <button type="button" id="tema" aria-label="Ganti mode cerah atau gelap" title="Cerah / Gelap"><svg class="t-cerah" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.500 17.500 19 19M19 5l-1.500 1.500M6.500 17.500 5 19"/></svg><svg class="t-gelap" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.500A8.500 8.500 0 0 1 9.500 4a8.500 8.500 0 1 0 10.500 10.500z"/></svg></button>
+    <input type="radio" name="tema" id="cerah" checked hidden><input type="radio" name="tema" id="gelap" hidden>
   </nav>
 </header>
 <main id="isi"></main>
@@ -345,7 +348,7 @@ const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":
       n.anak.forEach(a=>a.anak.length && ikut(a));
       return;
     }
-    const w=KARYA.filter(x=>x.kategori===slug(n.nama) && ["lukisan","fotografi","kartografi",...BLOG].includes(x.kategori));
+    const w=KARYA.filter(x=>x.kategori===slug(n.nama) && ["lukisan","fotografi","kartografi",...BLOG].includes(x.kategori) && !(x.kategori==="lukisan" && x.media==="kertas"));
     if(BLOG.includes(slug(n.nama))) w.sort((a,b)=>String(b.tanggal).localeCompare(String(a.tanggal)));
     if(w.length) n.anak=w.map(x=>({nama:x.judul,anak:[]})); else n.anak.forEach(ikut);
   };
@@ -367,7 +370,7 @@ const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":
       const batas = BATAS[slug(n.nama)] || 4;
       if(daftarAnak.length>batas && n.anak.every(a=>!a.anak.length)){
         const id=p.map(slug).join("_"); SEMUA[id]={nama:n.nama,isi:isiAnak};
-        isiAnak=daftarAnak.slice(0,batas).join("")+`<a class="lagi" href="#/semua/${id}">Lebih banyak</a>`;
+        isiAnak=daftarAnak.slice(0,batas).join("")+`<a class="lagi" href="${slug(n.nama)==="lukisan"?"#/lukisan":"#/semua/"+id}">Lebih banyak</a>`;
       }
       return n.nama===jalur.at(-1) && jalur.length>1 && JUDUL_SAMA(n) ? isiAnak : (BUKU.includes(slug(n.nama))?`<a class="judul" href="#/katalog/${slug(n.nama)}">${n.nama}</a>`:(BLOG.includes(slug(n.nama))||slug(n.nama)==="lukisan")?`<a class="judul" href="#/${slug(n.nama)}">${n.nama}</a>`:`<span class="judul">${n.nama}</span>`)+isiAnak;
     }
@@ -377,11 +380,24 @@ const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":
   const JUDUL_SAMA = n => tunggal.has(n);
   const tunggal = new Set();
   akar.anak.forEach(k=>k.anak.forEach(a=>{ if(a.anak.length===1) tunggal.add(a.anak[0]); }));
-  document.querySelector(".grup .sub").innerHTML = akar.anak.flatMap(k=>k.anak.map(a=>`<div class="kolom">${buat(a,[k.nama])}</div>`)).join("");
+  const BATAS_GAMBAR=6;
+  const menuGambar=()=>{
+    const g=KARYA.filter(x=>x.kategori==="lukisan" && x.media==="kertas");
+    const isiGambar=g.length
+      ? g.slice(0,BATAS_GAMBAR).map(x=>`<a href="#/karya/${x.id}">${x.judul}</a>`).join("")+(g.length>BATAS_GAMBAR?`<a class="lagi" href="#/lukisan/gambar">Lebih banyak</a>`:"")
+      : [1,2,3].map(i=>`<span>Gambar ${i}</span>`).join("");
+    return `<a class="judul judul-gambar" href="#/lukisan/gambar">Gambar</a>`+isiGambar;
+  };
+  document.querySelector(".grup .sub").innerHTML = akar.anak.flatMap(k=>k.anak.map(a=>`<div class="kolom">${buat(a,[k.nama])}${slug(a.nama)==="lukisan"?menuGambar():""}</div>`)).join("");
 }
 if(typeof SITUS!=="undefined"){
   document.title = document.querySelector(".nama").textContent = SITUS.nama;
   document.querySelector("footer").textContent = SITUS.kaki;
+  if(SITUS.instagram){
+    const link=SITUS.instagram.trim(), a=Object.assign(document.createElement("a"),{className:"ig",target:"_blank",rel:"noopener",href:/^https?:\/\//i.test(link)?link:"https://"+link,title:"Instagram",textContent:"Instagram"});
+    if(SITUS.instagramLogo) a.replaceChildren(Object.assign(document.createElement("img"),{src:SITUS.instagramLogo,alt:"Instagram"}));
+    document.querySelector("footer").append(a);
+  }
   if(SITUS.ikon) document.querySelector('link[rel="icon"]').href = SITUS.ikon;
   document.querySelectorAll('nav a[href^="#/"]').forEach(a=>{ const t=SITUS.menu[a.hash.slice(2)]; if(t!==undefined){ a.textContent=t; a.hidden=!t; } });
 }
@@ -497,7 +513,7 @@ function tampil(){
   else if(NAMA[hal]){
     const list = urut.filter(x=>x.kategori===hal);
     const seni = ["lukisan","fotografi","kartografi"].includes(hal);
-    if(hal==="lukisan") katalogLukisan(list);
+    if(hal==="lukisan"){ katalogLukisan(list); if(id==="gambar") isi.querySelector('[data-induk="kertas"]').click(); }
     else isi.innerHTML = `<h1>${NAMA[hal]}</h1>`+(seni?galeri(list):daftar(list));
   }
   else if(hal==="tag"){
@@ -524,7 +540,7 @@ function tutup(){ grup.forEach(g=>g.open=false); }
 document.addEventListener("click",e=>{ if(!e.target.closest(".grup")) tutup(); });
 const gelap = document.getElementById("gelap");
 try{ if(localStorage.getItem("tema")==="gelap") gelap.checked=true; }catch(e){}
-document.querySelectorAll('[name="tema"]').forEach(r=>r.onchange=()=>{ try{ localStorage.setItem("tema",r.id); }catch(e){} tutup(); });
+document.getElementById("tema").onclick=()=>{ const r=document.getElementById(gelap.checked?"cerah":"gelap"); r.checked=true; try{ localStorage.setItem("tema",r.id); }catch(e){} tutup(); };
 // Mode pensil: coretan hanya sementara dan tidak mengubah lukisan asli
 let goresan = null;
 const titik = (c,e) => { const r=c.getBoundingClientRect(); return [(e.clientX-r.left)*c.width/r.width, (e.clientY-r.top)*c.height/r.height]; };
