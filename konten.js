@@ -296,10 +296,15 @@ const KARYA = [
   {
     "id": "karya-1798098402391",
     "kategori": "lukisan",
-    "judul": "Lukisan baru",
+    "judul": "Kantor Gubernur",
     "tanggal": "2026-12-24",
     "isi": "",
-    "media": "canvas"
+    "media": "canvas",
+    "gambar": "gambar/1798117795164-1702025706858.jpg",
+    "terjemahan": "Gouverneurskantoor",
+    "tahun": "2023",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "40x30 cm"
   }
 ];
 const BERANDA = {
