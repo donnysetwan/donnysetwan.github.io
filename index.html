@@ -182,10 +182,9 @@ main>img{max-width:20rem;margin-bottom:1.5rem}
 .ganti{display:grid;overflow:hidden;width:100%}
 .ganti span{grid-area:1/1}
 .ganti span+span{opacity:0;transform:translateY(100%)}
-.ganti:hover span:first-child{animation:genre 4s ease infinite}
-.ganti:hover span+span{animation:jenis 4s ease infinite}
-@keyframes genre{0%,35%{opacity:1;transform:none}50%,85%{opacity:0;transform:translateY(-100%)}86%{opacity:0;transform:translateY(100%)}100%{opacity:1;transform:none}}
-@keyframes jenis{0%,35%{opacity:0;transform:translateY(100%)}50%,85%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-100%)}}
+.ganti span{transition:transform .3s ease,opacity .3s ease}
+.ganti:hover span:first-child{opacity:0;transform:translateY(-100%)}
+.ganti:hover span+span{opacity:1;transform:none}
 </style>
 </head>
 <body>
