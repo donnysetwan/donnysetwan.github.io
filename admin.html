@@ -228,7 +228,7 @@ function gambar(){
   const kotak=(judul,...isi)=>el("section",{},el("h2",{textContent:judul}),el("div",{className:"dua"},...isi));
   const [serial,novel,novela,novelet]=[...buku().children];
   const panel=[
-    ["Situs",kotak("Situs",isian(S,"nama","Nama website"),isian(S,"kaki","Teks bawah"),isian(S,"ikon","Ikon tab (gambar persegi; kosongkan untuk ikon DS)","foto"))],
+    ["Situs",kotak("Situs",isian(S,"nama","Nama website"),isian(S,"kaki","Teks bawah"),isian(S,"instagram","Link Instagram"),isian(S,"instagramLogo","Logo Instagram","foto"),isian(S,"ikon","Ikon tab (gambar persegi; kosongkan untuk ikon DS)","foto"))],
     ["Menu Proyek",editorMenu()],
     ["Beranda",kotak("Beranda",isian(B,"judul","Judul cerita"),isian(B,"foto","Foto","foto")),daftar("Bab",B.bab,()=>({id:"bab-"+Date.now(),judul:"Bab baru",link:"",isi:""}),[["judul","Judul"],["link","Link luar (kosongkan bila isi ditulis di sini)"],["isi","Isi bab","panjang"]])],
     ["Serial",serial],["Novel",novel],["Novela",novela],["Novelet",novelet],
