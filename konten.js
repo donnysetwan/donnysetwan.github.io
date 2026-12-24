@@ -331,6 +331,19 @@ const KARYA = [
     "tahun": "2023",
     "teknik": "Cat akrilik di atas kanvas",
     "ukuran": "40x30 cm"
+  },
+  {
+    "id": "karya-1798118064989",
+    "kategori": "lukisan",
+    "judul": "Jalan Kecil",
+    "tanggal": "2026-12-24",
+    "isi": "",
+    "media": "canvas",
+    "gambar": "gambar/1798118075175-1702025706841.jpg",
+    "terjemahan": "The Pathway",
+    "tahun": "2023",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "30x40 cm"
   }
 ];
 const BERANDA = {
