@@ -374,10 +374,15 @@ const KARYA = [
   {
     "id": "karya-1798118181428",
     "kategori": "lukisan",
-    "judul": "Lukisan baru",
+    "judul": "Apel",
     "tanggal": "2026-12-24",
     "isi": "",
-    "media": "canvas"
+    "media": "canvas",
+    "gambar": "gambar/1798118242682-IMG_20231226_170554.jpg",
+    "terjemahan": "The Apple",
+    "tahun": "2023",
+    "teknik": "Cat akrilik di atas kanvas",
+    "ukuran": "40x40 cm"
   }
 ];
 const BERANDA = {
