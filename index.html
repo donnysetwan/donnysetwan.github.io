@@ -267,6 +267,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;fl
 .lembar .badan figure{width:100%!important;max-width:none!important;margin:2rem 0!important;box-sizing:border-box;background:#8881;border:0;padding:1.5rem}
 .lembar .badan figure img{display:block;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important}
 @media(max-width:40rem){.lembar .epigraf{padding:1rem 1.25rem 0}.lembar .artikel h1{font-size:1.9rem}}
+.sebelahan{display:flex;align-items:flex-start;gap:3rem}
 </style>
 </head>
 <body>
@@ -432,9 +433,11 @@ const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":
     return `<a class="judul judul-gambar" href="#/lukisan/gambar">Gambar</a>`+isiGambar;
   };
   document.querySelector(".grup .sub").innerHTML = akar.anak.flatMap(k=>{
-    // Kartografi satu kolom dengan Fotografi, tepat di bawahnya
+    // Kartografi satu kelompok dengan Fotografi agar selalu bersebelahan
     const peta=k.anak.find(a=>slug(a.nama)==="kartografi"), foto=k.anak.some(a=>slug(a.nama)==="fotografi");
-    return k.anak.filter(a=>!(foto && a===peta)).map(a=>`<div class="kolom">${buat(a,[k.nama])}${slug(a.nama)==="lukisan"?menuGambar():""}${peta && slug(a.nama)==="fotografi"?buat(peta,[k.nama]):""}</div>`);
+    return k.anak.filter(a=>!(foto && a===peta)).map(a=>peta && slug(a.nama)==="fotografi"
+      ? `<div class="sebelahan"><div class="kolom">${buat(a,[k.nama])}</div><div class="kolom">${buat(peta,[k.nama])}</div></div>`
+      : `<div class="kolom">${buat(a,[k.nama])}${slug(a.nama)==="lukisan"?menuGambar():""}</div>`);
   }).join("");
 }
 if(typeof SITUS!=="undefined"){
