@@ -256,6 +256,17 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;fl
 .bintang{color:#e8a317;font-size:1.25rem;letter-spacing:.1em}
 .bintang i{font-style:normal;color:#8884}
 @media(max-width:60rem){.halaman.ulasan{grid-template-columns:minmax(0,44rem)}.ulasan aside{display:contents}.sampul-ulasan{order:-1;max-width:14rem;justify-self:center}.ulasan .lain{order:1}.ulasan .artikel{padding-left:0;background:none}.ulasan .epigraf{padding-left:1.5rem}}
+.lembar{max-width:66rem;margin:auto}
+.lembar .artikel{max-width:none;margin:0 0 7rem;font-size:1.2rem}
+.lembar .artikel h1{font-size:2.5rem}
+.lembar .epigraf{padding:1rem 4rem 0;font-size:1.15rem;line-height:1.8}
+.lembar hr{border-top-width:6px;margin:1.5rem 0 2.5rem}
+.oleh-ulasan{font:.8rem "Source Sans 3",sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:.75rem}
+.lembar .badan p,.lembar .badan div{line-height:1.9}
+.lembar .badan blockquote{border-left:6px solid #f05a3c;padding-left:2.5rem;font:300 1.2rem/1.7 "Source Sans 3",sans-serif;font-style:normal;color:inherit}
+.lembar .badan figure{width:100%!important;max-width:none!important;margin:2rem 0!important;box-sizing:border-box;background:#8881;border:0;padding:1.5rem}
+.lembar .badan figure img{display:block;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important}
+@media(max-width:40rem){.lembar .epigraf{padding:1rem 1.25rem 0}.lembar .artikel h1{font-size:1.9rem}}
 </style>
 </head>
 <body>
@@ -466,6 +477,17 @@ function ulasan(w){
   const kartu = x=>`<a class="kartu-ulasan" href="#/karya/${x.id}">${x.sampul?`<img src="${aman(x.sampul)}" alt="">`:""}<span>${x.judul}</span></a>`;
   return `<div class="halaman ulasan"><aside>${w.sampul?`<img class="sampul-ulasan" src="${aman(w.sampul)}" alt="Sampul ${aman(w.judul)}">`:""}<div class="lain"><h2>Ulasan lainnya</h2>${lain.map(kartu).join("")||"<p>Belum ada ulasan lain.</p>"}</div></aside><article class="artikel"><h1>${w.judul}</h1>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<hr><p class="baris-karya"><span>${buku}</span><span>${w.tanggal?tgl(w.tanggal):""}</span></p>${bintang?`<p class="nilai">${bintang}</p>`:""}<div class="${w.html?"badan":"badan teks"}">${w.isi||"<p>Belum ada isi.</p>"}</div></article></div>`;
 }
+// halaman #/ulasan: semua ulasan tampil utuh berurutan dalam satu halaman lebar
+function semuaUlasan(){
+  const aman = t => String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+  const satu = w=>{
+    const n = Math.min(5,Math.max(0,Math.round(Number(w.rating)||0)));
+    const info = [w.penulis?"Karya "+aman(w.penulis):"", w.tahun?"Terbit "+aman(w.tahun):"", w.tanggal?tgl(w.tanggal):""].filter(Boolean).join(" · ");
+    return `<article class="artikel"><h1><a href="#/karya/${w.id}">${w.judul}</a></h1>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<hr><p class="oleh-ulasan">${info}</p>${n?`<p class="nilai"><span class="bintang" role="img" aria-label="${n} dari 5 bintang">${"★".repeat(n)}<i>${"★".repeat(5-n)}</i></span></p>`:""}<div class="${w.html?"badan":"badan teks"}">${w.isi||"<p>Belum ada isi.</p>"}</div></article>`;
+  };
+  const l = urut.filter(x=>x.kategori==="ulasan");
+  return `<div class="lembar">${l.map(satu).join("")||"<h1>Ulasan</h1><p>Belum ada tulisan.</p>"}</div>`;
+}
 function artikel(w){
   if(w.kategori==="ulasan") return ulasan(w);
   const lain = urut.filter(x=>x.kategori===w.kategori && x.id!==w.id).slice(0,8);
@@ -553,6 +575,7 @@ function tampil(){
     else
     isi.innerHTML = `<h1>${JUDUL[id]}</h1>${w&&w.gambar?`<img src="${w.gambar}" alt="${w.judul}"><br>`:""}<div class="teks">${w?w.isi||"":"Belum ada isi."}</div>`;
   }
+  else if(hal==="ulasan") isi.innerHTML = semuaUlasan();
   else if(BLOG.includes(hal)){
     const l=urut.filter(x=>x.kategori===hal);
     isi.innerHTML = l.length ? artikel(l[0]) : `<h1>${NAMA[hal]}</h1><p>Belum ada tulisan.</p>`;
