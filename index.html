@@ -268,6 +268,14 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;fl
 .lembar .badan figure img{display:block;width:100%!important;max-width:none!important;height:auto!important;max-height:none!important}
 @media(max-width:40rem){.lembar .epigraf{padding:1rem 1.25rem 0}.lembar .artikel h1{font-size:1.9rem}}
 .sebelahan{display:flex;align-items:flex-start;gap:3rem}
+/* menu Proyek: posisi kolom tetap, judul panjang dipotong */
+.grup:not(.pilih) .sub .kolom{min-width:0}
+.grup:not(.pilih) .sub .kolom a,.grup:not(.pilih) .sub .kolom .judul{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(min-width:64rem){
+.grup:not(.pilih)[open] .sub{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);align-items:start;column-gap:1.25rem}
+.grup:not(.pilih) .sub .kolom{width:auto;max-width:none}
+.grup:not(.pilih) .sub .sebelahan{display:contents}
+}
 </style>
 </head>
 <body>
@@ -439,6 +447,7 @@ const BATAS = {novel:4,novela:4,novelet:4,cerpen:4,"fiksi-kilat":4,"fiksi-mini":
       ? `<div class="sebelahan"><div class="kolom">${buat(a,[k.nama])}</div><div class="kolom">${buat(peta,[k.nama])}</div></div>`
       : `<div class="kolom">${buat(a,[k.nama])}${slug(a.nama)==="lukisan"?menuGambar():""}</div>`);
   }).join("");
+  document.querySelectorAll(".grup .sub a").forEach(a=>a.title=a.textContent); // judul lengkap saat disorot
 }
 if(typeof SITUS!=="undefined"){
   document.title = document.querySelector(".nama").textContent = SITUS.nama;
