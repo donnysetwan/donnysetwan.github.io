@@ -158,7 +158,7 @@ function tulisan(kat,label){
 function isianUlasan(x){
   const s=el("select",{},el("option",{value:"",textContent:"Belum dinilai"}),...[1,2,3,4,5].map(n=>el("option",{value:n,textContent:"★".repeat(n)+"☆".repeat(5-n)})));
   s.value=x.rating||""; s.onchange=()=>{x.rating=Number(s.value)||"";ubah=true};
-  return [isian(x,"sampul","Sampul buku","foto"),isian(x,"penulis","Nama penulis buku"),el("label",{},"Rating",s)];
+  return [isian(x,"sampul","Sampul buku","foto"),isian(x,"penulis","Nama penulis buku"),isian(x,"tahun","Tahun terbit buku"),el("label",{},"Rating",s)];
 }
 const saring={};
 function pilihTanggal(kat,label){
