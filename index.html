@@ -261,7 +261,7 @@ footer{display:flex;justify-content:space-between;align-items:center;gap:1rem;fl
 .lembar .artikel h1{font-size:2.5rem}
 .lembar .epigraf{padding:1rem 4rem 0;font-size:1.15rem;line-height:1.8}
 .lembar hr{border-top-width:6px;margin:1.5rem 0 2.5rem}
-.oleh-ulasan{font:.8rem "Source Sans 3",sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.5rem}
+.oleh-ulasan{display:flex;justify-content:space-between;gap:1rem;font:.8rem "Source Sans 3",sans-serif;text-transform:uppercase;letter-spacing:.08em;margin-bottom:1.5rem}
 .lembar .badan p,.lembar .badan div{line-height:1.9}
 .lembar .badan blockquote{border-left:6px solid #f05a3c;padding-left:2.5rem;font:300 1.2rem/1.7 "Source Sans 3",sans-serif;font-style:normal;color:inherit}
 .lembar .badan figure{width:100%!important;max-width:none!important;margin:2rem 0!important;box-sizing:border-box;background:#8881;border:0;padding:1.5rem}
@@ -481,8 +481,7 @@ function ulasan(w){
 function semuaUlasan(){
   const aman = t => String(t||"").replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
   const satu = w=>{
-    const info = [w.penulis?"Karya "+aman(w.penulis):"", w.tahun?"Terbit "+aman(w.tahun):"", w.tanggal?tgl(w.tanggal):""].filter(Boolean).join(" · ");
-    return `<article class="artikel"><h1><a href="#/karya/${w.id}">${w.judul}</a></h1>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<hr><p class="oleh-ulasan">${info}</p><div class="${w.html?"badan":"badan teks"}">${w.isi||"<p>Belum ada isi.</p>"}</div></article>`;
+    return `<article class="artikel"><h1><a href="#/karya/${w.id}">${w.judul}</a></h1>${w.kutipan?`<p class="epigraf">${w.kutipan}</p>`:""}<hr><p class="oleh-ulasan"><span>${w.penulis?"Karya "+aman(w.penulis):""}</span><span>${w.tanggal?tgl(w.tanggal):""}</span></p><div class="${w.html?"badan":"badan teks"}">${w.isi||"<p>Belum ada isi.</p>"}</div></article>`;
   };
   const l = urut.filter(x=>x.kategori==="ulasan");
   return `<div class="lembar">${l.map(satu).join("")||"<h1>Ulasan</h1><p>Belum ada tulisan.</p>"}</div>`;
