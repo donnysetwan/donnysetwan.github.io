@@ -148,12 +148,17 @@ function tulisan(kat,label){
     const hapus=el("button",{textContent:"Hapus tulisan",onclick:()=>{if(confirm("Hapus "+x.judul+"?")){D.KARYA.splice(D.KARYA.indexOf(x),1);if(kat in SASTRA)buangDariMenu(x.judul);ubah=true;gambar()}}});
     const judul=isian(x,"judul","Judul");
     if(kat in SASTRA){ let lama=x.judul; judul.querySelector("input").onchange=()=>{const baru=(x.judul||"").trim();if(lama&&baru){gantiDiMenu(lama,baru);lama=baru}}; }
-    const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul||"(tanpa judul)"}),judul,isian(x,"kutipan","Kutipan pembuka (boleh kosong)"),isian(x,"tanggal","Tanggal","tanggal"),editorTeks(x),hapus);
+    const d=el("details",{open:buka.has(x.id)},el("summary",{textContent:x.judul||"(tanpa judul)"}),judul,isian(x,"kutipan","Kutipan pembuka (boleh kosong)"),isian(x,"tanggal","Tanggal","tanggal"),...(kat==="ulasan"?isianUlasan(x):[]),editorTeks(x),hapus);
     d.ontoggle=()=>d.open?buka.add(x.id):buka.delete(x.id);
     kotak.append(d);
   });
   kotak.append(el("button",{textContent:"+ Tulisan baru",onclick:()=>{const id="karya-"+Date.now();saring[kat]="";D.KARYA.push({id,kategori:kat,judul:"Judul baru",tanggal:new Date().toISOString().slice(0,10),isi:"",html:true});buka.add(id);ubah=true;gambar()}}));
   return kotak;
+}
+function isianUlasan(x){
+  const s=el("select",{},el("option",{value:"",textContent:"Belum dinilai"}),...[1,2,3,4,5].map(n=>el("option",{value:n,textContent:"★".repeat(n)+"☆".repeat(5-n)})));
+  s.value=x.rating||""; s.onchange=()=>{x.rating=Number(s.value)||"";ubah=true};
+  return [isian(x,"sampul","Sampul buku","foto"),isian(x,"penulis","Nama penulis buku"),el("label",{},"Rating",s)];
 }
 const saring={};
 function pilihTanggal(kat,label){
