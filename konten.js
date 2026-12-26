@@ -272,7 +272,15 @@ const KARYA = [
     "tanggal": "2026-09-29",
     "isi": "",
     "gambar": "gambar/1798027794239-ikhouvanjou.jpg",
-    "genre": "Fiksi Remaja, Romansa, Drama"
+    "genre": "Fiksi Remaja, Romansa, Drama",
+    "sinopsis": "Kehidupan percintaan Housni tidak berjalan sempurna. Ia hanya seorang bocah yang cuma bisa menghayalkan hubungannya dengan perempuan. Di akhir masa sekolahnya, Housni memutuskan untuk berkuliah, berniat memperbaiki nasib buruknya di masa lalu. Di kampus, Housni bertemu orang-orang baru, dan berkenalan dengan Jouliana. Housni sadar dengan nasibnya jika ia tak menyatakan cinta kepada Jouliana, hidupnya tak akan pernah berubah. Sampai ia sadar bahwa hubungan percintaan dengan perempuan tidak sesulit dibayangkannya meski ia harus kehilangan cintanya dan teman satu-satunya dalam hidup.",
+    "platform": [
+      {
+        "link": "https://www.wattpad.com/story/416753431-ik-hou-van-jou",
+        "nama": "Wattpad",
+        "logo": "gambar/1798272976427-wattpad.png"
+      }
+    ]
   },
   {
     "id": "karya-1798097370027",
