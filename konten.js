@@ -6,7 +6,15 @@ const KARYA = [
     "judul": "Paparansundanakerata",
     "tanggal": "2017-12-20",
     "isi": "Bab 1\nTulis isi bab di sini.\n\nBab 2\nLanjutkan di sini.",
-    "genre": "Fantasi Tinggi, Fantasi, Fiksi Sains"
+    "genre": "Fantasi Tinggi, Fantasi, Fiksi Sains",
+    "sinopsis": "Paparansundanakerata adalah kumpulan kisah-kisah para raja, komandan, bupati, dan pejabat yang pernah berkuasa di Adnus (Daratan Sundalandia yang tenggelam). Kisah yang termasyur di antara anak-anak Ahden, Sang Suhrah/Maha Tinggi; juga tentang kelahiran sekaligus kejatuhannya. Inilah kisah peradaban Sundalandia yang hilang itu, diciptakan kembali dalam rangkaian-rangkaian indah bait-bait Paparansundanakerata.",
+    "platform": [
+      {
+        "logo": "gambar/1798272750293-wattpad.png",
+        "link": "https://www.wattpad.com/story/366609647-paparansundanakerata",
+        "nama": "Wattpad"
+      }
+    ]
   },
   {
     "id": "contoh-cerpen",
