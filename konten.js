@@ -103,7 +103,16 @@ const KARYA = [
     "tanggal": "2017-12-20",
     "isi": "",
     "genre": "Fiksi Sejarah, Petualangan",
-    "gambar": "gambar/1798027315690-kehormatan.jpg"
+    "gambar": "gambar/1798027315690-kehormatan.jpg",
+    "petikan": "Liberté, égalité, fraternité!",
+    "sinopsis": "Kesengsaraan menyeruak di jalan-jalan perbatasan Paris. Louis, seorang anak remaja dari desa memiliki keinginan menginjakan kakinya di atas jalan bebatuan kota Paris. Mampukah ia berhasil sampai kota tersebut? Atau justru malah terjebak di antara konflik-konflik para pemberontak yang menyerukan: \"Liberté, égalité, fraternité!\"\n",
+    "platform": [
+      {
+        "logo": "gambar/1798272930888-wattpad.png",
+        "link": "https://www.wattpad.com/story/374638431-kehormatan-tamat",
+        "nama": "Wattpad"
+      }
+    ]
   },
   {
     "id": "buku-novelet-marisa",
