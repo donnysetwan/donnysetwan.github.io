@@ -168,6 +168,12 @@ const KARYA = [
       {
         "gambar": "gambar/1798273383332-Gemini_Generated_Image-2-.jpeg",
         "tanggal": "2026-12-01"
+      },
+      {
+        "gambar": "gambar/1798273820731-ookb.jpg"
+      },
+      {
+        "gambar": "gambar/1798273815092-orang.jpg"
       }
     ]
   },
