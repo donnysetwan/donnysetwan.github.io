@@ -121,7 +121,21 @@ const KARYA = [
     "tanggal": "2021-05-10",
     "isi": "",
     "gambar": "gambar/1798027377480-marisa.jpg",
-    "genre": "Fiksi Sejarah, Romansa, Drama"
+    "genre": "Fiksi Sejarah, Romansa, Drama",
+    "petikan": "Aku hanya seorang pribumi, yang menumpang belajar di negeri orang. Untuk apa melawan? Toh, cinta berada di tempat lain.",
+    "sinopsis": "Diantaranya Marisa. Dialah wanita yang kucinta. Jauh disana di hindia, cintaku bersemayam. Keelokkannya menandingi luasnya hamparan samudra dari barat ke timur. Sengaja aku buat puisi ini untuk mengenang. Aku tak melanjuti untuk menanggapi permasalahan nasib sebangsaku. Aku yang tengah mengenyam bangku sekolah di negeri Sri Ratu. \n",
+    "platform": [
+      {
+        "logo": "gambar/1798273048330-wattpad.png",
+        "link": "https://www.wattpad.com/story/374281597-marisa-tamat",
+        "nama": "Wattpad"
+      },
+      {
+        "logo": "gambar/1798273059658-lentera.png",
+        "link": "https://link.lentera.app/detail.php?bookId=807&p=android",
+        "nama": "Lentera App"
+      }
+    ]
   },
   {
     "id": "buku-novelet-orang-orang-kotabuku",
