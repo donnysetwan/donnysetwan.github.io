@@ -179,7 +179,15 @@ const KARYA = [
     "isi": "",
     "genre": "Fantasi, Humor, Fiksi Remaja",
     "gambar": "gambar/1798027528056-Gemini_Generated_Image-3-.jpeg",
-    "serial": "Kotabuku"
+    "serial": "Kotabuku",
+    "sinopsis": "Kalau ada kisah yang dapat membangkitkan jiwa para penulis, biarlah saya ceritakan kisah I.J.J. dari masa kecilnya sampai ia tumbuh dewasa.Ini kisah bukan sembarang kisah, tapi sudah banyak dikisahkan dan diagung-agungkan oleh para penulis.",
+    "platform": [
+      {
+        "logo": "gambar/1798273555325-wattpad.png",
+        "link": "https://www.wattpad.com/story/398634708-kotabuku-dan-orang-orangnya-tamat",
+        "nama": "Wattpad"
+      }
+    ]
   },
   {
     "id": "karya-1798026151348",
