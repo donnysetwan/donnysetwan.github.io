@@ -216,7 +216,14 @@ const KARYA = [
     "isi": "",
     "genre": "Fantasi, Fantasi Epik, Petualangan",
     "gambar": "gambar/1798026692744-klkl.jpg",
-    "serial": "Legenda Kembali"
+    "serial": "Legenda Kembali",
+    "sinopsis": "Perang pecah di Witterstein. Higbrid negeri makmur diperas oleh pemberontak yang menyatakan diri para pelahap lahan. Di negeri Wyteria, ramalan hari pembebasan kaum natyf menggemakan nama Holodaris. Di selatan, Weinlan dengan hadirnya senjata baru, naga Besakih, berniat menguasai Witterstein.",
+    "platform": [
+      {
+        "logo": "gambar/1798272797173-wattpad.png",
+        "link": "https://www.wattpad.com/story/394107080-ketika-legenda-kembali-lagi"
+      }
+    ]
   },
   {
     "id": "karya-1798027723642",
