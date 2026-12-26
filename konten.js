@@ -223,6 +223,28 @@ const KARYA = [
         "logo": "gambar/1798272797173-wattpad.png",
         "link": "https://www.wattpad.com/story/394107080-ketika-legenda-kembali-lagi"
       }
+    ],
+    "tokoh": [
+      {
+        "nama": "Balin Ozaloath",
+        "gambar": "gambar/1798272816498-Balin-Ozaloath.jpeg"
+      },
+      {
+        "nama": "Rodit",
+        "gambar": "gambar/1798272836031-Rodit.jpeg"
+      },
+      {
+        "nama": "Erin",
+        "gambar": "gambar/1798272845812-Gemini_Generated_Image-7-.jpeg"
+      },
+      {
+        "nama": "Aleksyviav",
+        "gambar": "gambar/1798272855072-Gemini_Generated_Image-8-.jpeg"
+      },
+      {
+        "nama": "Besakih",
+        "gambar": "gambar/1798272870981-Gemini_Generated_Image-9-.jpeg"
+      }
     ]
   },
   {
