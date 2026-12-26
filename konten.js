@@ -145,7 +145,31 @@ const KARYA = [
     "isi": "",
     "gambar": "gambar/1798027449018-Gemini_Generated_Image-2-.jpeg",
     "genre": "Fantasi, Humor, Fiksi Remaja",
-    "serial": "Kotabuku"
+    "serial": "Kotabuku",
+    "petikan": "Di mana menulis adalah kewajiban, namun membaca adalah kelangkaan.",
+    "sinopsis": "Tom Kecil, seorang anak remaja yang pemalu, juga bercita-cita menjadi penulis, lebih tepatnya penulis terkenal. Disaat bersamaan, ia harus menghadapi kenyataan bahwa semakin banyak buku terbengkalai karena kalah dengan buku baru; buku-buku itu tergeletak di jalan-jalan, menyumbat saluran, bahkan menjadi bahan bangunan pengganti bata. Ditambah lagi, seorang penulis maniak paling terkenal (I.J.J) melakukan berbagai cara kotor untuk mengubur nama penulis-penulis baru, agar namanya tak tenggelam. Dapatkah Tom Kecil mewujudkan cita-citanya menjadi penulis terkenal di tengah semua orang menjadi penulis? atau akankah, setidaknya, bukunya itu dibaca?",
+    "pembuka": "Di Kotabuku semua orang mencintai buku; tak heran juga banyak yang berambisi menjadi penulis (novelis).",
+    "platform": [
+      {
+        "logo": "gambar/1798273161753-wattpad.png",
+        "link": "https://www.wattpad.com/story/361752009-orang-orang-kotabuku-tamat",
+        "nama": "Wattpad"
+      },
+      {
+        "nama": "Lentera App",
+        "logo": "gambar/1798273180907-lentera.png"
+      }
+    ],
+    "edisi": [
+      {
+        "gambar": "gambar/1798273362756-Orang-Orang-Kotabuku-Cover.png",
+        "tanggal": "2026-11-25"
+      },
+      {
+        "gambar": "gambar/1798273383332-Gemini_Generated_Image-2-.jpeg",
+        "tanggal": "2026-12-01"
+      }
+    ]
   },
   {
     "id": "buku-novelet-kotabuku-dan-orang-orangnya",
