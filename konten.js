@@ -309,7 +309,15 @@ const KARYA = [
     "tanggal": "2026-10-10",
     "isi": "",
     "genre": "Horor, Psikologi",
-    "gambar": "gambar/1798027733507-wisik.jpg"
+    "gambar": "gambar/1798027733507-wisik.jpg",
+    "sinopsis": "Awan, seorang pekerja swasta yang hidupnya monoton, dimarahi atasan, dibully di kantor, dibicarai dari belakang. Awalnya, kehidupannya berjalan normal sampai suatu ketika kepalanya mendengar suara-suara yang mengancam keselamatan dirinya dan keluarganya. Orang waras mengatakan itu skizofrenia, namun menurut Awan ada seseorang yang masuk ke dalam dirinya.",
+    "platform": [
+      {
+        "logo": "gambar/1798273595400-wattpad.png",
+        "link": "https://www.wattpad.com/story/416754098-wisik",
+        "nama": "Wattpad"
+      }
+    ]
   },
   {
     "id": "karya-1798027784818",
