@@ -17,20 +17,6 @@ const KARYA = [
     ]
   },
   {
-    "id": "contoh-cerpen",
-    "kategori": "cerpen",
-    "judul": "Judul Cerpen",
-    "tanggal": "2026-12-20",
-    "isi": "Tulis cerpen di sini."
-  },
-  {
-    "id": "contoh-puisi",
-    "kategori": "puisi",
-    "judul": "Judul Puisi",
-    "tanggal": "2026-12-18",
-    "isi": "Baris pertama\nBaris kedua"
-  },
-  {
     "id": "contoh-blog",
     "kategori": "blog",
     "judul": "Judul Blog",
