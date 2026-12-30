@@ -684,5 +684,6 @@ const SITUS = {
     "Kotabuku",
     "Legenda Kembali"
   ],
-  "instagram": "https://www.instagram.com/donnysetwan/"
+  "instagram": "https://www.instagram.com/donnysetwan/",
+  "ikon": "gambar/1798612840862-Untitled-1.png"
 };
