@@ -14,7 +14,8 @@ const KARYA = [
         "link": "https://www.wattpad.com/story/366609647-paparansundanakerata",
         "nama": "Wattpad"
       }
-    ]
+    ],
+    "gambar": "gambar/1798876793587-Paparansundanakerata_Clean_Cover_1.jpg"
   },
   {
     "id": "contoh-blog",
